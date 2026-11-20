@@ -1,6 +1,6 @@
 import 'package:fixnear/core/theme/app_theme.dart';
-import 'package:fixnear/features/new%20feature/interface/Screen/create_account_screen.dart';
-import 'package:fixnear/features/new%20feature/interface/Screen/login_screen.dart';
+import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
+import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {

@@ -13,11 +13,19 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   late double height;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   @override
   didChangeDependencies() {
     super.didChangeDependencies();
     height = MediaQuery.of(context).size.height;
+  }
+@override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    formKey.currentState?.dispose();
+    super.dispose();
   }
   void _onCreateAccountepress() {
     Navigator.pushNamed(context, '/register');
@@ -36,7 +44,6 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
-                  
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(12),
@@ -46,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             .withValues(alpha: 0.5),
                         blurRadius: 100,
                         spreadRadius: 3,
-                        offset: Offset.zero, 
+                        offset: Offset.zero,
                       ),
                     ],
                   ),
@@ -109,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       CustomEditeText(
-                        conteoller: TextEditingController(),
+                        conteoller: emailController,
                         text: "techrepair@fixnear.io ",
                         icon: Icons.email,
                       ),
@@ -131,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                       CustomEditeText(
-                        conteoller: TextEditingController(),
+                        conteoller: passwordController,
                         text: "********",
                         icon: Icons.email,
                       ),
@@ -147,8 +154,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
-                     
-                     
                     ],
                   ),
                 ),

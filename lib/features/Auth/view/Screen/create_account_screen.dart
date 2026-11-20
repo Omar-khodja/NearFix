@@ -13,13 +13,25 @@ class CreateAccountScreen extends StatefulWidget {
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
   late double height;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   didChangeDependencies() {
     super.didChangeDependencies();
     height = MediaQuery.of(context).size.height;
   }
-
+@override
+  void dispose() {
+    fullNameController.dispose();
+    phoneNumberController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    formKey.currentState?.dispose();
+    super.dispose();
+  }
   void _onSingInPress() {
     Navigator.pushNamed(context, '/');
   }
@@ -46,7 +58,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             .withValues(alpha: 0.5),
                         blurRadius: 100,
                         spreadRadius: 3,
-                        offset: Offset.zero, // shadow in all directions
+                        offset: Offset.zero, 
                       ),
                     ],
                   ),
@@ -107,45 +119,59 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const SizedBox(height: 12),
+
+                      Text(
+                        "FULL NAME",
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+
+                      CustomEditeText(
+                        conteoller: fullNameController,
+                        text: "full name",
+                        icon: Icons.person,
+                      ),
+                      const SizedBox(height: 12),
+
+                      Text(
+                        "PHONE NUMBER",
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+
+                      CustomEditeText(
+                        conteoller: phoneNumberController,
+                        text: "0123 456 7890",
+                        icon: Icons.phone,
+                      ),
                       Text(
                         "EMAIL",
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       CustomEditeText(
-                        conteoller: TextEditingController(),
+                        conteoller: emailController,
                         text: "techrepair@fixnear.io ",
                         icon: Icons.email,
                       ),
                       const SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "PASSWORD",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                          Text(
-                            "Forget password?",
-                            style: Theme.of(context).textTheme.bodyLarge!
-                                .copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                          ),
-                        ],
+
+                      Text(
+                        "PASSWORD",
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
+
                       CustomEditeText(
-                        conteoller: TextEditingController(),
+                        conteoller: passwordController,
                         text: "********",
                         icon: Icons.email,
                       ),
+
                       const SizedBox(height: 12),
                       Row(
                         children: [
                           Expanded(
                             child: PrimaryButton(
                               onPressed: () {},
-                              tailingicon: Icons.login,
-                              text: "Sign in & Locate Repairs",
+                              text: "Create Account",
                             ),
                           ),
                         ],
