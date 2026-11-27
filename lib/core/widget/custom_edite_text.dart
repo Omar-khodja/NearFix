@@ -6,10 +6,12 @@ class CustomEditeText extends StatelessWidget {
     required this.conteoller,
     required this.text,
     required this.icon,
+    required this.validator,
   });
   final TextEditingController conteoller;
   final String text;
   final IconData icon;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +41,8 @@ class CustomEditeText extends StatelessWidget {
             borderSide: BorderSide.none,
           ),
         ),
+        validator: validator
+        
       ),
     );
   }

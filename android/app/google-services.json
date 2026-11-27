@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "705026586531",
+    "project_id": "fixnear-68ecf",
+    "storage_bucket": "fixnear-68ecf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705026586531:android:a5a6105d0e691d2b75cc16",
+        "android_client_info": {
+          "package_name": "com.example.fixnear"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDS12Djd0GJ3FsxPG7rtwDfEt5RimmCPfM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
