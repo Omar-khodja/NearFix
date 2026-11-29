@@ -4,8 +4,7 @@ import 'package:fixnear/core/theme/app_theme.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
 import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
-import 'package:fixnear/features/home/view/Screen/home_screen.dart';
-import 'package:fixnear/features/splashscreen.dart';
+import 'package:fixnear/splashscreen.dart';
 import 'package:fixnear/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,24 +26,17 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: AppTheme.darkTheme,
-      home: BlocConsumer<AuthCubit, AuthCubitState>(
-        listener: (context, state) {
-          debugPrint("ROOT Lis: ${state.runtimeType}");
-
-          debugPrint('State => ${state.runtimeType}');
-          if (state is AuthFailedState) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(state.message)));
+      home: BlocBuilder<AuthCubit, AuthCubitState>(
+         builder: (context, state) {
+          if (state is AuthLoadingState) {
+            return const Splashscreen();
           }
-        },
-        builder: (context, state) {
-          debugPrint("ROOT BUILDER: ${state.runtimeType}");
-          return switch (state) {
-            AuthInitState() => const LoginScreen(),
-            AuthenticatedState() => const NavigationScreen(),
-            AuthFailedState() => const LoginScreen(),
-            AuthLoadingState() => const Splashscreen(),
-          };
+
+          if (state is AuthenticatedState) {
+            return const NavigationScreen();
+          }
+
+          return const LoginScreen() ;
         },
       ),
     );

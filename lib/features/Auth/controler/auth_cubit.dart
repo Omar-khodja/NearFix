@@ -8,18 +8,28 @@ class AuthCubit extends Cubit<AuthCubitState> {
   AuthCubit({
     required this.authFiirebaseService,
     required this.firebaseAuthInstance,
-  }) : super(const AuthInitState());
+  }) : super(const AuthInitState()) {
+    checkAuthStatus();
+  }
 
   final AuthFirebaseService authFiirebaseService;
   final FirebaseAuth firebaseAuthInstance;
 
-  void checkAuthStatus() {
+  void checkAuthStatus() async {
     final user = firebaseAuthInstance.currentUser;
 
     if (user != null) {
-      /////////featch user info
+      final response = await authFiirebaseService.featchUserData(user.uid);
+      await response.fold(
+        ifLeft: (failure) {
+          emit(AuthFailedState(failure));
+        },
+        ifRight: (user) {
+          emit(AuthenticatedState(user));
+        },
+      );
     } else {
-      emit(const AuthFailedState("login"));
+      emit(const AuthInitState());
     }
   }
 
@@ -35,6 +45,11 @@ class AuthCubit extends Cubit<AuthCubitState> {
         emit(AuthenticatedState(user));
       },
     );
+  }
+
+  Future<void> singOut() async {
+    await authFiirebaseService.singOut();
+    emit(const UnAuthenticatedState());
   }
 
   Future<void> createAccounte(

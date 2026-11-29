@@ -96,165 +96,188 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AuthCubit, AuthCubitState>(
+    return BlocConsumer<AuthCubit, AuthCubitState>(
       listener: (context, state) {
         if (state is AuthenticatedState && Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
         }
       },
-      child: Scaffold(
+      builder: (context, state) => Scaffold(
         body: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
             children: [
-              const SizedBox(height: 50),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surface,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Theme.of(context).colorScheme.primary
-                                .withValues(alpha: 0.5),
-                            blurRadius: 100,
-                            spreadRadius: 3,
-                            offset: Offset.zero,
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          "assets/logo.png",
-                          height: height * 0.1,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Find Trusted Phone Repairs In Minutes",
-                      style: Theme.of(context).textTheme.headlineLarge!
-                          .copyWith(color: Colors.white.withValues(alpha: 0.8)),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.",
-                      style: Theme.of(context).textTheme.bodyLarge!
-                          .copyWith(color: Colors.white.withValues(alpha: 0.5)),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 50),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Expanded(
-                          child: SecondaryButton(
-                            onPressed: _onSingInPress,
-                            text: "Sign in",
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Theme.of(context).colorScheme.primary
+                                    .withValues(alpha: 0.5),
+                                blurRadius: 100,
+                                spreadRadius: 3,
+                                offset: Offset.zero,
+                              ),
+                            ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.asset(
+                              "assets/logo.png",
+                              height: height * 0.1,
+                            ),
                           ),
                         ),
-                        Expanded(
-                          child: PrimaryButton(
-                            onPressed: () {},
-                            text: "Create Account",
+                        const SizedBox(height: 12),
+                        Text(
+                          "Find Trusted Phone Repairs In Minutes",
+                          style: Theme.of(context).textTheme.headlineLarge!
+                              .copyWith(
+                                color: Colors.white.withValues(alpha: 0.8),
+                              ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          "Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.",
+                          style: Theme.of(context).textTheme.bodyLarge!
+                              .copyWith(
+                                color: Colors.white.withValues(alpha: 0.5),
+                              ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: SecondaryButton(
+                                onPressed: _onSingInPress,
+                                text: "Sign in",
+                              ),
+                            ),
+                            Expanded(
+                              child: PrimaryButton(
+                                onPressed: () {},
+                                text: "Create Account",
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 24),
+
+                        Form(
+                          key: _formKey,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 12),
+
+                              Text(
+                                "FULL NAME",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+
+                              CustomEditeText(
+                                conteoller: fullNameController,
+                                text: "full name",
+                                icon: Icons.person,
+                                validator: (value) => fullNameeValidator(value),
+                              ),
+                              const SizedBox(height: 12),
+
+                              Text(
+                                "PHONE NUMBER",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+
+                              CustomEditeText(
+                                conteoller: phoneNumberController,
+                                text: "0123 456 7890",
+                                icon: Icons.phone,
+                                validator: (value) => phoneValidator(value),
+                              ),
+                              Text(
+                                "EMAIL",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                              CustomEditeText(
+                                conteoller: emailController,
+                                text: "techrepair@fixnear.io ",
+                                icon: Icons.email,
+                                validator: (value) => emailValidator(value),
+                              ),
+                              const SizedBox(height: 12),
+
+                              Text(
+                                "PASSWORD",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+
+                              CustomEditeText(
+                                conteoller: passwordController,
+                                text: "********",
+                                icon: Icons.email,
+                                validator: (value) => passwordValidator(value),
+                              ),
+
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: PrimaryButton(
+                                      onPressed: _submit,
+                                      text: "Create Account",
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 24),
-              Container(
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 24),
-
-                    Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+              if (state is AuthLoadingState)
+                const Positioned.fill(
+                  child: AbsorbPointer(
+                    child: ColoredBox(
+                      color: Colors.black54,
+                      child: Center(child: Column(
                         children: [
-                          const SizedBox(height: 12),
-
-                          Text(
-                            "FULL NAME",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-
-                          CustomEditeText(
-                            conteoller: fullNameController,
-                            text: "full name",
-                            icon: Icons.person,
-                            validator: (value) => fullNameeValidator(value),
-                          ),
-                          const SizedBox(height: 12),
-
-                          Text(
-                            "PHONE NUMBER",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-
-                          CustomEditeText(
-                            conteoller: phoneNumberController,
-                            text: "0123 456 7890",
-                            icon: Icons.phone,
-                            validator: (value) => phoneValidator(value),
-                          ),
-                          Text(
-                            "EMAIL",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                          CustomEditeText(
-                            conteoller: emailController,
-                            text: "techrepair@fixnear.io ",
-                            icon: Icons.email,
-                            validator: (value) => emailValidator(value),
-                          ),
-                          const SizedBox(height: 12),
-
-                          Text(
-                            "PASSWORD",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-
-                          CustomEditeText(
-                            conteoller: passwordController,
-                            text: "********",
-                            icon: Icons.email,
-                            validator: (value) => passwordValidator(value),
-                          ),
-
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: PrimaryButton(
-                                  onPressed: _submit,
-                                  text: "Create Account",
-                                ),
-                              ),
-                            ],
-                          ),
+                          CircularProgressIndicator(),
+                          SizedBox(height: 8,),
+                          Text("wait a minute...")
                         ],
-                      ),
+                      )),
                     ),
-                  ],
+                  ),
                 ),
-              ),
             ],
           ),
         ),

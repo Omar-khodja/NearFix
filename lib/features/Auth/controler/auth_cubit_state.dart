@@ -23,6 +23,11 @@ final class AuthenticatedState extends AuthCubitState {
   @override
   List<Object?> get props => [];
 }
+final class UnAuthenticatedState extends AuthCubitState {
+  const UnAuthenticatedState();
+  @override
+  List<Object?> get props => [];
+}
 
 final class AuthFailedState extends AuthCubitState {
   const AuthFailedState(this.message);
