@@ -1,13 +1,18 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
+import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/features/Auth/model/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/rendering.dart';
 
 class AuthFirebaseService {
-  new({required this.firebaseAuthInstance, required this.firestoreInstance});
+  new({
+    required this.firebaseAuthInstance,
+    required this.firestoreInstance,
+    required this.errorHandler,
+  });
   final FirebaseAuth firebaseAuthInstance;
   final FirebaseFirestore firestoreInstance;
+  final FirebaseErrorHandler errorHandler;
 
   Future<Either<String, UserModel>> featchUserData(String userId) async {
     try {
@@ -24,13 +29,8 @@ class AuthFirebaseService {
           userType: userDoc["UserType"],
         ),
       );
-    } on FirebaseException catch (e) {
-      debugPrint("create accounte auth :****************** ${e.message}");
-      return Left(e.message ?? 'An unknown error occurred.');
     } catch (e) {
-      debugPrint("create accounte auth :****************** $e");
-
-      return const Left('An unknown error occurred.');
+      return Left(errorHandler.handleExeptions(e));
     }
   }
 
@@ -44,7 +44,7 @@ class AuthFirebaseService {
     try {
       UserCredential userCredential = await firebaseAuthInstance
           .createUserWithEmailAndPassword(email: email, password: password);
-      
+
       await firestoreInstance
           .collection('users')
           .doc(userCredential.user!.uid)
@@ -64,13 +64,8 @@ class AuthFirebaseService {
           userType: usertype.name,
         ),
       );
-    } on FirebaseException catch (e) {
-      debugPrint("create accounte auth :****************** ${e.message}");
-      return Left(e.message ?? 'An unknown error occurred.');
     } catch (e) {
-      debugPrint("create accounte auth :****************** $e");
-
-      return const Left('An unknown error occurred.');
+      return Left(errorHandler.handleExeptions(e));
     }
   }
 
@@ -94,10 +89,8 @@ class AuthFirebaseService {
           userType: userDoc["UserType"],
         ),
       );
-    } on FirebaseException catch (e) {
-      return Left(e.message ?? 'An unknown error occurred.');
     } catch (e) {
-      return const Left('An unknown error occurred.');
+      return Left(errorHandler.handleExeptions(e));
     }
   }
 
@@ -105,10 +98,8 @@ class AuthFirebaseService {
     try {
       await firebaseAuthInstance.signOut();
       return "Logged Out Successfully";
-    } on FirebaseException catch (e) {
-      return e.message ?? 'An unknown error occurred.';
     } catch (e) {
-      return 'An unknown error occurred.';
+      return errorHandler.handleExeptions(e);
     }
   }
 }
