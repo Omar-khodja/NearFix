@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fixnear/features/Auth/model/user_model.dart';
 import 'package:fixnear/features/Auth/service/auth_fiirebase_service.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,6 +18,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
 
   void checkAuthStatus() async {
     final user = firebaseAuthInstance.currentUser;
+    emit(const AuthLoadingState());
 
     if (user != null) {
       final response = await authFiirebaseService.featchUserData(user.uid);
@@ -57,6 +59,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
     String phoneNumber,
     String email,
     String password,
+    UserType usertype,
   ) async {
     emit(const AuthLoadingState());
 
@@ -65,6 +68,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
       phoneNumber,
       email,
       password,
+      usertype,
     );
     await response.fold(
       ifLeft: (failure) {

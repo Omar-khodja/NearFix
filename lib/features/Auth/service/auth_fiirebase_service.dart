@@ -21,6 +21,7 @@ class AuthFirebaseService {
           fullName: userDoc['FullName'],
           phoneNumber: userDoc['PhoneNumber'],
           email: userDoc['Email'],
+          userType: userDoc["UserType"],
         ),
       );
     } on FirebaseException catch (e) {
@@ -38,10 +39,12 @@ class AuthFirebaseService {
     String phoneNumber,
     String email,
     String password,
+    UserType usertype,
   ) async {
     try {
       UserCredential userCredential = await firebaseAuthInstance
           .createUserWithEmailAndPassword(email: email, password: password);
+      
       await firestoreInstance
           .collection('users')
           .doc(userCredential.user!.uid)
@@ -50,6 +53,7 @@ class AuthFirebaseService {
             'FullName': fullName,
             'PhoneNumber': phoneNumber,
             'Email': email,
+            "UserType": usertype.name,
           });
       return Right(
         UserModel(
@@ -57,6 +61,7 @@ class AuthFirebaseService {
           fullName: fullName,
           phoneNumber: phoneNumber,
           email: email,
+          userType: usertype.name,
         ),
       );
     } on FirebaseException catch (e) {
@@ -86,6 +91,7 @@ class AuthFirebaseService {
           fullName: userDoc['FullName'],
           phoneNumber: userDoc['PhoneNumber'],
           email: userDoc['Email'],
+          userType: userDoc["UserType"],
         ),
       );
     } on FirebaseException catch (e) {
@@ -96,9 +102,9 @@ class AuthFirebaseService {
   }
 
   Future<String> singOut() async {
-    try{
-    await firebaseAuthInstance.signOut();
-    return"Logged Out Successfully";
+    try {
+      await firebaseAuthInstance.signOut();
+      return "Logged Out Successfully";
     } on FirebaseException catch (e) {
       return e.message ?? 'An unknown error occurred.';
     } catch (e) {

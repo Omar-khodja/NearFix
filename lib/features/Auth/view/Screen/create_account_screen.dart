@@ -3,6 +3,7 @@ import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
+import 'package:fixnear/features/Auth/model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,6 +21,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  UserType selecteType = UserType.customer;
 
   @override
   didChangeDependencies() {
@@ -44,6 +46,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         phoneNumberController.text,
         emailController.text,
         passwordController.text,
+        selecteType,
       );
     }
   }
@@ -243,6 +246,29 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 icon: Icons.email,
                                 validator: (value) => passwordValidator(value),
                               ),
+                              const SizedBox(height: 12),
+                              RadioGroup<UserType>(
+                                groupValue: selecteType,
+                                onChanged: (value) => setState(() {
+                                  selecteType = value!;
+                                }),
+                                child: const Row(
+                                  children: [
+                                    Expanded(
+                                      child: RadioListTile<UserType>(
+                                        value: UserType.customer,
+                                        title: Text('Customer'),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: RadioListTile<UserType>(
+                                        value: UserType.provider,
+                                        title: Text('Provider'),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
 
                               const SizedBox(height: 12),
                               Row(
@@ -268,13 +294,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   child: AbsorbPointer(
                     child: ColoredBox(
                       color: Colors.black54,
-                      child: Center(child: Column(
-                        children: [
-                          CircularProgressIndicator(),
-                          SizedBox(height: 8,),
-                          Text("wait a minute...")
-                        ],
-                      )),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            CircularProgressIndicator(),
+                            SizedBox(height: 8),
+                            Text("wait a minute..."),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),

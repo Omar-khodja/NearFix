@@ -1,5 +1,8 @@
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
+import 'package:fixnear/features/chat/view/Screen/chat_screen.dart';
+import 'package:fixnear/features/explore/view/Screen/explore_screen.dart';
+import 'package:fixnear/features/profile/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,16 +15,26 @@ class NavigationScreen extends StatefulWidget {
 }
 
 class _NavigationScreenState extends State<NavigationScreen> {
+  int currentIndex = 0;
+  final List<Widget> screens = [ExploreScreen(), ChatScreen(), ProfileScreen()];
+  static const List<String> titles = ["Explore", "Chat", "Profile"];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: PrimaryButton(
-          onPressed: () {
-            context.read<AuthCubit>().singOut();
-          },
-          text: "logOut",
-        ),
+      appBar: AppBar(title: Text(titles[currentIndex])),
+      body: screens[currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+        onTap: (value) => setState(() {
+          currentIndex = value;
+        }),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.explore), label: "Explore"),
+          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Chat"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+        elevation: 4,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
       ),
     );
   }
