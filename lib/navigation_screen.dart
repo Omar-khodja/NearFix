@@ -1,11 +1,8 @@
-import 'package:fixnear/core/widget/primary_button.dart';
-import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/chat/view/Screen/chat_screen.dart';
 import 'package:fixnear/features/explore/view/Screen/explore_screen.dart';
 import 'package:fixnear/features/profile/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});

@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/features/Auth/model/user_model.dart';
 import 'package:fixnear/features/Auth/service/auth_fiirebase_service.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
 
@@ -24,7 +23,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
       final response = await authFiirebaseService.featchUserData(user.uid);
       await response.fold(
         ifLeft: (failure) {
-          emit(AuthFailedState(failure));
+          emit(const UnAuthenticatedState());
         },
         ifRight: (user) {
           emit(AuthenticatedState(user));
@@ -73,11 +72,9 @@ class AuthCubit extends Cubit<AuthCubitState> {
     await response.fold(
       ifLeft: (failure) {
         emit(AuthFailedState(failure));
-        debugPrint("create accounte failed");
       },
       ifRight: (user) {
         emit(AuthenticatedState(user));
-        debugPrint("AUTHENTICATED");
       },
     );
   }

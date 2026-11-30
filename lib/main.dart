@@ -26,8 +26,19 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: AppTheme.darkTheme,
-      home: BlocBuilder<AuthCubit, AuthCubitState>(
-         builder: (context, state) {
+      home: BlocConsumer<AuthCubit, AuthCubitState>(
+        listener: (context, state) {
+          if (state is AuthFailedState) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                duration: const Duration(seconds: 3),
+                backgroundColor: Theme.of(context).colorScheme.error,
+                content: Text(state.message),
+              ),
+            );
+          }
+        },
+        builder: (context, state) {
           if (state is AuthLoadingState) {
             return const Splashscreen();
           }
@@ -36,7 +47,7 @@ class MyApp extends StatelessWidget {
             return const NavigationScreen();
           }
 
-          return const LoginScreen() ;
+          return const LoginScreen();
         },
       ),
     );
