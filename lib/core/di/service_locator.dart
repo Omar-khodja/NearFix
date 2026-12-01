@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
+import 'package:fixnear/core/di/init_explore_feature.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:get_it/get_it.dart';
 
@@ -11,4 +12,5 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
   sl.registerLazySingleton<FirebaseErrorHandler>(() => FirebaseErrorHandler());
   initAuthFeature(sl);
+  initExploreFeature(sl);
 }

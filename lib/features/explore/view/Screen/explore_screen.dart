@@ -1,4 +1,7 @@
+import 'package:fixnear/features/explore/controler/explore_cubit.dart';
+import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -9,35 +12,71 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
+  MapboxMap? _mapboxMap;
+  @override
+  initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ExploreCubit>().getCurrentLocation();
+    });
+  }
+
+  Future<void> _enableLocationPuck(MapboxMap map) async {
+    await map.location.updateSettings(
+      LocationComponentSettings(
+        enabled: true,
+        pulsingEnabled: true,
+        pulsingColor: 0xFF4285F4,
+        puckBearingEnabled: true,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: MapWidget(
-            styleUri: MapboxStyles.OUTDOORS,
-            textureView: false,
-            viewport: CameraViewportState(
-              center: Point(coordinates: Position(3.0420, 36.752)),
-              zoom: 12.0,
+    return BlocListener<ExploreCubit, ExploreCubitState>(
+      listener: (context, state) async {
+        if (state is ExploreErrorState) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.errorMessage),
+              backgroundColor: Colors.red,
             ),
-            onMapCreated: (mapboxMap) async {
-                 final circleManager = await mapboxMap.annotations
-                  .createCircleAnnotationManager();
-
-              await circleManager.create(
-                CircleAnnotationOptions(
-                  geometry: Point(coordinates: Position(3.0420, 36.752)),
-                  circleRadius: 8.0,
-                  circleColor: 0xFF4285F4, // blue
-                  circleStrokeColor: 0xFFFFFFFF, // white border
-                  circleStrokeWidth: 3.0,
+          );
+        }
+        if (state is ExploreHaveLocationsState) {
+          await _mapboxMap?.flyTo(
+            CameraOptions(
+              center: Point(
+                coordinates: Position(
+                  state.currentLocation.longitude,
+                  state.currentLocation.latitude,
                 ),
-              );
-            },
+              ),
+              zoom: 15,
+            ),
+            MapAnimationOptions(duration: 1000),
+          );
+        }
+      },
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: MapWidget(
+              styleUri: MapboxStyles.STANDARD,
+              viewport: CameraViewportState(
+                center: Point(coordinates: Position(3.0420, 36.752)),
+                zoom: 12.0,
+              ),
+              onMapCreated: (mapboxMap) async {
+                _mapboxMap = mapboxMap;
+
+                _enableLocationPuck(mapboxMap);
+              },
+            ),
           ),
-        ),
-      ],
+        ],
+      )
     );
   }
 }

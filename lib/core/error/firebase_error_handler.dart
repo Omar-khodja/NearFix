@@ -15,12 +15,15 @@ class FirebaseErrorHandler {
         );
         return error.message ?? 'Firebase error occurred';
       case LocationServiceDisabled():
+        AppLogger.error('location service is disabled', error: error);
         return 'Location service is disabled';
 
       case LocationPermissionDeniedException():
+        AppLogger.error('location service is disabled', error: error);
         return 'Location permission denied';
 
       case LocationPermissionDeniedForeverException():
+        AppLogger.error('location service is disabled', error: error);
         return 'Location permission permanently denied. Open settings.';
       default:
         AppLogger.error(error.toString(), error: error);
