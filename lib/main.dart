@@ -8,10 +8,15 @@ import 'package:fixnear/splashscreen.dart';
 import 'package:fixnear/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await dotenv.load(fileName: ".env");
+  MapboxOptions.setAccessToken(dotenv.env['MAPBOX_ACCESS_TOKEN']!);
+
   await setupServiceLocator();
   runApp(
     BlocProvider(create: (context) => sl<AuthCubit>(), child: const MyApp()),

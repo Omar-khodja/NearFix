@@ -1,20 +1,31 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/core/error/applogger.dart';
+import 'package:fixnear/core/error/exceptions.dart';
 
 class FirebaseErrorHandler {
   new();
   String handleExeptions(Object error) {
-    if (error is FirebaseException) {
-      AppLogger.error(
-        error.message ?? 'Firebase error',
-        error: error,
-        tag: error.plugin,
-        stackTrace: error.stackTrace,
-      );
-      return error.message ?? 'Firebase error occurred';
-    }
-    AppLogger.error(error.toString(), error: error);
+    switch (error) {
+      case FirebaseException():
+        AppLogger.error(
+          error.message ?? 'Firebase error',
+          error: error,
+          tag: error.plugin,
+          stackTrace: error.stackTrace,
+        );
+        return error.message ?? 'Firebase error occurred';
+      case LocationServiceDisabled():
+        return 'Location service is disabled';
 
-    return 'An unknown error occurred';
+      case LocationPermissionDeniedException():
+        return 'Location permission denied';
+
+      case LocationPermissionDeniedForeverException():
+        return 'Location permission permanently denied. Open settings.';
+      default:
+        AppLogger.error(error.toString(), error: error);
+
+        return 'An unknown error occurred';
+    }
   }
 }

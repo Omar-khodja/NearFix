@@ -1,7 +1,5 @@
-import 'package:fixnear/core/widget/primary_button.dart';
-import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -13,13 +11,33 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: PrimaryButton(
-        onPressed: () {
-          context.read<AuthCubit>().singOut();
-        },
-        text: "logOut",
-      ),
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: MapWidget(
+            styleUri: MapboxStyles.OUTDOORS,
+            textureView: false,
+            viewport: CameraViewportState(
+              center: Point(coordinates: Position(3.0420, 36.752)),
+              zoom: 12.0,
+            ),
+            onMapCreated: (mapboxMap) async {
+                 final circleManager = await mapboxMap.annotations
+                  .createCircleAnnotationManager();
+
+              await circleManager.create(
+                CircleAnnotationOptions(
+                  geometry: Point(coordinates: Position(3.0420, 36.752)),
+                  circleRadius: 8.0,
+                  circleColor: 0xFF4285F4, // blue
+                  circleStrokeColor: 0xFFFFFFFF, // white border
+                  circleStrokeWidth: 3.0,
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
