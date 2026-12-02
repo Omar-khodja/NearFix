@@ -1,0 +1,78 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get forgotPassword => 'Forgot Password';
+
+  @override
+  String get logIn => 'Sign in';
+
+  @override
+  String get signIn => 'Sign in & Locate Repairs';
+
+  @override
+  String get authTitle => 'Find Trusted Phone Repairs In Minutes';
+
+  @override
+  String get authBio =>
+      'Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get provider => 'Provider';
+
+  @override
+  String get loadingMessage => 'Wait a minute...';
+
+  @override
+  String get emailRequired => 'Email is required';
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get passwordRequired => 'Password is required';
+
+  @override
+  String get shortPassword => 'Password is too short';
+
+  @override
+  String get phoneNumberRequired => 'Phone number is required';
+
+  @override
+  String get invalidPhoneNumber => 'Enter a valid phone number';
+
+  @override
+  String get fullNameRequired => 'Full name is required';
+
+  @override
+  String get invalidFullName => 'Enter a valid name';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get chatScreen => 'Chat Screen';
+}

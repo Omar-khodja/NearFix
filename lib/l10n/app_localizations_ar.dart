@@ -1,0 +1,78 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور';
+
+  @override
+  String get logIn => 'تسجيل الدخول';
+
+  @override
+  String get signIn => 'تسجيل الدخول والعثور على خدمات الإصلاح';
+
+  @override
+  String get authTitle => 'اعثر على خدمات إصلاح الهواتف الموثوقة في دقائق';
+
+  @override
+  String get authBio =>
+      'تشخيص فوري، وفنيون متنقلون إلى موقعك، أو متاجر إصلاح موثوقة قريبة منك.';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get customer => 'عميل';
+
+  @override
+  String get provider => 'مزود خدمة';
+
+  @override
+  String get loadingMessage => 'يرجى الانتظار...';
+
+  @override
+  String get emailRequired => 'البريد الإلكتروني مطلوب';
+
+  @override
+  String get invalidEmail => 'أدخل بريدًا إلكترونيًا صالحًا';
+
+  @override
+  String get passwordRequired => 'كلمة المرور مطلوبة';
+
+  @override
+  String get shortPassword => 'كلمة المرور قصيرة جدًا';
+
+  @override
+  String get phoneNumberRequired => 'رقم الهاتف مطلوب';
+
+  @override
+  String get invalidPhoneNumber => 'أدخل رقم هاتف صالحًا';
+
+  @override
+  String get fullNameRequired => 'الاسم الكامل مطلوب';
+
+  @override
+  String get invalidFullName => 'أدخل اسمًا صالحًا';
+
+  @override
+  String get logOut => 'تسجيل الخروج';
+
+  @override
+  String get chatScreen => 'المحادثات';
+}

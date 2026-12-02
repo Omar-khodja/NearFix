@@ -4,11 +4,13 @@ import 'package:fixnear/core/theme/app_theme.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
 import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:fixnear/splashscreen.dart';
 import 'package:fixnear/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 void main() async {
@@ -30,6 +32,17 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      locale: const Locale('en'),
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+      ],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: AppTheme.darkTheme,
       home: BlocConsumer<AuthCubit, AuthCubitState>(
         listener: (context, state) {

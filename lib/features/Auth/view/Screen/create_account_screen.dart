@@ -4,6 +4,7 @@ import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
 import 'package:fixnear/features/Auth/model/user_model.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -143,7 +144,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          "Find Trusted Phone Repairs In Minutes",
+                          AppLocalizations.of(context)!.authTitle,
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
                                 color: Colors.white.withValues(alpha: 0.8),
@@ -152,7 +153,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          "Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.",
+                          AppLocalizations.of(context)!.authBio,
+
                           style: Theme.of(context).textTheme.bodyLarge!
                               .copyWith(
                                 color: Colors.white.withValues(alpha: 0.5),
@@ -167,13 +169,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             Expanded(
                               child: SecondaryButton(
                                 onPressed: _onSingInPress,
-                                text: "Sign in",
+                                text: AppLocalizations.of(context)!.logIn,
                               ),
                             ),
                             Expanded(
                               child: PrimaryButton(
                                 onPressed: () {},
-                                text: "Create Account",
+                                text: AppLocalizations.of(context)!
+                                    .createAccount,
                               ),
                             ),
                           ],
@@ -200,13 +203,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               const SizedBox(height: 12),
 
                               Text(
-                                "FULL NAME",
+                                AppLocalizations.of(context)!.fullName,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
 
                               CustomEditeText(
                                 conteoller: fullNameController,
-                                text: "full name",
+                                text: AppLocalizations.of(context)!.fullName,
                                 icon: Icons.person,
                                 validator: (value) => fullNameeValidator(value),
                               ),
@@ -224,7 +227,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 validator: (value) => phoneValidator(value),
                               ),
                               Text(
-                                "EMAIL",
+                                AppLocalizations.of(context)!.email,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                               CustomEditeText(
@@ -236,7 +239,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               const SizedBox(height: 12),
 
                               Text(
-                                "PASSWORD",
+                                AppLocalizations.of(context)!.password,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
 
@@ -252,18 +255,24 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 onChanged: (value) => setState(() {
                                   selecteType = value!;
                                 }),
-                                child: const Row(
+                                child: Row(
                                   children: [
                                     Expanded(
                                       child: RadioListTile<UserType>(
                                         value: UserType.customer,
-                                        title: Text('Customer'),
+                                        title: Text(
+                                          AppLocalizations.of(context)!
+                                              .customer,
+                                        ),
                                       ),
                                     ),
                                     Expanded(
                                       child: RadioListTile<UserType>(
                                         value: UserType.provider,
-                                        title: Text('Provider'),
+                                        title: Text(
+                                          AppLocalizations.of(context)!
+                                              .provider,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -276,7 +285,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                   Expanded(
                                     child: PrimaryButton(
                                       onPressed: _submit,
-                                      text: "Create Account",
+                                      text: AppLocalizations.of(context)!
+                                          .createAccount,
                                     ),
                                   ),
                                 ],
@@ -290,16 +300,16 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 ],
               ),
               if (state is AuthLoadingState)
-                const Positioned.fill(
+                Positioned.fill(
                   child: AbsorbPointer(
                     child: ColoredBox(
                       color: Colors.black54,
                       child: Center(
                         child: Column(
                           children: [
-                            CircularProgressIndicator(),
-                            SizedBox(height: 8),
-                            Text("wait a minute..."),
+                            const CircularProgressIndicator(),
+                            const SizedBox(height: 8),
+                            Text(AppLocalizations.of(context)!.loadingMessage),
                           ],
                         ),
                       ),

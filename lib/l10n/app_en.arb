@@ -1,0 +1,36 @@
+{
+  "email": "Email",
+  "password": "Password",
+  "forgotPassword": "Forgot Password",
+  "logIn":"Sign in",
+  "signIn": "Sign in & Locate Repairs",
+
+  "authTitle": "Find Trusted Phone Repairs In Minutes",
+
+  "authBio": "Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.",
+
+  "createAccount": "Create Account",
+
+  "fullName": "Full Name",
+
+  "customer": "Customer",
+  "provider": "Provider",
+
+  "loadingMessage": "Wait a minute...",
+
+  "emailRequired": "Email is required",
+  "invalidEmail": "Enter a valid email",
+
+  "passwordRequired": "Password is required",
+  "shortPassword": "Password is too short",
+
+  "phoneNumberRequired": "Phone number is required",
+  "invalidPhoneNumber": "Enter a valid phone number",
+
+  "fullNameRequired": "Full name is required",
+  "invalidFullName": "Enter a valid name",
+
+  "logOut": "Log out",
+
+  "chatScreen": "Chat Screen"
+}

@@ -3,6 +3,7 @@ import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
 import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -106,14 +107,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    "Find Trusted Phone Repairs In Minutes",
+                    AppLocalizations.of(context)!.authTitle,
                     style: Theme.of(context).textTheme.headlineLarge!
                         .copyWith(color: Colors.white.withValues(alpha: 0.8)),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    "Instant diagnostics, mobile technicians to your door, or nearby verified repair stores.",
+                    AppLocalizations.of(context)!.authBio,
                     style: Theme.of(context).textTheme.bodyLarge!
                         .copyWith(color: Colors.white.withValues(alpha: 0.5)),
                     textAlign: TextAlign.center,
@@ -124,12 +125,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
-                        child: PrimaryButton(onPressed: () {}, text: "Sign in"),
+                        child: PrimaryButton(onPressed: () {}, text: AppLocalizations.of(context)!.logIn,
+                        ),
                       ),
                       Expanded(
                         child: SecondaryButton(
                           onPressed: _onCreateAccountepress,
-                          text: "Create Account",
+                          text: AppLocalizations.of(context)!.createAccount,
                         ),
                       ),
                     ],
@@ -154,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "EMAIL",
+                          AppLocalizations.of(context)!.email,
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         CustomEditeText(
@@ -168,11 +170,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "PASSWORD",
+                              AppLocalizations.of(context)!.password,
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                             Text(
-                              "Forget password?",
+                              AppLocalizations.of(context)!.forgotPassword,
                               style: Theme.of(context).textTheme.bodyLarge!
                                   .copyWith(
                                     color: Theme.of(context)
@@ -197,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: PrimaryButton(
                                 onPressed: _submit,
                                 tailingicon: Icons.login,
-                                text: "Sign in & Locate Repairs",
+                                text: AppLocalizations.of(context)!.signIn,
                               ),
                             ),
                           ],
