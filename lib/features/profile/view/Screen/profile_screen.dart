@@ -1,4 +1,5 @@
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
+import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/user_card_info.dart';
@@ -60,18 +61,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ],
                   ),
-                  CustomExpendedTail(
-                    title: AppLocalizations.of(context)!.appearance,
-                    leadingIcon: Icons.color_lens,
-                    children: [
-                      CustomListtailCard(
-                        title: AppLocalizations.of(context)!.darkMode,
-                      ),
-                      const SizedBox(height: 10),
-                      CustomListtailCard(
-                        title: AppLocalizations.of(context)!.lightMode,
-                      ),
-                    ],
+                  BlocBuilder<ThemeCubit, ThemeMode>(
+                    builder: (context, state) {
+                      return CustomExpendedTail(
+                        title: AppLocalizations.of(context)!.appearance,
+                        leadingIcon: Icons.color_lens,
+                        children: [
+                          CustomListtailCard(
+                            onTap: () =>
+                                context.read<ThemeCubit>().toggleTheme(),
+                            title: AppLocalizations.of(context)!.darkMode,
+                            trailingIcon: state == ThemeMode.dark ? Icons.check:null,
+                          ),
+                          const SizedBox(height: 10),
+                          CustomListtailCard(
+                            onTap: () => context.read<ThemeCubit>().toggleTheme(),
+                            title: AppLocalizations.of(context)!.lightMode,
+                            trailingIcon: state == ThemeMode.light
+                                ? Icons.check
+                                : null,
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   BlocBuilder<LanguageCubit, Locale>(
                     builder: (context, locale) => CustomExpendedTail(

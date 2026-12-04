@@ -17,7 +17,7 @@ class CustomRatingWidget extends StatelessWidget {
           itemCount: 5,
           itemSize: 20,
           itemBuilder: (context, _) =>
-              Icon(Icons.star, color: Theme.of(context).colorScheme.primary),
+              const Icon(Icons.star, color: Colors.amber),
           onRatingUpdate: (value) {},
         ),
         const SizedBox(width: 5),

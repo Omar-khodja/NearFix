@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
+import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/service_locator.dart';
 import 'package:fixnear/core/theme/app_theme.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
@@ -26,6 +27,7 @@ void main() async {
       providers: [
         BlocProvider(create: (context) => sl<AuthCubit>()),
         BlocProvider(create: (context) => sl<LanguageCubit>()),
+        BlocProvider(create: (context) => sl<ThemeCubit>()),
       ],
       child: const MyApp(),
     ),
@@ -39,41 +41,51 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<LanguageCubit, Locale>(
       builder: (context, locale) {
-        return MaterialApp(
-          title: 'Flutter Demo',
-          locale: locale,
-          supportedLocales: const [Locale('en'), Locale('ar')],
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          theme: AppTheme.darkTheme,
-          home: BlocConsumer<AuthCubit, AuthCubitState>(
-            listener: (context, state) {
-              if (state is AuthFailedState) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    duration: const Duration(seconds: 3),
-                    backgroundColor: Theme.of(context).colorScheme.error,
-                    content: Text(state.message),
-                  ),
-                );
-              }
-            },
-            builder: (context, state) {
-              if (state is AuthLoadingState) {
-                return const Splashscreen();
-              }
+        return BlocBuilder<ThemeCubit,ThemeMode >(
+          builder: (context, state) {
+            return MaterialApp(
+              title: 'Flutter Demo',
+              locale: locale,
+              supportedLocales: const [Locale('en'), Locale('ar')],
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: state,
+                themeAnimationDuration: const Duration(
+                milliseconds: 400,
+              ), 
+              themeAnimationCurve: Curves.easeInOut, 
+              home: BlocConsumer<AuthCubit, AuthCubitState>(
+                listener: (context, state) {
+                  if (state is AuthFailedState) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        duration: const Duration(seconds: 3),
+                        backgroundColor: Theme.of(context).colorScheme.error,
+                        content: Text(state.message),
+                      ),
+                    );
+                  }
+                },
+                builder: (context, state) {
+                  if (state is AuthLoadingState) {
+                    return const Splashscreen();
+                  }
 
-              if (state is AuthenticatedState) {
-                return const NavigationScreen();
-              }
+                  if (state is AuthenticatedState) {
+                    return const NavigationScreen();
+                  }
 
-              return const LoginScreen();
-            },
-          ),
+                  return const LoginScreen();
+                },
+              ),
+            );
+          },
         );
       },
     );

@@ -17,6 +17,7 @@ class CustomExpendedTail extends StatelessWidget {
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: Card(
         child: ExpansionTile(
+          maintainState: true,
           backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
           childrenPadding: const EdgeInsets.only(left: 12),
           initiallyExpanded: false,

@@ -7,7 +7,7 @@ class LanguageCubit extends Cubit<Locale> {
     : super(const Locale('en')) {
     loadLanguage();
   }
-  final LocalStorageService localStorageService;
+  final LocalStoragePreferenceService localStorageService;
   void loadLanguage() async {
     final languageCode = await localStorageService.getLanguage();
     emit(Locale(languageCode));
