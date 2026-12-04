@@ -32,5 +32,19 @@
 
   "logOut": "Log out",
 
-  "chatScreen": "Chat Screen"
+  "chatScreen": "Chat Screen",
+  
+  "locationServiceIsDisabled": "Location service is disabled. Please enable it to continue.",
+  "locationServiceIsDenied": "Location permission has been denied.",
+  "locationServiceIsPermanentlyDenied": "Location permission has been permanently denied. Please open the app settings and grant permission.",
+  "editProfile": "Edit Profile",
+  "phoneNumber": "Phone Number",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "darkMode": "Dark Mode",
+  "lightMode": "Light Mode",
+  "language": "Language",
+  "arabic": "Arabic",
+  "english": "English"
+
 }

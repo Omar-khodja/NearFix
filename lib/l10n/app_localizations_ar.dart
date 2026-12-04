@@ -75,4 +75,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatScreen => 'المحادثات';
+
+  @override
+  String get locationServiceIsDisabled =>
+      'خدمة تحديد الموقع غير مفعلة. يرجى تشغيلها للمتابعة.';
+
+  @override
+  String get locationServiceIsDenied => 'تم رفض صلاحية الوصول إلى الموقع.';
+
+  @override
+  String get locationServiceIsPermanentlyDenied =>
+      'تم رفض صلاحية الموقع بشكل دائم. يرجى فتح إعدادات التطبيق ومنح الصلاحية.';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get darkMode => 'الوضع الداكن';
+
+  @override
+  String get lightMode => 'الوضع الفاتح';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get arabic => 'العربية';
+
+  @override
+  String get english => 'الإنجليزية';
 }

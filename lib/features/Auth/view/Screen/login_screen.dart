@@ -1,7 +1,7 @@
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/Auth/controler/auth_cubit.dart';
+import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

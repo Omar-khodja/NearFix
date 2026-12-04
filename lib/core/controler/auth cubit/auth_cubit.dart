@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:fixnear/features/Auth/model/user_model.dart';
+import 'package:fixnear/core/models/user_model.dart';
 import 'package:fixnear/features/Auth/service/auth_fiirebase_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fixnear/features/Auth/controler/auth_cubit_state.dart';
+import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 
 class AuthCubit extends Cubit<AuthCubitState> {
   AuthCubit({

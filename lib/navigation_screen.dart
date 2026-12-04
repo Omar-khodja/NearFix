@@ -2,7 +2,7 @@ import 'package:fixnear/core/di/service_locator.dart';
 import 'package:fixnear/features/chat/view/Screen/chat_screen.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/explore/view/Screen/explore_screen.dart';
-import 'package:fixnear/features/profile/view/profile_screen.dart';
+import 'package:fixnear/features/profile/view/Screen/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,6 +15,7 @@ class NavigationScreen extends StatefulWidget {
 
 class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
+  int drawerIndex = 0;
   final List<Widget> screens = [
     BlocProvider(
       create: (context) => sl<ExploreCubit>(),
@@ -28,6 +29,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(titles[currentIndex])),
+    
       body: IndexedStack(
         index: currentIndex,
         children: screens,

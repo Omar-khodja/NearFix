@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:fixnear/features/Auth/model/user_model.dart';
+import 'package:fixnear/core/models/user_model.dart';
 
 sealed class AuthCubitState extends Equatable {
   const AuthCubitState();

@@ -39,8 +39,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
         if (state is ExploreErrorState) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage),
+              content: Text(
+                state.errorMessage,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
               backgroundColor: Colors.red,
+              
             ),
           );
         }
@@ -72,6 +76,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 _mapboxMap = mapboxMap;
 
                 _enableLocationPuck(mapboxMap);
+              },
+            ),
+          ),
+          Positioned(
+            bottom: 16,
+            right: 16,
+            child: IconButton(
+              icon: const Icon(Icons.my_location, size: 40),
+              color: Theme.of(context).colorScheme.onPrimary,
+              onPressed: () {
+                context.read<ExploreCubit>().getCurrentLocation();
               },
             ),
           ),

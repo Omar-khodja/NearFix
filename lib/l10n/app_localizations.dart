@@ -229,6 +229,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chat Screen'**
   String get chatScreen;
+
+  /// No description provided for @locationServiceIsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location service is disabled. Please enable it to continue.'**
+  String get locationServiceIsDisabled;
+
+  /// No description provided for @locationServiceIsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission has been denied.'**
+  String get locationServiceIsDenied;
+
+  /// No description provided for @locationServiceIsPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission has been permanently denied. Please open the app settings and grant permission.'**
+  String get locationServiceIsPermanentlyDenied;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get darkMode;
+
+  /// No description provided for @lightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
+  String get lightMode;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get arabic;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
 }
 
 class _AppLocalizationsDelegate

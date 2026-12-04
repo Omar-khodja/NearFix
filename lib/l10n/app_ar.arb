@@ -31,5 +31,18 @@
 
   "logOut": "تسجيل الخروج",
 
-  "chatScreen": "المحادثات"
+  "chatScreen": "المحادثات",
+
+  "locationServiceIsDisabled": "خدمة تحديد الموقع غير مفعلة. يرجى تشغيلها للمتابعة.",
+  "locationServiceIsDenied": "تم رفض صلاحية الوصول إلى الموقع.",
+  "locationServiceIsPermanentlyDenied": "تم رفض صلاحية الموقع بشكل دائم. يرجى فتح إعدادات التطبيق ومنح الصلاحية.",
+  "editProfile": "تعديل الملف الشخصي",
+  "phoneNumber": "رقم الهاتف",
+  "settings": "الإعدادات",
+  "appearance": "المظهر",
+  "darkMode": "الوضع الداكن",
+  "lightMode": "الوضع الفاتح",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "الإنجليزية"
 }

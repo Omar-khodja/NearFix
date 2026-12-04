@@ -75,4 +75,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatScreen => 'Chat Screen';
+
+  @override
+  String get locationServiceIsDisabled =>
+      'Location service is disabled. Please enable it to continue.';
+
+  @override
+  String get locationServiceIsDenied => 'Location permission has been denied.';
+
+  @override
+  String get locationServiceIsPermanentlyDenied =>
+      'Location permission has been permanently denied. Please open the app settings and grant permission.';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get darkMode => 'Dark Mode';
+
+  @override
+  String get lightMode => 'Light Mode';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get arabic => 'Arabic';
+
+  @override
+  String get english => 'English';
 }
