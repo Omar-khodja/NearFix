@@ -1,3 +1,4 @@
+import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
@@ -71,11 +72,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             onTap: () =>
                                 context.read<ThemeCubit>().toggleTheme(),
                             title: AppLocalizations.of(context)!.darkMode,
-                            trailingIcon: state == ThemeMode.dark ? Icons.check:null,
+                            trailingIcon: state == ThemeMode.dark
+                                ? Icons.check
+                                : null,
                           ),
                           const SizedBox(height: 10),
                           CustomListtailCard(
-                            onTap: () => context.read<ThemeCubit>().toggleTheme(),
+                            onTap: () =>
+                                context.read<ThemeCubit>().toggleTheme(),
                             title: AppLocalizations.of(context)!.lightMode,
                             trailingIcon: state == ThemeMode.light
                                 ? Icons.check
@@ -111,6 +115,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  CustomListtailCard(
+                    title: AppLocalizations.of(context)!.logOut,
+                    onTap: () => context.read<AuthCubit>().singOut(),
+                    leadingIcon: Icons.logout,
                   ),
                 ],
               ),

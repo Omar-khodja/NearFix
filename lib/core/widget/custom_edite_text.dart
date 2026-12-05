@@ -23,7 +23,7 @@ class CustomEditeText extends StatelessWidget {
           filled: true,
           hintText: text,
           hintStyle: TextStyle(color: Colors.grey.shade500),
-          fillColor: Theme.of(context).colorScheme.surface
+          fillColor: Theme.of(context).colorScheme.surfaceContainer
               .withValues(alpha: 0.8),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           prefixIcon: Icon(icon),

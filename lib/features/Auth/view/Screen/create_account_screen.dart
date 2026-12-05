@@ -126,10 +126,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: [
                               BoxShadow(
-                                color: Theme.of(context).colorScheme.primary
-                                    .withValues(alpha: 0.5),
-                                blurRadius: 100,
-                                spreadRadius: 3,
+                                color: Theme.of(context).colorScheme.primary,
+                                blurRadius: 120,
+                                spreadRadius: 10,
                                 offset: Offset.zero,
                               ),
                             ],
@@ -246,7 +245,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               CustomEditeText(
                                 conteoller: passwordController,
                                 text: "********",
-                                icon: Icons.email,
+                                icon: Icons.lock,
                                 validator: (value) => passwordValidator(value),
                               ),
                               const SizedBox(height: 12),

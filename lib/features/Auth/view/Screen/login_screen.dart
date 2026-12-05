@@ -89,11 +89,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Theme.of(context).colorScheme.primary
-                              .withValues(alpha: 0.5),
-                          blurRadius: 100,
-                          spreadRadius: 3,
-                          offset: Offset.zero,
+                          color: Theme.of(context).colorScheme.primary,
+                          blurRadius: 120,
+                          spreadRadius: 10,
                         ),
                       ],
                     ),
@@ -143,7 +141,6 @@ class _LoginScreenState extends State<LoginScreen> {
             Container(
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
               decoration: BoxDecoration(
-                color: Colors.black,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -189,7 +186,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         CustomEditeText(
                           conteoller: passwordController,
                           text: "********",
-                          icon: Icons.email,
+                          icon: Icons.lock,
                           validator: (value) => passwordValidator(value),
                         ),
                         const SizedBox(height: 12),

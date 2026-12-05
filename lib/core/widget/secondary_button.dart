@@ -15,7 +15,7 @@ class SecondaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           foregroundColor: Colors.white.withValues(alpha: 0.8),
-          backgroundColor: Colors.black,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
