@@ -218,11 +218,11 @@ abstract class AppLocalizations {
   /// **'Enter a valid name'**
   String get invalidFullName;
 
-  /// No description provided for @logOut.
+  /// No description provided for @singOut.
   ///
   /// In en, this message translates to:
-  /// **'Log out'**
-  String get logOut;
+  /// **'Sing Out'**
+  String get singOut;
 
   /// No description provided for @chatScreen.
   ///

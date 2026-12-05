@@ -71,7 +71,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidFullName => 'أدخل اسمًا صالحًا';
 
   @override
-  String get logOut => 'تسجيل الخروج';
+  String get singOut => 'تسجيل الخروج';
 
   @override
   String get chatScreen => 'المحادثات';

@@ -71,7 +71,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidFullName => 'Enter a valid name';
 
   @override
-  String get logOut => 'Log out';
+  String get singOut => 'Sing Out';
 
   @override
   String get chatScreen => 'Chat Screen';

@@ -2,6 +2,7 @@ import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
@@ -155,14 +156,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     leadingIcon: Icons.shield,
                   ),
-                  CustomListtailCard(
-                    title: AppLocalizations.of(context)!.logOut,
-                    onTap: () => context.read<AuthCubit>().singOut(),
-                    leadingIcon: Icons.logout,
-                  ),
+                
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            text: AppLocalizations.of(context)!.singOut,
+            onPressed: () => context.read<AuthCubit>().singOut(),
+            tailingicon: Icons.logout,
+            borderColor: Colors.redAccent,
+            tailingiconColor: Colors.redAccent,
+            textColor: Colors.redAccent,
           ),
         ],
       ),
