@@ -44,5 +44,10 @@
   "lightMode": "الوضع الفاتح",
   "language": "اللغة",
   "arabic": "العربية",
-  "english": "الإنجليزية"
+  "english": "الإنجليزية",
+    "support": "الدعم",
+  "account": "الحساب",
+  "preferences": "التفضيلات",
+  "helpeCenter": "مركز المساعدة",
+  "privacyPolicy": "سياسة الخصوصية"
 }

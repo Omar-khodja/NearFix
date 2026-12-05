@@ -51,6 +51,7 @@ dependencies:
   intl: ^0.20.0
   flutter_rating_bar: ^4.0.1
   shared_preferences: ^2.5.6
+  skeletonizer: ^3.0.0
   
 
 dev_dependencies:

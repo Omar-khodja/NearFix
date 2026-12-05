@@ -113,4 +113,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get english => 'English';
+
+  @override
+  String get support => 'SUPPORT';
+
+  @override
+  String get account => 'ACCOUNTE';
+
+  @override
+  String get preferences => 'PREFERENCES';
+
+  @override
+  String get helpeCenter => 'Helpe Center';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
 }

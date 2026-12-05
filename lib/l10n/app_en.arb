@@ -45,6 +45,11 @@
   "lightMode": "Light Mode",
   "language": "Language",
   "arabic": "Arabic",
-  "english": "English"
+  "english": "English",
+  "support":"SUPPORT",
+  "account":"ACCOUNTE",
+  "preferences":"PREFERENCES",
+  "helpeCenter": "Helpe Center",
+  "privacyPolicy": "Privacy Policy"
 
 }

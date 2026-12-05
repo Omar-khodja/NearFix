@@ -1,12 +1,15 @@
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
+import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
+import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
 import 'package:fixnear/features/profile/view/widget/user_card_info.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -32,8 +35,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
-                  const UserCardInfo(),
+                  BlocBuilder<AuthCubit, AuthCubitState>(
+                    builder: (context, state) {
+                      if (state is AuthenticatedState) {
+                        return UserCardInfo(
+                          name: state.user.fullName,
+                          profileImage: state.user.profileUrl,
+                          subtitle: state.user.userType,
+                        );
+                      }
+                      return const Skeletonizer(
+                        child: UserCardInfo(
+                          name: "fullName",
+                          profileImage: null,
+                          subtitle: "userType",
+                        ),
+                      );
+                    },
+                  ),
                   const SizedBox(height: 10),
 
                   CustomListtailCard(
@@ -45,6 +66,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     title: AppLocalizations.of(context)!.phoneNumber,
                     subtitle: '+213 557982512',
                     leadingIcon: Icons.phone,
+                  ),
+                  SectionTitleWidget(
+                    title: AppLocalizations.of(context)!.preferences,
                   ),
                   CustomExpendedTail(
                     title: AppLocalizations.of(context)!.settings,
@@ -115,6 +139,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  SectionTitleWidget(
+                    title: AppLocalizations.of(context)!.support,
+                  ),
+                  CustomListtailCard(
+                    title: AppLocalizations.of(context)!.helpeCenter,
+
+                    leadingIcon: Icons.question_mark_rounded,
+                    trailingIcon: Icons.arrow_forward_ios_rounded,
+                  ),
+                  CustomListtailCard(
+                    title: AppLocalizations.of(context)!.privacyPolicy,
+                    trailingIcon: Icons.arrow_forward_ios_rounded,
+
+                    leadingIcon: Icons.shield,
                   ),
                   CustomListtailCard(
                     title: AppLocalizations.of(context)!.logOut,
