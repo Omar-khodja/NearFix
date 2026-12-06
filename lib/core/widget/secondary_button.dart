@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widget_previews.dart';
 
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
@@ -15,7 +16,6 @@ class SecondaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String text;
   final Color? textColor;
-
   final IconData? leadingicon;
   final IconData? tailingicon;
   final Color? tailingiconColor;
@@ -28,8 +28,7 @@ class SecondaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          side: BorderSide(color: borderColor ?? Colors.white, width: 1),
-          foregroundColor: Colors.white.withValues(alpha: 0.8),
+          side: BorderSide(color: borderColor ?? Colors.black, width: 1),
           backgroundColor: Theme.of(context).colorScheme.surface,
 
           elevation: 0,
@@ -49,7 +48,7 @@ class SecondaryButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: textColor ?? Colors.white,
+                color: textColor ?? Colors.black,
               ),
             ),
             if (tailingicon != null) const SizedBox(width: 8),
@@ -60,4 +59,6 @@ class SecondaryButton extends StatelessWidget {
       ),
     );
   }
+  
 }
+

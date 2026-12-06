@@ -7,11 +7,13 @@ class CustomEditeText extends StatelessWidget {
     required this.text,
     required this.icon,
     required this.validator,
+    this.textInputType,
   });
   final TextEditingController conteoller;
   final String text;
   final IconData icon;
   final String? Function(String?)? validator;
+  final TextInputType? textInputType;
 
   @override
   Widget build(BuildContext context) {
@@ -19,11 +21,12 @@ class CustomEditeText extends StatelessWidget {
       height: 48,
       child: TextFormField(
         controller: conteoller,
+        keyboardType: textInputType,
         decoration: InputDecoration(
           filled: true,
           hintText: text,
           hintStyle: TextStyle(color: Colors.grey.shade500),
-          fillColor: Theme.of(context).colorScheme.surfaceContainer
+          fillColor: Theme.of(context).colorScheme.surface
               .withValues(alpha: 0.8),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           prefixIcon: Icon(icon),
@@ -41,8 +44,7 @@ class CustomEditeText extends StatelessWidget {
             borderSide: BorderSide.none,
           ),
         ),
-        validator: validator
-        
+        validator: validator,
       ),
     );
   }

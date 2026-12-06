@@ -85,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
+                      color: Colors.black,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -107,14 +107,20 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(
                     AppLocalizations.of(context)!.authTitle,
                     style: Theme.of(context).textTheme.headlineLarge!
-                        .copyWith(color: Colors.white.withValues(alpha: 0.8)),
+                        .copyWith(
+                      color: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: .8),
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context)!.authBio,
                     style: Theme.of(context).textTheme.bodyLarge!
-                        .copyWith(color: Colors.white.withValues(alpha: 0.5)),
+                        .copyWith(
+                      color: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: .8),
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
@@ -126,8 +132,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: PrimaryButton(onPressed: () {}, text: AppLocalizations.of(context)!.logIn,
                         ),
                       ),
+                      const SizedBox(width: 5),
                       Expanded(
                         child: SecondaryButton(
+                          textColor: Theme.of(context).colorScheme.onSurface,
+                          borderColor: Theme.of(context).colorScheme.onSurface,
                           onPressed: _onCreateAccountepress,
                           text: AppLocalizations.of(context)!.createAccount,
                         ),
@@ -138,73 +147,77 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                children: [
-                  const SizedBox(height: 24),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Theme.of(context).colorScheme.surfaceContainer
+                ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 24),
 
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.email,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                        CustomEditeText(
-                          conteoller: emailController,
-                          text: "techrepair@fixnear.io ",
-                          icon: Icons.email,
-                          validator: (value) => emailValidator(value),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              AppLocalizations.of(context)!.password,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                            Text(
-                              AppLocalizations.of(context)!.forgotPassword,
-                              style: Theme.of(context).textTheme.bodyLarge!
-                                  .copyWith(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
-                                  ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-
-                        CustomEditeText(
-                          conteoller: passwordController,
-                          text: "********",
-                          icon: Icons.lock,
-                          validator: (value) => passwordValidator(value),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: PrimaryButton(
-                                onPressed: _submit,
-                                tailingicon: Icons.login,
-                                text: AppLocalizations.of(context)!.signIn,
+                    Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppLocalizations.of(context)!.email,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                          CustomEditeText(
+                            conteoller: emailController,
+                            text: "techrepair@fixnear.io ",
+                            icon: Icons.email,
+                            validator: (value) => emailValidator(value),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                AppLocalizations.of(context)!.password,
+                                style: Theme.of(context).textTheme.bodyLarge,
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                              Text(
+                                AppLocalizations.of(context)!.forgotPassword,
+                                style: Theme.of(context).textTheme.bodyLarge!
+                                    .copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
+                                    ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+
+                          CustomEditeText(
+                            conteoller: passwordController,
+                            text: "********",
+                            icon: Icons.lock,
+                            validator: (value) => passwordValidator(value),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: PrimaryButton(
+                                  onPressed: _submit,
+                                  tailingicon: Icons.login,
+                                  text: AppLocalizations.of(context)!.signIn,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

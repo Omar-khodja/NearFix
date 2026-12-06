@@ -122,7 +122,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       children: [
                         Container(
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.surface,
+                            color: Colors.black,
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: [
                               BoxShadow(
@@ -146,7 +146,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           AppLocalizations.of(context)!.authTitle,
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Colors.white.withValues(alpha: 0.8),
+                                color: Theme.of(context).colorScheme.onSurface
+                                    .withValues(alpha: .8),
                               ),
                           textAlign: TextAlign.center,
                         ),
@@ -156,7 +157,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
                           style: Theme.of(context).textTheme.bodyLarge!
                               .copyWith(
-                                color: Colors.white.withValues(alpha: 0.5),
+                                color: Theme.of(context).colorScheme.onSurface
+                                    .withValues(alpha: .8),
                               ),
                           textAlign: TextAlign.center,
                         ),
@@ -169,8 +171,16 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               child: SecondaryButton(
                                 onPressed: _onSingInPress,
                                 text: AppLocalizations.of(context)!.logIn,
+                                textColor: Theme.of(context)
+                                    .colorScheme
+                                    .onSurface,
+                                borderColor: Theme.of(context)
+                                    .colorScheme
+                                    .onSurface,
+                                    
                               ),
                             ),
+                            const SizedBox(width: 5),
                             Expanded(
                               child: PrimaryButton(
                                 onPressed: () {},
@@ -184,116 +194,121 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 24),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surfaceContainer,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 24),
 
-                        Form(
-                          key: _formKey,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: 12),
+                          Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 12),
 
-                              Text(
-                                AppLocalizations.of(context)!.fullName,
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
+                                Text(
+                                  AppLocalizations.of(context)!.fullName,
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
 
-                              CustomEditeText(
-                                conteoller: fullNameController,
-                                text: AppLocalizations.of(context)!.fullName,
-                                icon: Icons.person,
-                                validator: (value) => fullNameeValidator(value),
-                              ),
-                              const SizedBox(height: 12),
+                                CustomEditeText(
+                                  conteoller: fullNameController,
+                                  text: AppLocalizations.of(context)!.fullName,
+                                  icon: Icons.person,
+                                  validator: (value) =>
+                                      fullNameeValidator(value),
+                                ),
+                                const SizedBox(height: 12),
 
-                              Text(
-                                "PHONE NUMBER",
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
+                                Text(
+                                  "PHONE NUMBER",
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
 
-                              CustomEditeText(
-                                conteoller: phoneNumberController,
-                                text: "0123 456 7890",
-                                icon: Icons.phone,
-                                validator: (value) => phoneValidator(value),
-                              ),
-                              Text(
-                                AppLocalizations.of(context)!.email,
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
-                              CustomEditeText(
-                                conteoller: emailController,
-                                text: "techrepair@fixnear.io ",
-                                icon: Icons.email,
-                                validator: (value) => emailValidator(value),
-                              ),
-                              const SizedBox(height: 12),
+                                CustomEditeText(
+                                  conteoller: phoneNumberController,
+                                  text: "0123 456 7890",
+                                  icon: Icons.phone,
+                                  validator: (value) => phoneValidator(value),
+                                ),
+                                Text(
+                                  AppLocalizations.of(context)!.email,
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
+                                CustomEditeText(
+                                  conteoller: emailController,
+                                  text: "techrepair@fixnear.io ",
+                                  icon: Icons.email,
+                                  validator: (value) => emailValidator(value),
+                                ),
+                                const SizedBox(height: 12),
 
-                              Text(
-                                AppLocalizations.of(context)!.password,
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
+                                Text(
+                                  AppLocalizations.of(context)!.password,
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
 
-                              CustomEditeText(
-                                conteoller: passwordController,
-                                text: "********",
-                                icon: Icons.lock,
-                                validator: (value) => passwordValidator(value),
-                              ),
-                              const SizedBox(height: 12),
-                              RadioGroup<UserType>(
-                                groupValue: selecteType,
-                                onChanged: (value) => setState(() {
-                                  selecteType = value!;
-                                }),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: RadioListTile<UserType>(
-                                        value: UserType.customer,
-                                        title: Text(
-                                          AppLocalizations.of(context)!
-                                              .customer,
+                                CustomEditeText(
+                                  conteoller: passwordController,
+                                  text: "********",
+                                  icon: Icons.lock,
+                                  validator: (value) =>
+                                      passwordValidator(value),
+                                ),
+                                const SizedBox(height: 12),
+                                RadioGroup<UserType>(
+                                  groupValue: selecteType,
+                                  onChanged: (value) => setState(() {
+                                    selecteType = value!;
+                                  }),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: RadioListTile<UserType>(
+                                          value: UserType.customer,
+                                          title: Text(
+                                            AppLocalizations.of(context)!
+                                                .customer,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    Expanded(
-                                      child: RadioListTile<UserType>(
-                                        value: UserType.provider,
-                                        title: Text(
-                                          AppLocalizations.of(context)!
-                                              .provider,
+                                      Expanded(
+                                        child: RadioListTile<UserType>(
+                                          value: UserType.provider,
+                                          title: Text(
+                                            AppLocalizations.of(context)!
+                                                .provider,
+                                          ),
                                         ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(height: 12),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: PrimaryButton(
+                                        onPressed: _submit,
+                                        text: AppLocalizations.of(context)!
+                                            .createAccount,
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-
-                              const SizedBox(height: 12),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: PrimaryButton(
-                                      onPressed: _submit,
-                                      text: AppLocalizations.of(context)!
-                                          .createAccount,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],

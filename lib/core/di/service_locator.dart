@@ -4,6 +4,7 @@ import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
 import 'package:fixnear/core/di/init_explore_feature.dart';
+import 'package:fixnear/core/di/init_shop_feature.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/service/local_storage_service.dart';
 import 'package:get_it/get_it.dart';
@@ -26,4 +27,5 @@ Future<void> setupServiceLocator() async {
   );
   initAuthFeature(sl);
   initExploreFeature(sl);
+  initShopFeature(sl);
 }

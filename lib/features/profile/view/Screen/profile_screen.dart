@@ -84,6 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         title: 'Notification Settings',
                         leadingIcon: Icons.notifications,
                         trailingIcon: Icons.arrow_forward_ios,
+                        
                       ),
                     ],
                   ),
@@ -92,6 +93,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       return CustomExpendedTail(
                         title: AppLocalizations.of(context)!.appearance,
                         leadingIcon: Icons.color_lens,
+                 
                         children: [
                           CustomListtailCard(
                             onTap: () =>

@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class CustomRatingWidget extends StatelessWidget {
-  const CustomRatingWidget({super.key});
-
+  const CustomRatingWidget({super.key, required this.ratingStare,required this.verified});
+  final int ratingStare;
+  final int verified;
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Text("3", style: Theme.of(context).textTheme.bodyLarge),
+        Text(
+          ratingStare.toString(),
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
         const SizedBox(width: 5),
         RatingBar.builder(
           initialRating: 3,
@@ -21,7 +25,7 @@ class CustomRatingWidget extends StatelessWidget {
           onRatingUpdate: (value) {},
         ),
         const SizedBox(width: 5),
-        Text("(215 verified)", style: Theme.of(context).textTheme.bodySmall),
+        Text("($verified verified)", style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }
