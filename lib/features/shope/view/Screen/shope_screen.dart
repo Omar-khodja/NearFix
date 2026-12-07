@@ -1,6 +1,8 @@
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
+import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/cubit/service_menu_cubit.dart';
@@ -17,10 +19,33 @@ class ShopeScreen extends StatefulWidget {
 }
 
 class _ShopeScreenState extends State<ShopeScreen> {
-  final TextEditingController modelNameController = TextEditingController();
-  final TextEditingController priceController = TextEditingController();
+  final TextEditingController _modelNameController = TextEditingController();
+  final TextEditingController _priceController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   ServiceMenuCategory? selectedCategory;
+  static const Map<String, IconData> iconsMenu = {
+    "screen": Icons.phone_android,
+    "battery": Icons.battery_charging_full,
+    "chargingPort": Icons.usb,
+    "camera": Icons.camera_alt_rounded,
+    "audio": Icons.multitrack_audio_rounded,
+    "waterDamage": Icons.water_drop_outlined,
+    "software": Icons.device_unknown_sharp,
+  };
+
+  @override
+  void dispose() {
+    _modelNameController.dispose();
+    _priceController.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<ServiceMenuCubit>().featchMenu();
+  }
 
   String? modelNAmeValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -44,12 +69,12 @@ class _ShopeScreenState extends State<ShopeScreen> {
       context.read<ServiceMenuCubit>().addItemToMenu(
         ServiceMenuModel(
           category: selectedCategory!,
-          modelName: modelNameController.text,
-          price: double.parse(priceController.text),
+          modelName: _modelNameController.text,
+          price: double.parse(_priceController.text),
         ),
       );
-      modelNameController.clear();
-      priceController.clear();
+      _modelNameController.clear();
+      _priceController.clear();
       Navigator.of(context).pop();
     }
   }
@@ -71,14 +96,14 @@ class _ShopeScreenState extends State<ShopeScreen> {
               const SizedBox(height: 12),
 
               CustomEditeText(
-                conteoller: modelNameController,
+                conteoller: _modelNameController,
                 text: "Model Name",
                 icon: Icons.phone_android,
                 validator: (value) => modelNAmeValidator(value),
               ),
               const SizedBox(height: 8),
               CustomEditeText(
-                conteoller: priceController,
+                conteoller: _priceController,
                 text: "Price",
                 icon: Icons.attach_money_outlined,
                 validator: (value) => priceValidator(value),
@@ -176,16 +201,58 @@ class _ShopeScreenState extends State<ShopeScreen> {
           ),
           const SizedBox(height: 8),
           BlocConsumer<ServiceMenuCubit, ServiceMenuState>(
-            builder: (context, state) {
-              return SizedBox();
-            },
             listener: (context, state) {
               if (state is ServiceMenuData) {
-                debugPrint(state.menu.toString());
+                if (state.errorMessage != null) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+                }
               }
               if (state is ServiceMenuError) {
-                debugPrint(state.error);
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(state.error)));
               }
+            },
+            builder: (context, state) {
+              if (state is ServiceMenuLoading) {
+                return Column(
+                  children: List.generate(
+                    3,
+                    (index) => const CustomExpendedTail(
+                      title: "loding",
+                      leadingIcon: Icons.abc,
+                      children: [],
+                    ),
+                  ),
+                );
+              }
+              if (state is ServiceMenuData) {
+                return Column(
+                  children: [
+                    for (final category in ServiceMenuCategory.values)
+                      if (state.menu.any(
+                        (element) => element.category == category,
+                      ))
+                        CustomExpendedTail(
+                          title: category.label,
+                          leadingIcon: iconsMenu[category.name],
+                          children: state.menu
+                              .where((item) => item.category == category)
+                              .map(
+                                (item) => CustomListtailCard(
+                                  title: item.modelName,
+                                  subtitle: '${item.price} DA',
+                                ),
+                              )
+                              .toList(),
+                        ),
+                  ],
+                );
+              }
+              return const Text(
+                "You don't have menu yet! Click add button to add your menu",
+              );
             },
           ),
           const SizedBox(height: 8),
@@ -207,41 +274,3 @@ class _ShopeScreenState extends State<ShopeScreen> {
     );
   }
 }
-/*  CustomExpendedTail(
-            subTitle: "4000 - 10000 DZ",
-            collapsedBackgroundColor: Theme.of(context)
-                .colorScheme
-                .surfaceContainer,
-            title: "Screen Replacment",
-            leadingIcon: Icons.phone_android,
-            children: const [
-              CustomListtailCard(title: "Iphone 13", subtitle: "4000 DZ"),
-              CustomListtailCard(title: "Samsung S24", subtitle: "5000 DZ"),
-            ],
-          ),
-          CustomExpendedTail(
-            subTitle: "4000 - 10000 DZ",
-
-            collapsedBackgroundColor: Theme.of(context)
-                .colorScheme
-                .surfaceContainer,
-            title: "Battery Swap",
-            leadingIcon: Icons.battery_full_rounded,
-            children: const [
-              CustomListtailCard(title: "Iphone 13", subtitle: "4000 DZ"),
-              CustomListtailCard(title: "Samsung S24", subtitle: "5000 DZ"),
-            ],
-          ),
-          CustomExpendedTail(
-            subTitle: "4000 - 10000 DZ",
-
-            collapsedBackgroundColor: Theme.of(context)
-                .colorScheme
-                .surfaceContainer,
-            title: "Charging Port",
-            leadingIcon: Icons.electric_bolt,
-            children: const [
-              CustomListtailCard(title: "Iphone 13", subtitle: "4000 DZ"),
-              CustomListtailCard(title: "Samsung S24", subtitle: "5000 DZ"),
-            ],
-          ), */

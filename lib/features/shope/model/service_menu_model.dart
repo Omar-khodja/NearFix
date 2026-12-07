@@ -14,9 +14,9 @@ class ServiceMenuModel extends Equatable {
   List<Object?> get props => [modelName, category, price];
   factory ServiceMenuModel.fromJson(Map<String, dynamic> json) {
     return ServiceMenuModel(
-      category: json["Category"],
+      category: ServiceMenuCategoryExtension.fromString(json["Category"]),
       modelName: json["ModelName"],
-      price: json["Proce"],
+      price: json["Price"],
     );
   }
 }
@@ -30,23 +30,33 @@ enum ServiceMenuCategory {
   waterDamage,
   software,
 }
+
+
+
 extension ServiceMenuCategoryExtension on ServiceMenuCategory {
   String get label {
     switch (this) {
       case ServiceMenuCategory.screen:
-        return 'Screen';
+        return 'screen';
       case ServiceMenuCategory.battery:
-        return 'Battery';
+        return 'battery';
       case ServiceMenuCategory.chargingPort:
-        return 'Charging Port';
+        return 'chargingPort';
       case ServiceMenuCategory.camera:
-        return 'Camera';
+        return 'camera';
       case ServiceMenuCategory.audio:
-        return 'Audio';
+        return 'audio';
       case ServiceMenuCategory.waterDamage:
-        return 'Water Damage';
+        return 'waterDamage';
       case ServiceMenuCategory.software:
-        return 'Software';
+        return 'software';
     }
+  }
+
+  static ServiceMenuCategory fromString(String value) {
+    return ServiceMenuCategory.values.firstWhere(
+      (e) => e.name == value,
+      orElse: () => ServiceMenuCategory.screen,
+    );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widget_previews.dart';
 
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({

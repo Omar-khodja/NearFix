@@ -46,12 +46,14 @@ dependencies:
   mapbox_maps_flutter: ^3.36.0
   flutter_dotenv: ^6.0.2
   geolocator: ^14.1.2
+  logger: ^2.6.2
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.0
   flutter_rating_bar: ^4.0.1
   shared_preferences: ^2.5.6
   skeletonizer: ^3.0.0
+
   
 
 dev_dependencies:
