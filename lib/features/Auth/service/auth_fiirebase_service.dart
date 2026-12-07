@@ -55,6 +55,9 @@ class AuthFirebaseService {
             'Email': email,
             "UserType": usertype.name,
           });
+      if (usertype == UserType.provider) {
+        await _createShop(userCredential.user!.uid, phoneNumber, email);
+      }
       return Right(
         UserModel(
           uid: userCredential.user!.uid,
@@ -66,6 +69,29 @@ class AuthFirebaseService {
       );
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
+    }
+  }
+
+  Future<void> _createShop(
+    String userId,
+    String phoneNumber,
+    String email,
+  ) async {
+    try {
+      await firestoreInstance.collection('Shops').add({
+        "Id": userId,
+        'FullName': "",
+        'PhoneNumber': phoneNumber,
+        'Email': email,
+        "Address": "Setif, Algeria",
+        "Latitude": 36.1911,
+        "Longitude": 5.4137,
+        "imageUrl": "",
+        "IsOpen": false,
+        "ShopType": "Shop",
+      });
+    } catch (e) {
+      rethrow;
     }
   }
 

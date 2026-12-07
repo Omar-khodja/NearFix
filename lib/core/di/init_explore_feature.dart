@@ -13,7 +13,7 @@ void initExploreFeature(GetIt sl) async {
       firestoreInstance: sl<FirebaseFirestore>(),
     ),
   );
-  sl.registerLazySingleton<ExploreCubit>(
+  sl.registerFactory<ExploreCubit>(
     () => ExploreCubit(exploreService: sl<ExploreServiceDatasource>()),
   );
 }

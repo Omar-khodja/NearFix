@@ -14,7 +14,7 @@ void initShopFeature(GetIt sl) async {
       auth: sl<FirebaseAuth>()
     ),
   );
-  sl.registerLazySingleton<ServiceMenuCubit>(
+  sl.registerFactory<ServiceMenuCubit>(
     () => ServiceMenuCubit(datasource: sl<ShopeServiceDatasource>()),
   );
 }

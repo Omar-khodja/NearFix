@@ -13,7 +13,7 @@ void initAuthFeature(GetIt sl) async {
       firestoreInstance: sl<FirebaseFirestore>(),
     ),
   );
-  sl.registerLazySingleton<AuthCubit>(
+  sl.registerFactory<AuthCubit>(
     () => AuthCubit(
       authFiirebaseService: sl<AuthFirebaseService>(),
       firebaseAuthInstance: sl<FirebaseAuth>(),
