@@ -128,4 +128,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get callProvider => 'Call Provider';
+
+  @override
+  String get sendMessage => 'Send Message';
+
+  @override
+  String get serviceMenu => 'Service Menu';
+
+  @override
+  String get screen => 'Screen';
+
+  @override
+  String get battery => 'Battery';
+
+  @override
+  String get chargingPort => 'Charging Port';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get audio => 'Audio';
+
+  @override
+  String get waterDamage => 'Water Damage';
+
+  @override
+  String get software => 'Software';
 }

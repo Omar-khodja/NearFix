@@ -50,6 +50,17 @@
   "account":"ACCOUNTE",
   "preferences":"PREFERENCES",
   "helpeCenter": "Helpe Center",
-  "privacyPolicy": "Privacy Policy"
+  "privacyPolicy": "Privacy Policy",
+
+  "callProvider":"Call Provider",
+  "sendMessage":"Send Message",
+  "serviceMenu":"Service Menu",
+  "screen":   "Screen",
+  "battery":   "Battery",
+  "chargingPort":   "Charging Port",
+  "camera":   "Camera",
+  "audio":   "Audio",
+  "waterDamage":   "Water Damage",
+  "software":   "Software"
 
 }

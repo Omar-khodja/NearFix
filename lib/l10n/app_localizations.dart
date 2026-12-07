@@ -331,6 +331,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy Policy'**
   String get privacyPolicy;
+
+  /// No description provided for @callProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Provider'**
+  String get callProvider;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Message'**
+  String get sendMessage;
+
+  /// No description provided for @serviceMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Menu'**
+  String get serviceMenu;
+
+  /// No description provided for @screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get screen;
+
+  /// No description provided for @battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get battery;
+
+  /// No description provided for @chargingPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging Port'**
+  String get chargingPort;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get audio;
+
+  /// No description provided for @waterDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Damage'**
+  String get waterDamage;
+
+  /// No description provided for @software.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get software;
 }
 
 class _AppLocalizationsDelegate

@@ -128,4 +128,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get callProvider => 'الاتصال';
+
+  @override
+  String get sendMessage => 'إرسال رسالة';
+
+  @override
+  String get serviceMenu => 'قائمة الخدمات';
+
+  @override
+  String get screen => 'الشاشة';
+
+  @override
+  String get battery => 'البطارية';
+
+  @override
+  String get chargingPort => 'منفذ الشحن';
+
+  @override
+  String get camera => 'الكاميرا';
+
+  @override
+  String get audio => 'الصوت';
+
+  @override
+  String get waterDamage => 'أضرار السوائل';
+
+  @override
+  String get software => 'البرمجيات';
 }

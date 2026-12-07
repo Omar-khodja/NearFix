@@ -49,5 +49,18 @@
   "account": "الحساب",
   "preferences": "التفضيلات",
   "helpeCenter": "مركز المساعدة",
-  "privacyPolicy": "سياسة الخصوصية"
+  "privacyPolicy": "سياسة الخصوصية",
+
+  
+  "callProvider": "الاتصال",
+  "sendMessage": "إرسال رسالة",
+  "serviceMenu": "قائمة الخدمات",
+  "screen": "الشاشة",
+  "battery": "البطارية",
+  "chargingPort": "منفذ الشحن",
+  "camera": "الكاميرا",
+  "audio": "الصوت",
+  "waterDamage": "أضرار السوائل",
+  "software": "البرمجيات"
+
 }

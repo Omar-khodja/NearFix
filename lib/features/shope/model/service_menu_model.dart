@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
 
 class ServiceMenuModel extends Equatable {
   const new({
@@ -50,6 +52,26 @@ extension ServiceMenuCategoryExtension on ServiceMenuCategory {
         return 'waterDamage';
       case ServiceMenuCategory.software:
         return 'software';
+    }
+  }
+    String localizedLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    switch (this) {
+      case ServiceMenuCategory.screen:
+        return l10n.screen;
+      case ServiceMenuCategory.battery:
+        return l10n.battery;
+      case ServiceMenuCategory.chargingPort:
+        return l10n.chargingPort;
+      case ServiceMenuCategory.camera:
+        return l10n.camera;
+      case ServiceMenuCategory.audio:
+        return l10n.audio;
+      case ServiceMenuCategory.waterDamage:
+        return l10n.waterDamage;
+      case ServiceMenuCategory.software:
+        return l10n.software;
     }
   }
 

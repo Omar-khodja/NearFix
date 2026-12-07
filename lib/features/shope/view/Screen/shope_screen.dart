@@ -1,4 +1,3 @@
-import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
@@ -8,6 +7,7 @@ import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/cubit/service_menu_cubit.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -174,7 +174,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
               Expanded(
                 child: SecondaryButton(
                   onPressed: () {},
-                  text: "Send Message",
+                  text: AppLocalizations.of(context)!.sendMessage,
                   textColor: Colors.white,
                   borderColor: Colors.white,
                   leadingicon: Icons.chat_bubble_outline,
@@ -185,18 +185,20 @@ class _ShopeScreenState extends State<ShopeScreen> {
               Expanded(
                 child: PrimaryButton(
                   onPressed: () {},
-                  text: "Call Provider",
+                  text: AppLocalizations.of(context)!.callProvider,
                   leadingicon: Icons.phone,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          const Row(
+          Row(
             children: [
-              Expanded(child: Divider(thickness: 0.5)),
-              SectionTitleWidget(title: "Service Menu "),
-              Expanded(child: Divider(thickness: 0.5)),
+              const Expanded(child: Divider(thickness: 0.5)),
+              SectionTitleWidget(
+                title: AppLocalizations.of(context)!.serviceMenu,
+              ),
+              const Expanded(child: Divider(thickness: 0.5)),
             ],
           ),
           const SizedBox(height: 8),
@@ -235,14 +237,25 @@ class _ShopeScreenState extends State<ShopeScreen> {
                         (element) => element.category == category,
                       ))
                         CustomExpendedTail(
-                          title: category.label,
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainer,
+                          collapsedBackgroundColor: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainer,
+                          title: category.localizedLabel(context),
                           leadingIcon: iconsMenu[category.name],
                           children: state.menu
                               .where((item) => item.category == category)
                               .map(
                                 (item) => CustomListtailCard(
+                                  
                                   title: item.modelName,
                                   subtitle: '${item.price} DA',
+                                  subtitileColor: Theme.of(context)
+                                      .colorScheme
+                                      .primary,
+                                  
                                 ),
                               )
                               .toList(),
