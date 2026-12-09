@@ -27,7 +27,10 @@ class SecondaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          side: BorderSide(color: borderColor ?? Colors.black, width: 1),
+          side: BorderSide(
+            color: borderColor ?? Theme.of(context).colorScheme.onSurface,
+            width: 1,
+          ),
           backgroundColor: Theme.of(context).colorScheme.surface,
 
           elevation: 0,
@@ -40,19 +43,27 @@ class SecondaryButton extends StatelessWidget {
           mainAxisAlignment: .center,
           children: [
             if (leadingicon != null)
-              Icon(leadingicon, color: leadingiconColor ?? Colors.black),
+              Icon(
+                leadingicon,
+                color:
+                    leadingiconColor ?? Theme.of(context).colorScheme.primary,
+              ),
             const SizedBox(width: 8),
             Text(
               text,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: textColor ?? Colors.black,
+                color: textColor ?? Theme.of(context).colorScheme.onSurface,
               ),
             ),
             if (tailingicon != null) const SizedBox(width: 8),
             if (tailingicon != null)
-              Icon(tailingicon, color: tailingiconColor ?? Colors.black),
+              Icon(
+                tailingicon,
+                color:
+                    tailingiconColor ?? Theme.of(context).colorScheme.primary,
+              ),
           ],
         ),
       ),

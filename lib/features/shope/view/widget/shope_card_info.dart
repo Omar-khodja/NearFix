@@ -7,10 +7,14 @@ class ShopeCardInfo extends StatelessWidget {
     required this.name,
     required this.profileImage,
     required this.subtitle,
+    required this.rating,
+    required this.verified
   });
   final String name;
   final String? profileImage;
   final String subtitle;
+  final int rating;
+  final int verified;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -34,11 +38,10 @@ class ShopeCardInfo extends StatelessWidget {
                   .copyWith(color: Theme.of(context).colorScheme.primary),
             ),
             const SizedBox(height: 5),
-            const CustomRatingWidget(ratingStare: 3,verified: 251,)
+            const CustomRatingWidget(ratingStare: 3, verified: 251),
           ],
         ),
       ],
     );
-    
   }
 }

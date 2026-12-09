@@ -6,6 +6,7 @@ import 'package:fixnear/core/theme/app_theme.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
+import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:fixnear/splashscreen.dart';
 import 'package:fixnear/navigation_screen.dart';
@@ -28,6 +29,7 @@ void main() async {
         BlocProvider(create: (context) => sl<AuthCubit>()),
         BlocProvider(create: (context) => sl<LanguageCubit>()),
         BlocProvider(create: (context) => sl<ThemeCubit>()),
+         BlocProvider(create: (context) => sl<ShopCubit>()),
       ],
       child: const MyApp(),
     ),

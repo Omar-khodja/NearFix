@@ -158,4 +158,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get software => 'Software';
+
+  @override
+  String get noShopMenu =>
+      'You don\'t have menu yet! Click add button to add your menu';
+
+  @override
+  String get editShop => 'Edit Shop';
+
+  @override
+  String get shopName => 'Shop Name';
+
+  @override
+  String get shopType => 'Shop Type';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get changePicture => 'Change Picture';
+
+  @override
+  String get locationNotSelected => 'Location not selected';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String get shopAddress => 'Shop Address';
+
+  @override
+  String get mobileRepair => 'Mobile Repair';
+
+  @override
+  String get generalShop => 'General Shop';
 }

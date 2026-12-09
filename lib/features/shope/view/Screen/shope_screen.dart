@@ -1,15 +1,19 @@
+import 'package:fixnear/core/widget/app_snackbar.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
-import 'package:fixnear/features/shope/controler/cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
+import 'package:fixnear/features/shope/view/Screen/edit_shop_info.dart';
 import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ShopeScreen extends StatefulWidget {
   const new({super.key});
@@ -45,6 +49,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
   void initState() {
     super.initState();
     context.read<ServiceMenuCubit>().featchMenu();
+    context.read<ShopCubit>().featchShop();
   }
 
   String? modelNAmeValidator(String? value) {
@@ -153,19 +158,70 @@ class _ShopeScreenState extends State<ShopeScreen> {
               borderRadius: const BorderRadius.all(Radius.circular(12)),
               color: Theme.of(context).colorScheme.surfaceContainer,
             ),
-            child: const Column(
-              children: [
-                ShopeCardInfo(
-                  name: "Omar Khodja",
-                  subtitle: "Shope",
-                  profileImage: null,
-                ),
-                SizedBox(height: 8),
-                CustomListtailCard(
-                  leadingIcon: Icons.location_on,
-                  title: "Msilla ",
-                ),
-              ],
+            child: BlocConsumer<ShopCubit, ShopState>(
+              listener: (context, state) {
+                if (state is ShopData && state.errorMessage != null) {
+                  AppSnackbar.showError(context, state.errorMessage!);
+                }
+                if (state is ShopError) {
+                  AppSnackbar.showError(context, state.errorMessage);
+                }
+              },
+              builder: (context, state) {
+                if (state is ShopData) {
+                  return Column(
+                    children: [
+                      ShopeCardInfo(
+                        name: state.shop.shopName,
+                        subtitle: state.shop.shoptype,
+                        profileImage: null,
+                        rating: state.shop.ratingStars,
+                        verified: state.shop.voteNumber,
+                      ),
+                      const SizedBox(height: 8),
+                      CustomListtailCard(
+                        onTap: context.read<ShopCubit>().getAddress,
+                        leadingIcon: Icons.location_on,
+                        title: state.shop.address,
+                      ),
+                      const SizedBox(height: 8),
+                      SecondaryButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  EditShopInfo(shop: state.shop),
+                            ),
+                          );
+                        },
+                        tailingicon: Icons.edit,
+                        text: AppLocalizations.of(context)!.editShop,
+                      ),
+                    ],
+                  );
+                }
+                if (state is ShopLoading) {
+                  return const Skeletonizer(
+                    child: Column(
+                      children: [
+                        ShopeCardInfo(
+                          name: "test",
+                          subtitle: "test",
+                          profileImage: null,
+                          rating: 1,
+                          verified: 1,
+                        ),
+                        SizedBox(height: 8),
+                        CustomListtailCard(
+                          leadingIcon: Icons.location_on,
+                          title: "test",
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return const Center(child: Text("data"));
+              },
             ),
           ),
           const SizedBox(height: 12),
@@ -206,14 +262,11 @@ class _ShopeScreenState extends State<ShopeScreen> {
             listener: (context, state) {
               if (state is ServiceMenuData) {
                 if (state.errorMessage != null) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+                  AppSnackbar.showError(context, state.errorMessage!);
                 }
               }
               if (state is ServiceMenuError) {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(state.error)));
+                AppSnackbar.showError(context, state.error);
               }
             },
             builder: (context, state) {
@@ -221,10 +274,10 @@ class _ShopeScreenState extends State<ShopeScreen> {
                 return Column(
                   children: List.generate(
                     3,
-                    (index) => const CustomExpendedTail(
-                      title: "loding",
+                    (index) => CustomExpendedTail(
+                      title: AppLocalizations.of(context)!.loadingMessage,
                       leadingIcon: Icons.abc,
-                      children: [],
+                      children: const [],
                     ),
                   ),
                 );
@@ -249,13 +302,11 @@ class _ShopeScreenState extends State<ShopeScreen> {
                               .where((item) => item.category == category)
                               .map(
                                 (item) => CustomListtailCard(
-                                  
                                   title: item.modelName,
                                   subtitle: '${item.price} DA',
                                   subtitileColor: Theme.of(context)
                                       .colorScheme
                                       .primary,
-                                  
                                 ),
                               )
                               .toList(),
@@ -263,9 +314,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
                   ],
                 );
               }
-              return const Text(
-                "You don't have menu yet! Click add button to add your menu",
-              );
+              return Text(AppLocalizations.of(context)!.noShopMenu);
             },
           ),
           const SizedBox(height: 8),

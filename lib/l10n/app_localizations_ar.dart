@@ -158,4 +158,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get software => 'البرمجيات';
+
+  @override
+  String get noShopMenu =>
+      'لا توجد لديك قائمة خدمات بعد. اضغط على زر الإضافة لإنشاء قائمتك.';
+
+  @override
+  String get editShop => 'تعديل المتجر';
+
+  @override
+  String get shopName => 'اسم المتجر';
+
+  @override
+  String get shopType => 'نوع المتجر';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get changePicture => 'تغيير الصورة';
+
+  @override
+  String get locationNotSelected => 'لم يتم تحديد الموقع';
+
+  @override
+  String get currentLocation => 'الموقع الحالي';
+
+  @override
+  String get shopAddress => 'عنوان المتجر';
+
+  @override
+  String get mobileRepair => 'خدمة متنقلة';
+
+  @override
+  String get generalShop => 'محل إصلاح';
 }

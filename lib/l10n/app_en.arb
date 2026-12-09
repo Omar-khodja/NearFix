@@ -61,6 +61,16 @@
   "camera":   "Camera",
   "audio":   "Audio",
   "waterDamage":   "Water Damage",
-  "software":   "Software"
-
+  "software":   "Software",
+  "noShopMenu":"You don't have menu yet! Click add button to add your menu",
+  "editShop":"Edit Shop",
+  "shopName":"Shop Name",
+  "shopType":"Shop Type",
+  "saveChanges":"Save Changes",
+  "changePicture":"Change Picture",
+  "locationNotSelected":"Location not selected",
+  "currentLocation":"Current Location",
+  "shopAddress":"Shop Address",
+  "mobileRepair":"Mobile Repair",
+  "generalShop":"General Shop"
 }

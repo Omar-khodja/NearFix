@@ -61,6 +61,17 @@
   "camera": "الكاميرا",
   "audio": "الصوت",
   "waterDamage": "أضرار السوائل",
-  "software": "البرمجيات"
+  "software": "البرمجيات",
+  "noShopMenu": "لا توجد لديك قائمة خدمات بعد. اضغط على زر الإضافة لإنشاء قائمتك.",
+  "editShop": "تعديل المتجر",
+  "shopName": "اسم المتجر",
+  "shopType": "نوع المتجر",
+  "saveChanges": "حفظ التغييرات",
+  "changePicture": "تغيير الصورة",
+  "locationNotSelected": "لم يتم تحديد الموقع",
+  "currentLocation": "الموقع الحالي",
+  "shopAddress": "عنوان المتجر",
+  "mobileRepair": "خدمة متنقلة",
+  "generalShop": "محل إصلاح"
 
 }

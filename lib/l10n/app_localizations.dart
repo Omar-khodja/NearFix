@@ -391,6 +391,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Software'**
   String get software;
+
+  /// No description provided for @noShopMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have menu yet! Click add button to add your menu'**
+  String get noShopMenu;
+
+  /// No description provided for @editShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Shop'**
+  String get editShop;
+
+  /// No description provided for @shopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Name'**
+  String get shopName;
+
+  /// No description provided for @shopType.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Type'**
+  String get shopType;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @changePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Picture'**
+  String get changePicture;
+
+  /// No description provided for @locationNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not selected'**
+  String get locationNotSelected;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// No description provided for @shopAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Address'**
+  String get shopAddress;
+
+  /// No description provided for @mobileRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Repair'**
+  String get mobileRepair;
+
+  /// No description provided for @generalShop.
+  ///
+  /// In en, this message translates to:
+  /// **'General Shop'**
+  String get generalShop;
 }
 
 class _AppLocalizationsDelegate
