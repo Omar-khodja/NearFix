@@ -174,7 +174,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
                       ShopeCardInfo(
                         name: state.shop.shopName,
                         subtitle: state.shop.shoptype,
-                        profileImage: null,
+                        profileImage: state.shop.imageUrl,
                         rating: state.shop.ratingStars,
                         verified: state.shop.voteNumber,
                       ),

@@ -36,7 +36,7 @@ class ShopModel {
       address: json['Address'],
       latitude: (json['Latitude'] as num).toDouble(),
       longitude: (json['Longitude'] as num).toDouble(),
-      imageUrl: json['ImageUrl'],
+      imageUrl: json['imageUrl'],
       shoptype: json['ShopType'],
       isOpen: json['IsOpen'],
       ratingStars: (json["RatingStars"] as num).toInt(),

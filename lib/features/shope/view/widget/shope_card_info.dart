@@ -8,7 +8,7 @@ class ShopeCardInfo extends StatelessWidget {
     required this.profileImage,
     required this.subtitle,
     required this.rating,
-    required this.verified
+    required this.verified,
   });
   final String name;
   final String? profileImage;
@@ -23,7 +23,9 @@ class ShopeCardInfo extends StatelessWidget {
           radius: 50,
 
           backgroundColor: Theme.of(context).colorScheme.surface,
-          child: profileImage != null ? Image.network(profileImage!) : null,
+          backgroundImage: profileImage != null
+              ? NetworkImage(profileImage!)
+              : null,
         ),
         const SizedBox(width: 10),
         Column(

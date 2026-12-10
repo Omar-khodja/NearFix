@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:equatable/equatable.dart';
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,7 +21,10 @@ class ShopCubit extends Cubit<ShopState> {
     final response = await service.featchShop();
     response.fold(
       ifLeft: (value) => emit(ShopError(value)),
-      ifRight: (value) => emit(ShopData(shop: value)),
+      ifRight: (value) {
+        AppLogger.i(value.imageUrl ?? "Unkown");
+        return emit(ShopData(shop: value));
+      },
     );
   }
 
