@@ -54,10 +54,46 @@ class ShopeService implements ShopeServiceDatasource {
           .collection("Menu")
           .get();
       final List<ServiceMenuModel> services = response.docs
-          .map((item) => ServiceMenuModel.fromJson(item.data()))
+          .map((item) => ServiceMenuModel.fromJson(item.data(), item.id))
           .toList();
 
       return Right(services);
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
+  }
+
+  @override
+  Future<Either<String, void>> editServiceMenu(ServiceMenuModel item) async {
+    try {
+      final userId = auth.currentUser?.uid;
+
+      await firebaseFirestore
+          .collection("ServiceMenu")
+          .doc(userId)
+          .collection("Menu")
+          .doc(item.id)
+          .update(item.toJson());
+
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
+  }
+
+  @override
+  Future<Either<String, void>> deleteFromServiceMenu(String id) async {
+    try {
+      final userId = auth.currentUser?.uid;
+
+      await firebaseFirestore
+          .collection("ServiceMenu")
+          .doc(userId)
+          .collection("Menu")
+          .doc(id)
+          .delete();
+
+      return const Right(null);
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
     }

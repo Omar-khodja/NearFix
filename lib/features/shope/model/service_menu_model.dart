@@ -4,21 +4,47 @@ import 'package:flutter/widgets.dart';
 
 class ServiceMenuModel extends Equatable {
   const new({
+    this.id,
     required this.category,
     required this.modelName,
     required this.price,
   });
+  final String? id;
   final String modelName;
   final double price;
   final ServiceMenuCategory category;
 
   @override
   List<Object?> get props => [modelName, category, price];
-  factory ServiceMenuModel.fromJson(Map<String, dynamic> json) {
+  factory ServiceMenuModel.fromJson(Map<String, dynamic> json, String id) {
     return ServiceMenuModel(
+      id: id,
       category: ServiceMenuCategoryExtension.fromString(json["Category"]),
       modelName: json["ModelName"],
       price: json["Price"],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "Category": category,
+      "ModelName": modelName,
+      "Price": price,
+    };
+  }
+
+  ServiceMenuModel copyWith(
+    String? id,
+    String? modelName,
+    double? price,
+    ServiceMenuCategory? category,
+  ) {
+    return ServiceMenuModel(
+      id: id ?? this.id,
+      category: category ?? this.category,
+      modelName: modelName ?? this.modelName,
+      price: price ?? this.price,
     );
   }
 }
@@ -32,8 +58,6 @@ enum ServiceMenuCategory {
   waterDamage,
   software,
 }
-
-
 
 extension ServiceMenuCategoryExtension on ServiceMenuCategory {
   String get label {
@@ -54,7 +78,8 @@ extension ServiceMenuCategoryExtension on ServiceMenuCategory {
         return 'software';
     }
   }
-    String localizedLabel(BuildContext context) {
+
+  String localizedLabel(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     switch (this) {

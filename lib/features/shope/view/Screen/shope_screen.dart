@@ -12,7 +12,9 @@ import 'package:fixnear/features/shope/view/Screen/edit_shop_info.dart';
 import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pie_menu/pie_menu.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ShopeScreen extends StatefulWidget {
@@ -148,190 +150,219 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: ListView(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(12)),
-              color: Theme.of(context).colorScheme.surfaceContainer,
+    return PieCanvas(
+      theme: PieTheme(
+        buttonTheme: PieButtonTheme(
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          iconColor: Theme.of(context).colorScheme.onPrimary,
+        ),
+        pointerColor: Theme.of(context).colorScheme.primary,
+        overlayColor: Colors.black54,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: ListView(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                color: Theme.of(context).colorScheme.surfaceContainer,
+              ),
+              child: BlocConsumer<ShopCubit, ShopState>(
+                listener: (context, state) {
+                  if (state is ShopData && state.errorMessage != null) {
+                    AppSnackbar.showError(context, state.errorMessage!);
+                  }
+                  if (state is ShopError) {
+                    AppSnackbar.showError(context, state.errorMessage);
+                  }
+                },
+                builder: (context, state) {
+                  if (state is ShopData) {
+                    return Column(
+                      children: [
+                        ShopeCardInfo(
+                          name: state.shop.shopName,
+                          subtitle: state.shop.shoptype,
+                          profileImage: state.shop.imageUrl,
+                          rating: state.shop.ratingStars,
+                          verified: state.shop.voteNumber,
+                        ),
+                        const SizedBox(height: 8),
+                        CustomListtailCard(
+                          onTap: context.read<ShopCubit>().getAddress,
+                          leadingIcon: Icons.location_on,
+                          title: state.shop.address,
+                        ),
+                        const SizedBox(height: 8),
+                        SecondaryButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    EditShopInfo(shop: state.shop),
+                              ),
+                            );
+                          },
+                          tailingicon: Icons.edit,
+                          text: AppLocalizations.of(context)!.editShop,
+                        ),
+                      ],
+                    );
+                  }
+                  if (state is ShopLoading) {
+                    return const Skeletonizer(
+                      child: Column(
+                        children: [
+                          ShopeCardInfo(
+                            name: "test",
+                            subtitle: "test",
+                            profileImage: null,
+                            rating: 1,
+                            verified: 1,
+                          ),
+                          SizedBox(height: 8),
+                          CustomListtailCard(
+                            leadingIcon: Icons.location_on,
+                            title: "test",
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return const Center(child: Text("data"));
+                },
+              ),
             ),
-            child: BlocConsumer<ShopCubit, ShopState>(
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: SecondaryButton(
+                    onPressed: () {},
+                    text: AppLocalizations.of(context)!.sendMessage,
+                    textColor: Colors.white,
+                    borderColor: Colors.white,
+                    leadingicon: Icons.chat_bubble_outline,
+                    leadingiconColor: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: PrimaryButton(
+                    onPressed: () {},
+                    text: AppLocalizations.of(context)!.callProvider,
+                    leadingicon: Icons.phone,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                const Expanded(child: Divider(thickness: 0.5)),
+                SectionTitleWidget(
+                  title: AppLocalizations.of(context)!.serviceMenu,
+                ),
+                const Expanded(child: Divider(thickness: 0.5)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            BlocConsumer<ServiceMenuCubit, ServiceMenuState>(
               listener: (context, state) {
-                if (state is ShopData && state.errorMessage != null) {
-                  AppSnackbar.showError(context, state.errorMessage!);
+                if (state is ServiceMenuData) {
+                  if (state.errorMessage != null) {
+                    AppSnackbar.showError(context, state.errorMessage!);
+                  }
                 }
-                if (state is ShopError) {
-                  AppSnackbar.showError(context, state.errorMessage);
+                if (state is ServiceMenuError) {
+                  AppSnackbar.showError(context, state.error);
                 }
               },
               builder: (context, state) {
-                if (state is ShopData) {
+                if (state is ServiceMenuLoading) {
+                  return Column(
+                    children: List.generate(
+                      3,
+                      (index) => CustomExpendedTail(
+                        title: AppLocalizations.of(context)!.loadingMessage,
+                        leadingIcon: Icons.abc,
+                        children: const [],
+                      ),
+                    ),
+                  );
+                }
+                if (state is ServiceMenuData) {
                   return Column(
                     children: [
-                      ShopeCardInfo(
-                        name: state.shop.shopName,
-                        subtitle: state.shop.shoptype,
-                        profileImage: state.shop.imageUrl,
-                        rating: state.shop.ratingStars,
-                        verified: state.shop.voteNumber,
-                      ),
-                      const SizedBox(height: 8),
-                      CustomListtailCard(
-                        onTap: context.read<ShopCubit>().getAddress,
-                        leadingIcon: Icons.location_on,
-                        title: state.shop.address,
-                      ),
-                      const SizedBox(height: 8),
-                      SecondaryButton(
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  EditShopInfo(shop: state.shop),
-                            ),
-                          );
-                        },
-                        tailingicon: Icons.edit,
-                        text: AppLocalizations.of(context)!.editShop,
-                      ),
+                      for (final category in ServiceMenuCategory.values)
+                        if (state.menu.any(
+                          (element) => element.category == category,
+                        ))
+                          CustomExpendedTail(
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainer,
+                            collapsedBackgroundColor: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainer,
+                            title: category.localizedLabel(context),
+                            leadingIcon: iconsMenu[category.name],
+                            children: state.menu
+                                .where((item) => item.category == category)
+                                .map(
+                                  (item) => PieMenu(
+                                    onToggle: (menuOpen) {
+                                      if (menuOpen) {
+                                        HapticFeedback.mediumImpact();
+                                      }
+                                    },
+                                    actions: [
+                                      PieAction(
+                                        tooltip: const Text("Edit"),
+                                        onSelect: () {},
+                                        child: const Icon(Icons.edit),
+                                      ),
+                                      PieAction(
+                                        tooltip: const Text("Delete"),
+                                        onSelect: () {},
+                                        child: const Icon(Icons.delete),
+                                      ),
+                                    ],
+                                    child: CustomListtailCard(
+                                      title: item.modelName,
+                                      subtitle: '${item.price} DA',
+                                      subtitileColor: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
                     ],
                   );
                 }
-                if (state is ShopLoading) {
-                  return const Skeletonizer(
-                    child: Column(
-                      children: [
-                        ShopeCardInfo(
-                          name: "test",
-                          subtitle: "test",
-                          profileImage: null,
-                          rating: 1,
-                          verified: 1,
-                        ),
-                        SizedBox(height: 8),
-                        CustomListtailCard(
-                          leadingIcon: Icons.location_on,
-                          title: "test",
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                return const Center(child: Text("data"));
+                return Text(AppLocalizations.of(context)!.noShopMenu);
               },
             ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: SecondaryButton(
-                  onPressed: () {},
-                  text: AppLocalizations.of(context)!.sendMessage,
-                  textColor: Colors.white,
-                  borderColor: Colors.white,
-                  leadingicon: Icons.chat_bubble_outline,
-                  leadingiconColor: Theme.of(context).colorScheme.primary,
+            const SizedBox(height: 8),
+            Center(
+              child: IconButton(
+                onPressed: () {
+                  showAddItemDialog(context);
+                },
+                icon: const Icon(Icons.add, size: 40),
+                constraints: const BoxConstraints(),
+                style: IconButton.styleFrom(
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: const EdgeInsets.all(12),
                 ),
-              ),
-              const SizedBox(width: 5),
-              Expanded(
-                child: PrimaryButton(
-                  onPressed: () {},
-                  text: AppLocalizations.of(context)!.callProvider,
-                  leadingicon: Icons.phone,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Expanded(child: Divider(thickness: 0.5)),
-              SectionTitleWidget(
-                title: AppLocalizations.of(context)!.serviceMenu,
-              ),
-              const Expanded(child: Divider(thickness: 0.5)),
-            ],
-          ),
-          const SizedBox(height: 8),
-          BlocConsumer<ServiceMenuCubit, ServiceMenuState>(
-            listener: (context, state) {
-              if (state is ServiceMenuData) {
-                if (state.errorMessage != null) {
-                  AppSnackbar.showError(context, state.errorMessage!);
-                }
-              }
-              if (state is ServiceMenuError) {
-                AppSnackbar.showError(context, state.error);
-              }
-            },
-            builder: (context, state) {
-              if (state is ServiceMenuLoading) {
-                return Column(
-                  children: List.generate(
-                    3,
-                    (index) => CustomExpendedTail(
-                      title: AppLocalizations.of(context)!.loadingMessage,
-                      leadingIcon: Icons.abc,
-                      children: const [],
-                    ),
-                  ),
-                );
-              }
-              if (state is ServiceMenuData) {
-                return Column(
-                  children: [
-                    for (final category in ServiceMenuCategory.values)
-                      if (state.menu.any(
-                        (element) => element.category == category,
-                      ))
-                        CustomExpendedTail(
-                          backgroundColor: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainer,
-                          collapsedBackgroundColor: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainer,
-                          title: category.localizedLabel(context),
-                          leadingIcon: iconsMenu[category.name],
-                          children: state.menu
-                              .where((item) => item.category == category)
-                              .map(
-                                (item) => CustomListtailCard(
-                                  title: item.modelName,
-                                  subtitle: '${item.price} DA',
-                                  subtitileColor: Theme.of(context)
-                                      .colorScheme
-                                      .primary,
-                                ),
-                              )
-                              .toList(),
-                        ),
-                  ],
-                );
-              }
-              return Text(AppLocalizations.of(context)!.noShopMenu);
-            },
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: IconButton(
-              onPressed: () {
-                showAddItemDialog(context);
-              },
-              icon: const Icon(Icons.add, size: 40),
-              constraints: const BoxConstraints(),
-              style: IconButton.styleFrom(
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: const EdgeInsets.all(12),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

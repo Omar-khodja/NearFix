@@ -845,6 +845,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.2"
+  pie_menu:
+    dependency: "direct main"
+    description:
+      name: pie_menu
+      sha256: "477a5ea3dcb911b108bf43125d1370f4efd1f4e0a0024764b826f0f9eb9d10cc"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.2"
   platform:
     dependency: transitive
     description:
