@@ -34,12 +34,12 @@ class ServiceMenuModel extends Equatable {
     };
   }
 
-  ServiceMenuModel copyWith(
+  ServiceMenuModel copyWith({
     String? id,
     String? modelName,
     double? price,
     ServiceMenuCategory? category,
-  ) {
+  }) {
     return ServiceMenuModel(
       id: id ?? this.id,
       category: category ?? this.category,

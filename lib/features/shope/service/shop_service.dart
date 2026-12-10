@@ -28,7 +28,7 @@ class ShopeService implements ShopeServiceDatasource {
   Future<Either<String, String>> addToServiceMenu(ServiceMenuModel item) async {
     try {
       final userId = auth.currentUser?.uid;
-      await firebaseFirestore
+      final response = await firebaseFirestore
           .collection("ServiceMenu")
           .doc(userId)
           .collection("Menu")
@@ -37,7 +37,9 @@ class ShopeService implements ShopeServiceDatasource {
             "Price": item.price,
             "Category": item.category.label,
           });
-      return const Right("Added Successfully");
+      
+
+      return  Right(response.id);
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
     }
