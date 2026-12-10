@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/models/shop_model.dart';
@@ -14,11 +17,13 @@ class ShopeService implements ShopeServiceDatasource {
     required this.firebaseFirestore,
     required this.auth,
     required this.location,
+    required this.storage,
   });
   final FirebaseFirestore firebaseFirestore;
   final FirebaseErrorHandler errorHandler;
   final FirebaseAuth auth;
   final LocationService location;
+  final FirebaseStorage storage;
   @override
   Future<Either<String, String>> addToServiceMenu(ServiceMenuModel item) async {
     try {
@@ -89,5 +94,29 @@ class ShopeService implements ShopeServiceDatasource {
         return Right(address);
       },
     );
+  }
+
+  @override
+  Future<Either<String, String>> saveChanges(
+    ShopModel shop,
+    File? image,
+  ) async {
+    String? imgurl;
+    try {
+      final userId = auth.currentUser!.uid;
+      if (image != null) {
+        final storageRef = storage.ref().child("ShopProfile").child(userId);
+        await storageRef.putFile(image);
+        imgurl = await storageRef.getDownloadURL();
+      }
+      final updatedShop = shop.copyWith(imageUrl: imgurl);
+      firebaseFirestore
+          .collection("Shops")
+          .doc(userId)
+          .update(updatedShop.toJson());
+      return const Right("Shop Edited Successfully");
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
   }
 }

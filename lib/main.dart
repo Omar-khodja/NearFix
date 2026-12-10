@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:toastification/toastification.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +32,7 @@ void main() async {
         BlocProvider(create: (context) => sl<ThemeCubit>()),
          BlocProvider(create: (context) => sl<ShopCubit>()),
       ],
-      child: const MyApp(),
+      child:const ToastificationWrapper(child:  MyApp()),
     ),
   );
 }

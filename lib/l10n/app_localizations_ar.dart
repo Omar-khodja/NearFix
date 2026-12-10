@@ -170,6 +170,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shopName => 'اسم المتجر';
 
   @override
+  String get shopNameRequired => 'اسم المتجر مطلوب';
+
+  @override
   String get shopType => 'نوع المتجر';
 
   @override
@@ -192,4 +195,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get generalShop => 'محل إصلاح';
+
+  @override
+  String get selectShopType => 'يرجى اختيار نوع المتجر';
 }

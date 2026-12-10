@@ -72,6 +72,9 @@
   "currentLocation": "الموقع الحالي",
   "shopAddress": "عنوان المتجر",
   "mobileRepair": "خدمة متنقلة",
-  "generalShop": "محل إصلاح"
+  "generalShop": "محل إصلاح",
+  "shopNameRequired": "اسم المتجر مطلوب",
+  "selectShopType": "يرجى اختيار نوع المتجر"
+
 
 }

@@ -65,6 +65,7 @@
   "noShopMenu":"You don't have menu yet! Click add button to add your menu",
   "editShop":"Edit Shop",
   "shopName":"Shop Name",
+  "shopNameRequired":"Shop Name Is Required",
   "shopType":"Shop Type",
   "saveChanges":"Save Changes",
   "changePicture":"Change Picture",
@@ -72,5 +73,6 @@
   "currentLocation":"Current Location",
   "shopAddress":"Shop Address",
   "mobileRepair":"Mobile Repair",
-  "generalShop":"General Shop"
+  "generalShop":"General Shop",
+  "selectShopType":"Select shop type"
 }

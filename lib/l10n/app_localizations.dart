@@ -410,6 +410,12 @@ abstract class AppLocalizations {
   /// **'Shop Name'**
   String get shopName;
 
+  /// No description provided for @shopNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Name Is Required'**
+  String get shopNameRequired;
+
   /// No description provided for @shopType.
   ///
   /// In en, this message translates to:
@@ -457,6 +463,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'General Shop'**
   String get generalShop;
+
+  /// No description provided for @selectShopType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select shop type'**
+  String get selectShopType;
 }
 
 class _AppLocalizationsDelegate

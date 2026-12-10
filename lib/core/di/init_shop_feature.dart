@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
@@ -16,6 +17,7 @@ void initShopFeature(GetIt sl) async {
       errorHandler: sl<FirebaseErrorHandler>(),
       firebaseFirestore: sl<FirebaseFirestore>(),
       auth: sl<FirebaseAuth>(),
+      storage: sl<FirebaseStorage>(),
     ),
   );
   sl.registerFactory<ServiceMenuCubit>(

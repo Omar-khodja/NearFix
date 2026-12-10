@@ -3,8 +3,11 @@ import 'dart:io';
 import 'package:equatable/equatable.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:toastification/toastification.dart';
 
 part 'shop_state.dart';
 
@@ -21,25 +24,39 @@ class ShopCubit extends Cubit<ShopState> {
     );
   }
 
-  Future<void> getAddress() async {
-    final currentstate = (state as ShopData);
+  Future<String?> getAddress() async {
     final adress = await service.getCurrentLocation();
-    adress.fold(
-      ifLeft: (value) =>
-          emit(ShopData(shop: currentstate.shop, errorMessage: value)),
-      ifRight: (value) =>
-          emit(ShopData(shop: currentstate.shop.copyWith(address: value))),
+    return adress.fold(
+      ifLeft: (value) {
+        toastification.show(title: Text(value), type: .error);
+        return null;
+      },
+      ifRight: (value) => value,
     );
   }
 
   Future<File?> pickeImag() async {
     final XFile? image = await imagePicker.pickImage(
       source: ImageSource.gallery,
-      imageQuality: 80
+      imageQuality: 80,
     );
 
     if (image == null) return null;
 
-    return File(image.path);
+    final compressedImage = await FlutterImageCompress.compressAndGetFile(
+      image.path,
+      '${image.path}_compressed.jpg',
+      quality: 80,
+      minHeight: 500,
+      minWidth: 500,
+    );
+
+    if (compressedImage == null) return null;
+
+    return File(compressedImage.path);
+  }
+
+  Future<void> saveChanges(ShopModel shop, File shopImage) async {
+    await service.saveChanges(shop, shopImage);
   }
 }

@@ -170,6 +170,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopName => 'Shop Name';
 
   @override
+  String get shopNameRequired => 'Shop Name Is Required';
+
+  @override
   String get shopType => 'Shop Type';
 
   @override
@@ -192,4 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get generalShop => 'General Shop';
+
+  @override
+  String get selectShopType => 'Select shop type';
 }

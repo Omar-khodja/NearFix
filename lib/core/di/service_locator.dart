@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
@@ -18,6 +19,8 @@ final sl = GetIt.instance;
 Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
+  sl.registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance);
+
   sl.registerLazySingleton<FirebaseErrorHandler>(() => FirebaseErrorHandler());
   sl.registerLazySingleton<SharedPreferencesAsync>(
     () => SharedPreferencesAsync(),
@@ -36,7 +39,7 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<LocationService>(
     () => LocationService(geocoding: sl<Geocoding>()),
   );
-  sl.registerLazySingleton<ImagePicker>(() => ImagePicker(),);
+  sl.registerLazySingleton<ImagePicker>(() => ImagePicker());
   initAuthFeature(sl);
   initExploreFeature(sl);
   initShopFeature(sl);
