@@ -176,6 +176,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shopType => 'نوع المتجر';
 
   @override
+  String get shopAddress => 'عنوان المتجر';
+
+  @override
+  String get selectShopType => 'يرجى اختيار نوع المتجر';
+
+  @override
+  String get generalShop => 'محل إصلاح';
+
+  @override
+  String get mobileRepair => 'خدمة متنقلة';
+
+  @override
   String get saveChanges => 'حفظ التغييرات';
 
   @override
@@ -188,14 +200,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentLocation => 'الموقع الحالي';
 
   @override
-  String get shopAddress => 'عنوان المتجر';
+  String get modelName => 'اسم الموديل';
 
   @override
-  String get mobileRepair => 'خدمة متنقلة';
+  String get addItemToMenu => 'إضافة عنصر إلى القائمة';
 
   @override
-  String get generalShop => 'محل إصلاح';
+  String get category => 'الفئة';
 
   @override
-  String get selectShopType => 'يرجى اختيار نوع المتجر';
+  String get price => 'السعر (دج)';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get cancel => 'إلغاء';
 }

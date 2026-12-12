@@ -149,6 +149,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                       TextFormField(
                         controller: _shopNameController,
                         decoration: InputDecoration(
+                          
                           labelText: AppLocalizations.of(context)!.shopName,
                           border: const OutlineInputBorder(),
                         ),

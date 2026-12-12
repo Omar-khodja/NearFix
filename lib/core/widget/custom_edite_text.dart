@@ -18,7 +18,7 @@ class CustomEditeText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 48,
+      height: 60,
       child: TextFormField(
         controller: conteoller,
         keyboardType: textInputType,

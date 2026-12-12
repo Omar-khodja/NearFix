@@ -78,60 +78,87 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
   Future<void> showAddItemDialog(BuildContext context) async {
     await showModalBottomSheet(
+      sheetAnimationStyle: const AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 300),
+      ),
       context: context,
       backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       builder: (context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         child: Form(
           key: _formKey,
-          child: Column(
-            children: [
-              Text(
-                "Add Item To Menu",
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: .min,
+              children: [
+                Container(
+                  width: 150,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  AppLocalizations.of(context)!.addItemToMenu,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
 
-              CustomEditeText(
-                conteoller: _modelNameController,
-                text: "Model Name",
-                icon: Icons.phone_android,
-                validator: (value) => modelNAmeValidator(value),
-              ),
-              const SizedBox(height: 8),
-              CustomEditeText(
-                conteoller: _priceController,
-                text: "Price",
-                icon: Icons.attach_money_outlined,
-                validator: (value) => priceValidator(value),
-                textInputType: .number,
-              ),
-              const SizedBox(height: 8),
+                CustomEditeText(
+                  conteoller: _modelNameController,
+                  text: AppLocalizations.of(context)!.modelName,
+                  icon: Icons.phone_android,
+                  validator: (value) => modelNAmeValidator(value),
+                ),
+                const SizedBox(height: 8),
+                CustomEditeText(
+                  conteoller: _priceController,
+                  text: AppLocalizations.of(context)!.price,
+                  icon: Icons.attach_money_outlined,
+                  validator: (value) => priceValidator(value),
+                  textInputType: .number,
+                ),
+                const SizedBox(height: 8),
 
-              DropdownButtonFormField<ServiceMenuCategory>(
-                initialValue: selectedCategory,
-                decoration: const InputDecoration(labelText: 'Category'),
-                items: ServiceMenuCategory.values.map((category) {
-                  return DropdownMenuItem(
-                    value: category,
-                    child: Text(category.label),
-                  );
-                }).toList(),
-                onChanged: (value) {
-                  setState(() {
-                    selectedCategory = value;
-                  });
-                },
-                validator: (value) =>
-                    value == null ? "Please select a category" : null,
-              ),
-              const SizedBox(height: 12),
-              PrimaryButton(
-                onPressed: _submit,
-                text: "Add Item",
-                tailingicon: Icons.add,
-              ),
-            ],
+                DropdownButtonFormField<ServiceMenuCategory>(
+                  initialValue: selectedCategory,
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context)!.category,
+                  ),
+                  items: ServiceMenuCategory.values.map((category) {
+                    return DropdownMenuItem(
+                      value: category,
+                      child: Text(category.label),
+                    );
+                  }).toList(),
+                  onChanged: (value) {
+                    setState(() {
+                      selectedCategory = value;
+                    });
+                  },
+                  validator: (value) =>
+                      value == null ? "Please select a category" : null,
+                ),
+                const SizedBox(height: 12),
+                PrimaryButton(
+                  onPressed: _submit,
+                  text: AppLocalizations.of(context)!.add,
+                  tailingicon: Icons.add,
+                ),
+                const SizedBox(height: 12),
+
+                SecondaryButton(
+                  borderColor: Colors.transparent,
+                  onPressed: () => Navigator.of(context).pop(),
+
+                  text: AppLocalizations.of(context)!.cancel,
+                ),
+                const SizedBox(height: 100)
+              ],
+            ),
           ),
         ),
       ),

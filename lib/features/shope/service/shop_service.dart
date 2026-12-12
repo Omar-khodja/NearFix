@@ -32,14 +32,9 @@ class ShopeService implements ShopeServiceDatasource {
           .collection("ServiceMenu")
           .doc(userId)
           .collection("Menu")
-          .add({
-            "ModelName": item.modelName,
-            "Price": item.price,
-            "Category": item.category.label,
-          });
-      
+          .add(item.toJson());
 
-      return  Right(response.id);
+      return Right(response.id);
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
     }

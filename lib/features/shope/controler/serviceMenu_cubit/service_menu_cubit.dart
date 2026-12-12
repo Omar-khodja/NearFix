@@ -34,7 +34,13 @@ class ServiceMenuCubit extends Cubit<ServiceMenuState> {
     response.fold(
       ifLeft: (value) =>
           toastification.show(type: .warning, title: Text(value)),
-      ifRight: (value) => null,
+      ifRight: (value) {
+        final curretState = (state as ServiceMenuData).menu;
+        final updateState = curretState
+            .map((e) => e.id == menuItem.id ? menuItem : e)
+            .toList();
+        emit(ServiceMenuData(menu: updateState));
+      },
     );
   }
 

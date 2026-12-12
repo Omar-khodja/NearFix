@@ -422,6 +422,30 @@ abstract class AppLocalizations {
   /// **'Shop Type'**
   String get shopType;
 
+  /// No description provided for @shopAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Address'**
+  String get shopAddress;
+
+  /// No description provided for @selectShopType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select shop type'**
+  String get selectShopType;
+
+  /// No description provided for @generalShop.
+  ///
+  /// In en, this message translates to:
+  /// **'General Shop'**
+  String get generalShop;
+
+  /// No description provided for @mobileRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Repair'**
+  String get mobileRepair;
+
   /// No description provided for @saveChanges.
   ///
   /// In en, this message translates to:
@@ -446,29 +470,47 @@ abstract class AppLocalizations {
   /// **'Current Location'**
   String get currentLocation;
 
-  /// No description provided for @shopAddress.
+  /// No description provided for @modelName.
   ///
   /// In en, this message translates to:
-  /// **'Shop Address'**
-  String get shopAddress;
+  /// **'Model Name'**
+  String get modelName;
 
-  /// No description provided for @mobileRepair.
+  /// No description provided for @addItemToMenu.
   ///
   /// In en, this message translates to:
-  /// **'Mobile Repair'**
-  String get mobileRepair;
+  /// **'Add Item To Menu'**
+  String get addItemToMenu;
 
-  /// No description provided for @generalShop.
+  /// No description provided for @category.
   ///
   /// In en, this message translates to:
-  /// **'General Shop'**
-  String get generalShop;
+  /// **'Category'**
+  String get category;
 
-  /// No description provided for @selectShopType.
+  /// No description provided for @price.
   ///
   /// In en, this message translates to:
-  /// **'Select shop type'**
-  String get selectShopType;
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

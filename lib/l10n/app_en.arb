@@ -37,6 +37,7 @@
   "locationServiceIsDisabled": "Location service is disabled. Please enable it to continue.",
   "locationServiceIsDenied": "Location permission has been denied.",
   "locationServiceIsPermanentlyDenied": "Location permission has been permanently denied. Please open the app settings and grant permission.",
+  
   "editProfile": "Edit Profile",
   "phoneNumber": "Phone Number",
   "settings": "Settings",
@@ -55,6 +56,7 @@
   "callProvider":"Call Provider",
   "sendMessage":"Send Message",
   "serviceMenu":"Service Menu",
+
   "screen":   "Screen",
   "battery":   "Battery",
   "chargingPort":   "Charging Port",
@@ -62,17 +64,30 @@
   "audio":   "Audio",
   "waterDamage":   "Water Damage",
   "software":   "Software",
+
   "noShopMenu":"You don't have menu yet! Click add button to add your menu",
   "editShop":"Edit Shop",
   "shopName":"Shop Name",
   "shopNameRequired":"Shop Name Is Required",
   "shopType":"Shop Type",
+  "shopAddress":"Shop Address",
+  "selectShopType":"Select shop type",
+  "generalShop":"General Shop",
+  "mobileRepair":"Mobile Repair",
+
   "saveChanges":"Save Changes",
+
   "changePicture":"Change Picture",
   "locationNotSelected":"Location not selected",
   "currentLocation":"Current Location",
-  "shopAddress":"Shop Address",
-  "mobileRepair":"Mobile Repair",
-  "generalShop":"General Shop",
-  "selectShopType":"Select shop type"
+  "modelName":"Model Name",
+  "addItemToMenu":"Add Item To Menu",
+  "category":"Category",
+  "price":"Price",
+  "addItemToMenu":"Add Item To Menu",
+
+  "edit":"Edit",
+  "add":"Add",
+  "cancel":"Cancel"
+
 }

@@ -26,12 +26,7 @@ class ServiceMenuModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      "id": id,
-      "Category": category,
-      "ModelName": modelName,
-      "Price": price,
-    };
+    return {"Category": category.label, "ModelName": modelName, "Price": price};
   }
 
   ServiceMenuModel copyWith({

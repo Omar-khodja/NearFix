@@ -176,6 +176,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopType => 'Shop Type';
 
   @override
+  String get shopAddress => 'Shop Address';
+
+  @override
+  String get selectShopType => 'Select shop type';
+
+  @override
+  String get generalShop => 'General Shop';
+
+  @override
+  String get mobileRepair => 'Mobile Repair';
+
+  @override
   String get saveChanges => 'Save Changes';
 
   @override
@@ -188,14 +200,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentLocation => 'Current Location';
 
   @override
-  String get shopAddress => 'Shop Address';
+  String get modelName => 'Model Name';
 
   @override
-  String get mobileRepair => 'Mobile Repair';
+  String get addItemToMenu => 'Add Item To Menu';
 
   @override
-  String get generalShop => 'General Shop';
+  String get category => 'Category';
 
   @override
-  String get selectShopType => 'Select shop type';
+  String get price => 'Price';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get cancel => 'Cancel';
 }
