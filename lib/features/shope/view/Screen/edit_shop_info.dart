@@ -55,7 +55,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
           phoneNumber: _phoneController.text,
           address: _address,
         ),
-        _imageFile ?? File(""),
+        _imageFile,
       );
       setState(() {
         isloading = false;

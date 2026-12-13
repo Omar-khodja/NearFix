@@ -60,8 +60,16 @@ class ShopCubit extends Cubit<ShopState> {
     return File(compressedImage.path);
   }
 
-  Future<void> saveChanges(ShopModel shop, File shopImage) async {
-    await service.saveChanges(shop, shopImage);
+  Future<void> saveChanges(ShopModel shop, File? shopImage) async {
+    final response = await service.saveChanges(shop, shopImage);
+    response.fold(
+      ifLeft: (value) {
+        toastification.show(title: Text(value), type: .error);
+      },
+      ifRight: (value) {
+        emit(ShopData(shop: shop));
+      },
+    );
   }
 
   Future<void> openOrClose(bool isOpen) async {

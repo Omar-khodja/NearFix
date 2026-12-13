@@ -1,6 +1,10 @@
+import 'dart:typed_data';
+
+import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
@@ -13,12 +17,33 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
   MapboxMap? _mapboxMap;
+  PointAnnotationManager? _pointManager;
+
   @override
   initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<ExploreCubit>().getCurrentLocation();
     });
+  }
+
+  Future<void> showShops(List<ShopModel> shops) async {
+    if (_pointManager == null) return;
+
+    await _pointManager!.deleteAll();
+    final ByteData bytesStorte = await rootBundle.load('assets/store.png');
+    final Uint8List imageStorte = bytesStorte.buffer.asUint8List();
+    final ByteData bytesvan = await rootBundle.load('assets/van.png');
+    final Uint8List imagevan = bytesvan.buffer.asUint8List();
+    for (final shop in shops) {
+      await _pointManager!.create(
+        PointAnnotationOptions(
+          geometry: Point(coordinates: Position(shop.longitude, shop.latitude)),
+          iconSize: .15,
+          image: shop.shoptype == "Shop" ? imageStorte : imagevan,
+        ),
+      );
+    }
   }
 
   Future<void> _enableLocationPuck(MapboxMap map) async {
@@ -44,7 +69,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               backgroundColor: Colors.red,
-              
             ),
           );
         }
@@ -61,6 +85,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
             MapAnimationOptions(duration: 1000),
           );
+          showShops(state.shops!);
         }
       },
       child: Stack(
@@ -74,6 +99,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               onMapCreated: (mapboxMap) async {
                 _mapboxMap = mapboxMap;
+                _pointManager = await mapboxMap.annotations
+                    .createPointAnnotationManager();
 
                 _enableLocationPuck(mapboxMap);
               },
@@ -91,7 +118,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
         ],
-      )
+      ),
     );
   }
 }

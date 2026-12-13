@@ -1,4 +1,3 @@
-import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/widget/app_snackbar.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';

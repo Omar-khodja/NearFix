@@ -36,7 +36,7 @@ class ShopModel {
       address: json['Address'],
       latitude: (json['Latitude'] as num).toDouble(),
       longitude: (json['Longitude'] as num).toDouble(),
-      imageUrl: json['imageUrl'],
+      imageUrl: json['ImageUrl'],
       shoptype: json['ShopType'],
       isOpen: json['IsOpen'],
       ratingStars: (json["RatingStars"] as num).toInt(),
@@ -45,14 +45,14 @@ class ShopModel {
   }
   Map<String, dynamic> toJson() {
     return {
-      "ownerId": ownerId,
+      "OwnerId": ownerId,
       "ShopName": shopName,
       "PhoneNumber": phoneNumber,
       "Address": address,
       "Latitude": latitude,
       "Longitude": longitude,
-      "imageUrl": imageUrl,
-      "Shoptype": shoptype,
+      "ImageUrl": imageUrl,
+      "ShopType": shoptype,
       "IsOpen": isOpen,
       "RatingStars": ratingStars,
       "VoteNumber": voteNumber,
