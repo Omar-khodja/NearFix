@@ -19,7 +19,7 @@ class ServiceMenuCubit extends Cubit<ServiceMenuState> {
     final response = await datasource.addToServiceMenu(item);
     response.fold(
       ifLeft: (value) {
-        emit(ServiceMenuData(menu: currentState, errorMessage: value));
+        toastification.show(type: .warning, title: Text(value));
       },
       ifRight: (value) {
         final itemWithId = item.copyWith(id: value);

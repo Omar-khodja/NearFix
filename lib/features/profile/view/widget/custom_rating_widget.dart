@@ -16,7 +16,7 @@ class CustomRatingWidget extends StatelessWidget {
         ),
         const SizedBox(width: 5),
         RatingBar.builder(
-          initialRating: 3,
+          initialRating: ratingStare.toDouble(),
           minRating: 1,
           itemCount: 5,
           itemSize: 20,

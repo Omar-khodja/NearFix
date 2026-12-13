@@ -1,3 +1,4 @@
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/widget/app_snackbar.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
@@ -156,7 +157,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
                   text: AppLocalizations.of(context)!.cancel,
                 ),
-                const SizedBox(height: 100)
+                const SizedBox(height: 100),
               ],
             ),
           ),
@@ -211,6 +212,32 @@ class _ShopeScreenState extends State<ShopeScreen> {
                           onTap: context.read<ShopCubit>().getAddress,
                           leadingIcon: Icons.location_on,
                           title: state.shop.address,
+                        ),
+                        const SizedBox(height: 8),
+
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(12),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: .spaceBetween,
+                            children: [
+                              Text(
+                                state.shop.isOpen ? "Open" : "Close",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                              Switch(
+                                value: state.shop.isOpen,
+                                onChanged: (value) {
+                                  context.read<ShopCubit>().openOrClose(value);
+                                },
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 8),
                         SecondaryButton(

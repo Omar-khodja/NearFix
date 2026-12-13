@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pie_menu/pie_menu.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ShopMenuWidget extends StatefulWidget {
   const new({super.key});
@@ -78,7 +79,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
   void editItem(BuildContext context, ServiceMenuModel item) {
     _modelNameController.text = item.modelName;
     _priceController.text = item.price.toString();
-    final String category = item.category.label;
+    final String category = item.category.localizedLabel(context);
     showBottomSheet(
       backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       sheetAnimationStyle: const AnimationStyle(
@@ -90,7 +91,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         child: Form(
           key: _formKey,
-          child: SingleChildScrollView  (
+          child: SingleChildScrollView(
             child: Column(
               mainAxisSize: .min,
               children: [
@@ -103,7 +104,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                   ),
                 ),
                 const SizedBox(height: 12),
-            
+
                 Text(
                   AppLocalizations.of(context)!.edit,
                   style: Theme.of(context).textTheme.titleLarge,
@@ -123,7 +124,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                   validator: (value) => priceValidator(value),
                 ),
                 const SizedBox(height: 12),
-            
+
                 TextFormField(
                   initialValue: category,
                   readOnly: true,
@@ -150,7 +151,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                 SecondaryButton(
                   borderColor: Colors.transparent,
                   onPressed: () => Navigator.of(context).pop(),
-            
+
                   text: AppLocalizations.of(context)!.cancel,
                 ),
                 const SizedBox(height: 100),
@@ -166,24 +167,21 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
   Widget build(BuildContext context) {
     return BlocConsumer<ServiceMenuCubit, ServiceMenuState>(
       listener: (context, state) {
-        if (state is ServiceMenuData) {
-          if (state.errorMessage != null) {
-            AppSnackbar.showError(context, state.errorMessage!);
-          }
-        }
         if (state is ServiceMenuError) {
           AppSnackbar.showError(context, state.error);
         }
       },
       builder: (context, state) {
         if (state is ServiceMenuLoading) {
-          return Column(
-            children: List.generate(
-              3,
-              (index) => CustomExpendedTail(
-                title: AppLocalizations.of(context)!.loadingMessage,
-                leadingIcon: Icons.abc,
-                children: const [],
+          return Skeletonizer(
+            child: Column(
+              children: List.generate(
+                3,
+                (index) => CustomExpendedTail(
+                  title: AppLocalizations.of(context)!.loadingMessage,
+                  leadingIcon: Icons.abc,
+                  children: const [],
+                ),
               ),
             ),
           );

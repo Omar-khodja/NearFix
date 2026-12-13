@@ -152,4 +152,18 @@ class ShopeService implements ShopeServiceDatasource {
       return Left(errorHandler.handleExeptions(e));
     }
   }
+
+  @override
+  Future<Either<String, void>> openOrClose(bool isOpen) async {
+    AppLogger.i(isOpen.toString());
+    try {
+      final userId = auth.currentUser!.uid;
+      firebaseFirestore.collection("Shops").doc(userId).update({
+        "IsOpen": isOpen,
+      });
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
+  }
 }

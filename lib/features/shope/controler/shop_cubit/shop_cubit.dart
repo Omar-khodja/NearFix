@@ -63,4 +63,16 @@ class ShopCubit extends Cubit<ShopState> {
   Future<void> saveChanges(ShopModel shop, File shopImage) async {
     await service.saveChanges(shop, shopImage);
   }
+
+  Future<void> openOrClose(bool isOpen) async {
+    final response = await service.openOrClose(isOpen);
+    response.fold(
+      ifLeft: (value) {},
+      ifRight: (value) {
+        final currentState = (state as ShopData).shop;
+
+        emit(ShopData(shop: currentState.copyWith(isOpen: isOpen)));
+      },
+    );
+  }
 }
