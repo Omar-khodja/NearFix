@@ -1,8 +1,11 @@
-import 'dart:typed_data';
-
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
+import 'package:fixnear/core/widget/primary_button.dart';
+import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
+import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,6 +21,7 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   MapboxMap? _mapboxMap;
   PointAnnotationManager? _pointManager;
+  final Map<String, ShopModel> annotationShops = {};
 
   @override
   initState() {
@@ -27,7 +31,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     });
   }
 
-  Future<void> showShops(List<ShopModel> shops) async {
+  Future<void> showShops(List<ShopModel>? shops) async {
+    if (shops == null) {
+      return;
+    }
     if (_pointManager == null) return;
 
     await _pointManager!.deleteAll();
@@ -36,13 +43,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final ByteData bytesvan = await rootBundle.load('assets/van.png');
     final Uint8List imagevan = bytesvan.buffer.asUint8List();
     for (final shop in shops) {
-      await _pointManager!.create(
+      final annotation = await _pointManager!.create(
         PointAnnotationOptions(
           geometry: Point(coordinates: Position(shop.longitude, shop.latitude)),
           iconSize: .15,
           image: shop.shoptype == "Shop" ? imageStorte : imagevan,
         ),
       );
+      annotationShops[annotation.id] = shop;
     }
   }
 
@@ -59,19 +67,16 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ExploreCubit, ExploreCubitState>(
-      listener: (context, state) async {
-        if (state is ExploreErrorState) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                state.errorMessage,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              backgroundColor: Colors.red,
-            ),
-          );
+    return BlocConsumer<ExploreCubit, ExploreCubitState>(
+      listenWhen: (previous, current) {
+        if (previous is ExploreHaveLocationsState &&
+            current is ExploreHaveLocationsState) {
+          return previous.currentLocation != current.currentLocation;
         }
+        return true;
+      },
+      listener: (context, state) async {
+        AppLogger.w(state.runtimeType.toString());
         if (state is ExploreHaveLocationsState) {
           await _mapboxMap?.flyTo(
             CameraOptions(
@@ -85,10 +90,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
             MapAnimationOptions(duration: 1000),
           );
-          showShops(state.shops!);
+          showShops(state.shops);
         }
       },
-      child: Stack(
+      builder: (context, state) => Stack(
         children: [
           Positioned.fill(
             child: MapWidget(
@@ -101,11 +106,75 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 _mapboxMap = mapboxMap;
                 _pointManager = await mapboxMap.annotations
                     .createPointAnnotationManager();
+                _pointManager?.tapEvents(
+                  onTap: (annotation) {
+                    final shop = annotationShops[annotation.id];
+                    if (shop != null) {
+                      context.read<ExploreCubit>().selectedShop(shop);
+                      AppLogger.i("${shop.shopName} / ${shop.shoptype} ");
+                    }
+                  },
+                );
 
                 _enableLocationPuck(mapboxMap);
               },
             ),
           ),
+          if (state is ExploreHaveLocationsState && state.selectedShop != null)
+            Positioned(
+              bottom: 8,
+              right: 8,
+              left: 8,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  mainAxisAlignment: .center,
+                  crossAxisAlignment: .end,
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        context.read<ExploreCubit>().emptySelectedShop();
+                      },
+                      icon: const Icon(
+                        Icons.highlight_remove_rounded,
+                        color: Colors.red,
+                      ),
+                    ),
+                    ShopeCardInfo(
+                      name: state.selectedShop!.shopName,
+                      profileImage: state.selectedShop?.imageUrl,
+                      subtitle: state.selectedShop!.shoptype,
+                      rating: state.selectedShop!.ratingStars,
+                      verified: state.selectedShop!.voteNumber,
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        Expanded(
+                          child: SecondaryButton(
+                            onPressed: () {},
+                            text: "Reviews Shop",
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: PrimaryButton(
+                            onPressed: () {},
+                            leadingicon: Icons.phone,
+                            text: AppLocalizations.of(context)!.callProvider,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
           Positioned(
             bottom: 16,
             right: 16,

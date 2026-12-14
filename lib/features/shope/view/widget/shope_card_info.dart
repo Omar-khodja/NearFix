@@ -40,7 +40,8 @@ class ShopeCardInfo extends StatelessWidget {
                   .copyWith(color: Theme.of(context).colorScheme.primary),
             ),
             const SizedBox(height: 5),
-             CustomRatingWidget(ratingStare: rating, verified: verified),
+            if (rating != 0)
+              CustomRatingWidget(ratingStare: rating, verified: verified),
           ],
         ),
       ],

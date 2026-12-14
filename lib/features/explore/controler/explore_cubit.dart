@@ -1,17 +1,19 @@
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:toastification/toastification.dart';
 
 class ExploreCubit extends Cubit<ExploreCubitState> {
   final ExploreServiceDatasource exploreService;
   ExploreCubit({required this.exploreService}) : super(const ExploreInitial());
   Future<void> getCurrentLocation() async {
-    emit(const ExploreInitial());
     final result = await exploreService.getCurrentLocation();
     result.fold(
-      ifLeft: (error) => emit(ExploreErrorState(errorMessage: error)),
+      ifLeft: (error) =>
+          Toastification().show(title: Text(error), type: .error),
       ifRight: (location) async {
         await getNearShops(location);
         emit(ExploreHaveLocationsState(currentLocation: location));
@@ -19,8 +21,26 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
     );
   }
 
+  void selectedShop(ShopModel shop) {
+    if (state is ExploreHaveLocationsState) {
+      final current = state as ExploreHaveLocationsState;
+      emit(current.copyWith(selectedShop: shop));
+    }
+  }
+
+  void emptySelectedShop() {
+    if (state is ExploreHaveLocationsState) {
+      final current = state as ExploreHaveLocationsState;
+      emit(
+        ExploreHaveLocationsState(
+          currentLocation: current.currentLocation,
+          shops: current.shops,
+        ),
+      );
+    }
+  }
+
   Future<void> getNearShops(Position userLoaction) async {
-    emit(const ExploreInitial());
     final result = await exploreService.getNearShops();
     result.fold(
       ifLeft: (error) => emit(ExploreErrorState(errorMessage: error)),

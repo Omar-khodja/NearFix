@@ -13,11 +13,30 @@ class ExploreInitial extends ExploreCubitState {
 }
 
 class ExploreHaveLocationsState extends ExploreCubitState {
-  const ExploreHaveLocationsState({required this.currentLocation,this.shops});
   final Position currentLocation;
   final List<ShopModel>? shops;
+  final ShopModel? selectedShop;
+
+  const ExploreHaveLocationsState({
+    required this.currentLocation,
+    this.shops,
+    this.selectedShop,
+  });
+
+  ExploreHaveLocationsState copyWith({
+    Position? currentLocation,
+    List<ShopModel>? shops,
+    ShopModel? selectedShop,
+  }) {
+    return ExploreHaveLocationsState(
+      currentLocation: currentLocation ?? this.currentLocation,
+      shops: shops ?? this.shops,
+      selectedShop: selectedShop ?? this.selectedShop,
+    );
+  }
+
   @override
-  List<Object?> get props => [currentLocation];
+  List<Object?> get props => [currentLocation, shops, selectedShop];
 }
 
 class ExploreErrorState extends ExploreCubitState {
