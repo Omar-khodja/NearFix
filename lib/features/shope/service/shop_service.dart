@@ -45,10 +45,13 @@ class ShopeService implements ShopeServiceDatasource {
     try {
       String? userId;
       if (id == null) {
+        AppLogger.i("user id");
         userId = auth.currentUser!.uid;
       } else {
-        userId == id;
+        AppLogger.i("owner id");
+        userId = id;
       }
+
 
       final response = await firebaseFirestore
           .collection("ServiceMenu")

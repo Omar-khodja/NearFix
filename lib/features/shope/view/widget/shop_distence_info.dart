@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ShopDistenceInfo extends StatelessWidget {
-  final double distance;
-  final double duration;
+  final String distance;
+  final String duration;
   final double fixedCount;
 
   const ShopDistenceInfo({
@@ -25,9 +25,8 @@ class ShopDistenceInfo extends StatelessWidget {
           Expanded(
             child: _StatItem(
               icon: Icons.near_me_outlined,
-              title: distance.toStringAsFixed(2),
+              title: distance,
               subtitle: 'Nearby',
-              
             ),
           ),
           Container(
@@ -37,15 +36,16 @@ class ShopDistenceInfo extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             child: _StatItem(
-              icon: Icons.bolt,
-              title: duration.toStringAsFixed(2),
-              subtitle: 'duration',
+              icon: Icons.local_taxi,
+              title: duration,
+              subtitle: 'To get there',
             ),
           ),
           Expanded(
             child: _StatItem(
-              icon: Icons.handyman_outlined,
-              title: fixedCount.toString(),
+              icon: Icons.star,
+              color: Colors.amber,
+              title: fixedCount.toStringAsFixed(1),
               subtitle: 'Fixed',
             ),
           ),

@@ -2,41 +2,46 @@ import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/widget/shope_card_info.dart';
-import 'package:fixnear/features/explore/model/routeInfo_model.dart';
+import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
+import 'package:fixnear/features/shope/view/widget/review_menu_widget.dart';
 import 'package:fixnear/features/shope/view/widget/shop_distence_info.dart';
-import 'package:fixnear/features/shope/view/widget/shop_menu_widget.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pie_menu/pie_menu.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ReviewShop extends StatefulWidget {
-  const ReviewShop({super.key, required this.shop, required this.mapinfo});
+  const ReviewShop({
+    super.key,
+    required this.shop,
+    required this.distance,
+    required this.duration,
+  });
   final ShopModel shop;
-  final RouteInfoModel mapinfo;
+  final String distance;
+  final String duration;
   @override
   State<ReviewShop> createState() => _ReviewShopState();
 }
 
 class _ReviewShopState extends State<ReviewShop> {
   late ShopModel shop;
-  late RouteInfoModel mapInfo;
   @override
   void initState() {
     super.initState();
     context.read<MenuCubit>().featchMenu(userid: widget.shop.ownerId);
     shop = widget.shop;
-    mapInfo = widget.mapinfo;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Review Shop"),),
+      appBar: AppBar(title: const Text("Review Shop")),
       body: PieCanvas(
         theme: PieTheme(
           buttonTheme: PieButtonTheme(
@@ -73,14 +78,14 @@ class _ReviewShopState extends State<ReviewShop> {
                     ),
                     const SizedBox(height: 8),
                     ShopDistenceInfo(
-                      distance: mapInfo.distanceMeters,
-                      duration: mapInfo.durationSeconds,
-                      fixedCount: shop.voteNumber.toDouble(),
+                      distance: widget.distance,
+                      duration: widget.duration,
+                      fixedCount: shop.ratingStars.toDouble(),
                     ),
                   ],
                 ),
               ),
-      
+
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -115,7 +120,28 @@ class _ReviewShopState extends State<ReviewShop> {
                 ],
               ),
               const SizedBox(height: 8),
-              const ShopMenuWidget(),
+              BlocBuilder<MenuCubit, MenuState>(
+                builder: (context, state) {
+                  if (state is MenuData) {
+                    return ReviewMenuWidget(menu: state.menu);
+                  }
+                  if (state is MenuLoading) {
+                    return Skeletonizer(
+                      child: Column(
+                        children: List.generate(
+                          3,
+                          (index) => CustomExpendedTail(
+                            title: AppLocalizations.of(context)!.loadingMessage,
+                            leadingIcon: Icons.abc,
+                            children: const [],
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
             ],
           ),
         ),

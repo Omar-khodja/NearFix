@@ -151,7 +151,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       subtitle: state.selectedShop!.shop.shoptype,
                       rating: state.selectedShop!.shop.ratingStars,
                       verified: state.selectedShop!.shop.voteNumber,
-                      distence: state.selectedShop!.routeInfo.distanceMeters,
+                      distence: state.selectedShop!.distence,
                     ),
 
                     const SizedBox(height: 12),
@@ -167,7 +167,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     create: (context) => sl<MenuCubit>(),
                                     child: ReviewShop(
                                       shop: state.selectedShop!.shop,
-                                      mapinfo: state.selectedShop!.routeInfo,
+                                      distance: state.selectedShop!.distence,
+                                      duration: state.selectedShop!.duration,
                                     ),
                                   ),
                                 ),

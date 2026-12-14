@@ -18,7 +18,7 @@ class ExploreShopCard extends StatelessWidget {
   final String subtitle;
   final int rating;
   final int verified;
-  final double distence;
+  final String distence;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +69,7 @@ class ExploreShopCard extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                   const SizedBox(width: 5),
-                  Text("${distence.toStringAsFixed(2)} km away"),
+                  Text("$distence away"),
                 ],
               ),
               const SizedBox(height: 5),

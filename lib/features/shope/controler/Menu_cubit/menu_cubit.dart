@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
 import 'package:flutter/cupertino.dart';
@@ -59,7 +60,7 @@ class MenuCubit extends Cubit<MenuState> {
 
   Future<void> featchMenu({String? userid}) async {
     emit(MenuLoading());
-
+    AppLogger.i("featch menu ");
     final response = await datasource.featchMenu(id: userid);
     response.fold(
       ifLeft: (value) => emit(MenuError(value)),

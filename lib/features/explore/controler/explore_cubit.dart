@@ -1,4 +1,3 @@
-import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
 import 'package:fixnear/features/explore/model/seletedshop_model.dart';
@@ -24,7 +23,6 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
   }
 
   void selectedShop(ShopModel shop, double userLat, double userLng) async {
-    AppLogger.i("im here");
     final response = await exploreService.getDistance(
       userLng: userLng,
       userLat: userLat,
@@ -37,15 +35,13 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
       ifRight: (value) {
         if (state is ExploreHaveLocationsState) {
           final current = state as ExploreHaveLocationsState;
-          final distance = value.distanceMeters / 1000;
-          final duration = value.durationSeconds / 60 / 60;
+          final distance = distenceConvertor(value.distanceMeters);
+          final duration = timeConvertor(value.durationSeconds);
           emit(
             current.copyWith(
               selectedShop: SeletedShopModel(
-                routeInfo: value.copyWith(
-                  distanceMeters: distance,
-                  durationSeconds: duration,
-                ),
+                distence: distance,
+                duration: duration,
                 shop: shop,
               ),
             ),
@@ -53,6 +49,23 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
         }
       },
     );
+  }
+
+  String distenceConvertor(double distence) {
+    if (distence < 1000) return "$distence m";
+
+    final km = distence / 1000;
+
+    return "${km.toStringAsFixed(1)} Km";
+  }
+
+  String timeConvertor(double time) {
+    final min = time / 60;
+    if (min < 60) return "${min.toStringAsFixed(0)} min";
+
+    final h = min / 60;
+
+    return "${h.toStringAsFixed(2)} h";
   }
 
   void emptySelectedShop() {

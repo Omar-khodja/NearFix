@@ -1,14 +1,15 @@
 import 'package:fixnear/core/models/shop_model.dart';
-import 'package:fixnear/features/explore/model/routeInfo_model.dart';
 
 class SeletedShopModel {
-  new({required this.routeInfo, required this.shop});
+  new({required this.duration, required this.distence, required this.shop});
   final ShopModel shop;
-  final RouteInfoModel routeInfo;
-  SeletedShopModel copyWith({ShopModel? shop, RouteInfoModel? routeInfo}) {
+  final String duration;
+  final String distence;
+  SeletedShopModel copyWith({ShopModel? shop, String? distence, String? time}) {
     return SeletedShopModel(
       shop: shop ?? this.shop,
-      routeInfo: routeInfo ?? this.routeInfo,
+      distence: distence ?? this.distence,
+      duration: time ?? duration,
     );
   }
 }
