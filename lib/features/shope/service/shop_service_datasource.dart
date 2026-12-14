@@ -10,7 +10,7 @@ abstract class ShopeServiceDatasource {
 
   Future<Either<String, void>> deleteFromServiceMenu(String id);
 
-  Future<Either<String, List<ServiceMenuModel>>> featchServiceMenu();
+  Future<Either<String, List<ServiceMenuModel>>> featchMenu({String? id});
   Future<Either<String, ShopModel>> featchShop();
   Future<Either<String, String>> getCurrentLocation();
   Future<Either<String, String>> saveChanges(ShopModel shop, File? image);

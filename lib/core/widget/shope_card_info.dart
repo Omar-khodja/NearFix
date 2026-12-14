@@ -23,7 +23,7 @@ class ShopeCardInfo extends StatelessWidget {
           radius: 50,
 
           backgroundColor: Theme.of(context).colorScheme.surface,
-          backgroundImage: profileImage != null
+          backgroundImage: profileImage != null && profileImage != ""
               ? NetworkImage(profileImage!)
               : null,
         ),
@@ -40,7 +40,6 @@ class ShopeCardInfo extends StatelessWidget {
                   .copyWith(color: Theme.of(context).colorScheme.primary),
             ),
             const SizedBox(height: 5),
-            if (rating != 0)
               CustomRatingWidget(ratingStare: rating, verified: verified),
           ],
         ),

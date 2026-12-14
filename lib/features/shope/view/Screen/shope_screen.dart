@@ -4,15 +4,16 @@ import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
-import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/features/shope/view/Screen/edit_shop_info.dart';
 import 'package:fixnear/features/shope/view/widget/shop_menu_widget.dart';
-import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fixnear/core/widget/shope_card_info.dart';
+
 import 'package:pie_menu/pie_menu.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -40,7 +41,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<ServiceMenuCubit>().featchMenu();
+    context.read<MenuCubit>().featchMenu();
     context.read<ShopCubit>().featchShop();
   }
 
@@ -63,7 +64,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (selectedCategory == null) return;
-      context.read<ServiceMenuCubit>().addItemToMenu(
+      context.read<MenuCubit>().addItemToMenu(
         ServiceMenuModel(
           category: selectedCategory!,
           modelName: _modelNameController.text,

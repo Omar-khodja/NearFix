@@ -1,15 +1,15 @@
-part of 'service_menu_cubit.dart';
+part of 'menu_cubit.dart';
 
-sealed class ServiceMenuState extends Equatable {
-  const ServiceMenuState();
+sealed class MenuState extends Equatable {
+  const MenuState();
 
   @override
   List<Object> get props => [];
 }
 
-final class ServiceMenuLoading extends ServiceMenuState {}
+final class MenuLoading extends MenuState {}
 
-final class ServiceMenuData extends ServiceMenuState {
+final class MenuData extends MenuState {
   const new({required this.menu,this.errorMessage});
   final List<ServiceMenuModel> menu;
   final String? errorMessage;
@@ -17,7 +17,7 @@ final class ServiceMenuData extends ServiceMenuState {
   List<Object> get props => [menu];
 }
 
-final class ServiceMenuError extends ServiceMenuState {
+final class MenuError extends MenuState {
   const new(this.error);
   final String error;
   @override

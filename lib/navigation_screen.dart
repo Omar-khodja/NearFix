@@ -5,7 +5,7 @@ import 'package:fixnear/features/chat/view/Screen/chat_screen.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/explore/view/Screen/explore_screen.dart';
 import 'package:fixnear/features/profile/view/Screen/profile_screen.dart';
-import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/view/Screen/shope_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,13 +21,16 @@ class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
   int drawerIndex = 0;
   final List<Widget> providerScreens = [
-    BlocProvider(
-      create: (context) => sl<ExploreCubit>(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => sl<ExploreCubit>()),
+      ],
       child: const ExploreScreen(),
     ),
+
     const ChatScreen(),
     BlocProvider(
-      create: (context) => sl<ServiceMenuCubit>(),
+      create: (context) => sl<MenuCubit>(),
       child: const ShopeScreen(),
     ),
     const ProfileScreen(),

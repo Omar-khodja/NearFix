@@ -4,12 +4,15 @@ import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
-import 'package:fixnear/features/shope/view/widget/shope_card_info.dart';
+import 'package:fixnear/features/explore/view/widget/explore_shop_card.dart';
+import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
+import 'package:fixnear/features/shope/view/Screen/review_shop.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:fixnear/core/di/service_locator.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -110,8 +113,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   onTap: (annotation) {
                     final shop = annotationShops[annotation.id];
                     if (shop != null) {
-                      context.read<ExploreCubit>().selectedShop(shop);
-                      AppLogger.i("${shop.shopName} / ${shop.shoptype} ");
+                      final currentState = context.read<ExploreCubit>().state;
+
+                      if (currentState is ExploreHaveLocationsState) {
+                        context.read<ExploreCubit>().selectedShop(
+                          shop,
+                          currentState.currentLocation.latitude,
+                          currentState.currentLocation.longitude,
+                        );
+                      }
                     }
                   },
                 );
@@ -126,7 +136,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               right: 8,
               left: 8,
               child: Container(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.surfaceContainer,
                   borderRadius: BorderRadius.circular(12),
@@ -135,29 +145,34 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   mainAxisAlignment: .center,
                   crossAxisAlignment: .end,
                   children: [
-                    IconButton(
-                      onPressed: () {
-                        context.read<ExploreCubit>().emptySelectedShop();
-                      },
-                      icon: const Icon(
-                        Icons.highlight_remove_rounded,
-                        color: Colors.red,
-                      ),
+                    ExploreShopCard(
+                      name: state.selectedShop!.shop.shopName,
+                      profileImage: state.selectedShop?.shop.imageUrl,
+                      subtitle: state.selectedShop!.shop.shoptype,
+                      rating: state.selectedShop!.shop.ratingStars,
+                      verified: state.selectedShop!.shop.voteNumber,
+                      distence: state.selectedShop!.routeInfo.distanceMeters,
                     ),
-                    ShopeCardInfo(
-                      name: state.selectedShop!.shopName,
-                      profileImage: state.selectedShop?.imageUrl,
-                      subtitle: state.selectedShop!.shoptype,
-                      rating: state.selectedShop!.ratingStars,
-                      verified: state.selectedShop!.voteNumber,
-                    ),
+
                     const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: .spaceBetween,
                       children: [
                         Expanded(
                           child: SecondaryButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => BlocProvider(
+                                    create: (context) => sl<MenuCubit>(),
+                                    child: ReviewShop(
+                                      shop: state.selectedShop!.shop,
+                                      mapinfo: state.selectedShop!.routeInfo,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
                             text: "Reviews Shop",
                           ),
                         ),

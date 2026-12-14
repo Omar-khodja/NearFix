@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/service/location_service.dart';
-import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shope/service/shop_service.dart';
 import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
@@ -20,8 +20,8 @@ void initShopFeature(GetIt sl) async {
       storage: sl<FirebaseStorage>(),
     ),
   );
-  sl.registerFactory<ServiceMenuCubit>(
-    () => ServiceMenuCubit(datasource: sl<ShopeServiceDatasource>()),
+  sl.registerFactory<MenuCubit>(
+    () => MenuCubit(datasource: sl<ShopeServiceDatasource>()),
   );
   sl.registerFactory<ShopCubit>(
     () => ShopCubit(

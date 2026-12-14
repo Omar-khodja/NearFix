@@ -1,5 +1,7 @@
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
+import 'package:fixnear/features/explore/model/seletedshop_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,11 +23,36 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
     );
   }
 
-  void selectedShop(ShopModel shop) {
-    if (state is ExploreHaveLocationsState) {
-      final current = state as ExploreHaveLocationsState;
-      emit(current.copyWith(selectedShop: shop));
-    }
+  void selectedShop(ShopModel shop, double userLat, double userLng) async {
+    AppLogger.i("im here");
+    final response = await exploreService.getDistance(
+      userLng: userLng,
+      userLat: userLat,
+      shopLng: shop.longitude,
+      shopLat: shop.latitude,
+    );
+    response.fold(
+      ifLeft: (value) =>
+          Toastification().show(title: const Text("Faild to get distance")),
+      ifRight: (value) {
+        if (state is ExploreHaveLocationsState) {
+          final current = state as ExploreHaveLocationsState;
+          final distance = value.distanceMeters / 1000;
+          final duration = value.durationSeconds / 60 / 60;
+          emit(
+            current.copyWith(
+              selectedShop: SeletedShopModel(
+                routeInfo: value.copyWith(
+                  distanceMeters: distance,
+                  durationSeconds: duration,
+                ),
+                shop: shop,
+              ),
+            ),
+          );
+        }
+      },
+    );
   }
 
   void emptySelectedShop() {

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:fixnear/core/models/shop_model.dart';
+import 'package:fixnear/features/explore/model/seletedshop_model.dart';
 import 'package:geolocator/geolocator.dart';
 
 sealed class ExploreCubitState extends Equatable {
@@ -15,7 +16,7 @@ class ExploreInitial extends ExploreCubitState {
 class ExploreHaveLocationsState extends ExploreCubitState {
   final Position currentLocation;
   final List<ShopModel>? shops;
-  final ShopModel? selectedShop;
+  final SeletedShopModel? selectedShop;
 
   const ExploreHaveLocationsState({
     required this.currentLocation,
@@ -26,7 +27,7 @@ class ExploreHaveLocationsState extends ExploreCubitState {
   ExploreHaveLocationsState copyWith({
     Position? currentLocation,
     List<ShopModel>? shops,
-    ShopModel? selectedShop,
+    SeletedShopModel? selectedShop,
   }) {
     return ExploreHaveLocationsState(
       currentLocation: currentLocation ?? this.currentLocation,

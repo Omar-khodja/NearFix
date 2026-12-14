@@ -41,9 +41,14 @@ class ShopeService implements ShopeServiceDatasource {
   }
 
   @override
-  Future<Either<String, List<ServiceMenuModel>>> featchServiceMenu() async {
+  Future<Either<String, List<ServiceMenuModel>>> featchMenu({String? id}) async {
     try {
-      final userId = auth.currentUser?.uid;
+      String? userId;
+      if (id == null) {
+        userId = auth.currentUser!.uid;
+      } else {
+        userId == id;
+      }
 
       final response = await firebaseFirestore
           .collection("ServiceMenu")

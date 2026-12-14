@@ -4,7 +4,7 @@ import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
-import 'package:fixnear/features/shope/controler/serviceMenu_cubit/service_menu_cubit.dart';
+import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -43,12 +43,12 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
   void editeItem() {}
 
   void deleteItem(BuildContext context, String id) async {
-    await context.read<ServiceMenuCubit>().deleteItem(id);
+    await context.read<MenuCubit>().deleteItem(id);
   }
 
   void _submit(ServiceMenuModel item) {
     if (_formKey.currentState!.validate()) {
-      context.read<ServiceMenuCubit>().editItem(
+      context.read<MenuCubit>().editItem(
         item.copyWith(
           modelName: _modelNameController.text,
           price: double.tryParse(_priceController.text),
@@ -165,14 +165,14 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ServiceMenuCubit, ServiceMenuState>(
+    return BlocConsumer<MenuCubit, MenuState>(
       listener: (context, state) {
-        if (state is ServiceMenuError) {
+        if (state is MenuError) {
           AppSnackbar.showError(context, state.error);
         }
       },
       builder: (context, state) {
-        if (state is ServiceMenuLoading) {
+        if (state is MenuLoading) {
           return Skeletonizer(
             child: Column(
               children: List.generate(
@@ -186,7 +186,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
             ),
           );
         }
-        if (state is ServiceMenuData) {
+        if (state is MenuData) {
           return Column(
             children: [
               for (final category in ServiceMenuCategory.values)
