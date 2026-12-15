@@ -88,6 +88,20 @@
 
   "edit":"Edit",
   "add":"Add",
-  "cancel":"Cancel"
+  "cancel":"Cancel",
+
+  "reviewShop":"Review Shop",
+
+  "pleaseSelectACategory":"Please select a category",
+  "modelNameIsRequired":"Model Name is required",
+  "priceIsRequired": "Price is required",
+  "explore":"Explore",
+  "chat": "Chat",
+  "shope": "Shope",
+  "profile": "Profile",
+  "toGetThere":"To get there",
+  "nearby":"Nearby",
+  "star":"Star"
+
 
 }

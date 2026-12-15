@@ -47,7 +47,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
   String? modelNAmeValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Model Name is required';
+      return AppLocalizations.of(context)!.modelNameIsRequired;
     }
 
     return null;
@@ -55,7 +55,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
   String? priceValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Price is required';
+      return AppLocalizations.of(context)!.priceIsRequired;
     }
 
     return null;
@@ -141,7 +141,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
                     });
                   },
                   validator: (value) =>
-                      value == null ? "Please select a category" : null,
+                      value == null ? AppLocalizations.of(context)!.pleaseSelectACategory : null,
                 ),
                 const SizedBox(height: 12),
                 PrimaryButton(
@@ -209,9 +209,15 @@ class _ShopeScreenState extends State<ShopeScreen> {
                         ),
                         const SizedBox(height: 8),
                         CustomListtailCard(
-                          onTap: context.read<ShopCubit>().getAddress,
                           leadingIcon: Icons.location_on,
-                          title: state.shop.address,
+                          title: AppLocalizations.of(context)!.shopAddress,
+                          subtitle: state.shop.address,
+                        ),
+                        const SizedBox(height: 8),
+                        CustomListtailCard(
+                          leadingIcon: Icons.phone,
+                          title: AppLocalizations.of(context)!.phoneNumber,
+                          subtitle: state.shop.phoneNumber,
                         ),
                         const SizedBox(height: 8),
 
@@ -280,29 +286,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: SecondaryButton(
-                    onPressed: () {},
-                    text: AppLocalizations.of(context)!.sendMessage,
-                    textColor: Colors.white,
-                    borderColor: Colors.white,
-                    leadingicon: Icons.chat_bubble_outline,
-                    leadingiconColor: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(width: 5),
-                Expanded(
-                  child: PrimaryButton(
-                    onPressed: () {},
-                    text: AppLocalizations.of(context)!.callProvider,
-                    leadingicon: Icons.phone,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
+
             Row(
               children: [
                 const Expanded(child: Divider(thickness: 0.5)),

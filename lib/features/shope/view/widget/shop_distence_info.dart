@@ -1,3 +1,4 @@
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ShopDistenceInfo extends StatelessWidget {
@@ -26,7 +27,7 @@ class ShopDistenceInfo extends StatelessWidget {
             child: _StatItem(
               icon: Icons.near_me_outlined,
               title: distance,
-              subtitle: 'Nearby',
+              subtitle: AppLocalizations.of(context)!.nearby,
             ),
           ),
           Container(
@@ -38,7 +39,7 @@ class ShopDistenceInfo extends StatelessWidget {
             child: _StatItem(
               icon: Icons.local_taxi,
               title: duration,
-              subtitle: 'To get there',
+              subtitle: AppLocalizations.of(context)!.toGetThere,
             ),
           ),
           Expanded(
@@ -46,7 +47,7 @@ class ShopDistenceInfo extends StatelessWidget {
               icon: Icons.star,
               color: Colors.amber,
               title: fixedCount.toStringAsFixed(1),
-              subtitle: 'Star',
+              subtitle: AppLocalizations.of(context)!.star,
             ),
           ),
         ],

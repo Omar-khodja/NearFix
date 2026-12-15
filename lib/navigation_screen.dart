@@ -9,6 +9,7 @@ import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/view/Screen/shope_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -20,11 +21,12 @@ class NavigationScreen extends StatefulWidget {
 class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
   int drawerIndex = 0;
+  late final List<String> providerTitles;
+  late final List<String> customerTitles;
+
   final List<Widget> providerScreens = [
     MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => sl<ExploreCubit>()),
-      ],
+      providers: [BlocProvider(create: (context) => sl<ExploreCubit>())],
       child: const ExploreScreen(),
     ),
 
@@ -44,13 +46,24 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
     const ProfileScreen(),
   ];
-  static const List<String> customerTitles = ["Explore", "Chat", "Profile"];
-  static const List<String> providerTitles = [
-    "Explore",
-    "Chat",
-    "Shope",
-    "Profile",
-  ];
+@override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    providerTitles = [
+      AppLocalizations.of(context)!.explore,
+      AppLocalizations.of(context)!.chat,
+      AppLocalizations.of(context)!.shope,
+      AppLocalizations.of(context)!.profile,
+    ];
+
+    customerTitles = [
+      AppLocalizations.of(context)!.explore,
+      AppLocalizations.of(context)!.chat,
+      AppLocalizations.of(context)!.profile,
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthCubit, AuthCubitState>(
@@ -75,23 +88,23 @@ class _NavigationScreenState extends State<NavigationScreen> {
                 currentIndex = value;
               }),
               items: [
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.explore),
-                  label: "Explore",
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.explore),
+                  label: AppLocalizations.of(context)!.explore,
                 ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.chat),
-                  label: "Chat",
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.chat),
+                  label: AppLocalizations.of(context)!.chat,
                 ),
                 if (state.user.userType != "customer")
-                  const BottomNavigationBarItem(
-                    icon: Icon(Icons.store),
-                    label: "Shope",
+                  BottomNavigationBarItem(
+                    icon: const Icon(Icons.store),
+                    label: AppLocalizations.of(context)!.shope,
                   ),
 
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: "Profile",
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.person),
+                  label: AppLocalizations.of(context)!.profile,
                 ),
               ],
               elevation: 4,

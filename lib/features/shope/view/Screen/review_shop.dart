@@ -42,7 +42,7 @@ class _ReviewShopState extends State<ReviewShop> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Review Shop")),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.shope)),
       body: PieCanvas(
         theme: PieTheme(
           buttonTheme: PieButtonTheme(

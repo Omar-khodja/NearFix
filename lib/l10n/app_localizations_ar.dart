@@ -215,8 +215,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get edit => 'تعديل';
 
   @override
-  String get add => 'Add';
+  String get add => 'إضافة';
 
   @override
   String get cancel => 'إلغاء';
+
+  @override
+  String get reviewShop => 'زيارة المتجر';
+
+  @override
+  String get pleaseSelectACategory => 'يرجى اختيار فئة';
+
+  @override
+  String get modelNameIsRequired => 'يرجى إدخال اسم الموديل';
+
+  @override
+  String get priceIsRequired => 'يرجى إدخال السعر';
+
+  @override
+  String get explore => 'استكشف';
+
+  @override
+  String get chat => 'المحادثات';
+
+  @override
+  String get shope => 'متجر';
+
+  @override
+  String get profile => 'حسابي';
+
+  @override
+  String get toGetThere => 'للوصول إلى هناك';
+
+  @override
+  String get nearby => 'على بُعد';
+
+  @override
+  String get star => 'تقييم';
 }

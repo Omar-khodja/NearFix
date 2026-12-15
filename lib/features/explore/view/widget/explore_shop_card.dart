@@ -1,5 +1,6 @@
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/profile/view/widget/custom_rating_widget.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -57,7 +58,9 @@ class ExploreShopCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    subtitle == "Shop" ? "Shop" : "Mobile Van",
+                    subtitle == "Shop"
+                        ? AppLocalizations.of(context)!.shope
+                        : AppLocalizations.of(context)!.mobileRepair,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.primary,
                     ),

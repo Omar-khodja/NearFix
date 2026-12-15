@@ -181,7 +181,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 ),
                               );
                             },
-                            text: "Reviews Shop",
+                            text: AppLocalizations.of(context)!.reviewShop,
                           ),
                         ),
                         const SizedBox(width: 5),

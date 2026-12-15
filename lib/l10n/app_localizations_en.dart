@@ -219,4 +219,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get reviewShop => 'Review Shop';
+
+  @override
+  String get pleaseSelectACategory => 'Please select a category';
+
+  @override
+  String get modelNameIsRequired => 'Model Name is required';
+
+  @override
+  String get priceIsRequired => 'Price is required';
+
+  @override
+  String get explore => 'Explore';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get shope => 'Shope';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get toGetThere => 'To get there';
+
+  @override
+  String get nearby => 'Nearby';
+
+  @override
+  String get star => 'Star';
 }

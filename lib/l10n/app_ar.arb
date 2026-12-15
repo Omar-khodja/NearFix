@@ -82,8 +82,20 @@
 "category": "الفئة",
 "price": "السعر (دج)",
 "edit": "تعديل",
-"addToMenu": "إضافة",
-"cancel": "إلغاء"
+"add": "إضافة",
+"cancel": "إلغاء",
 
+"reviewShop": "زيارة المتجر",
+"pleaseSelectACategory": "يرجى اختيار فئة",
+"modelNameIsRequired": "يرجى إدخال اسم الموديل",
+"priceIsRequired": "يرجى إدخال السعر",
+"explore": "استكشف",
+"chat": "المحادثات",
+"shope": "متجر",
+"profile": "حسابي",
+"toGetThere": "للوصول إلى هناك",
+"nearby": "على بُعد",
+"star": "تقييم",
+"mobileVan": "خدمة متنقلة"
 
 }

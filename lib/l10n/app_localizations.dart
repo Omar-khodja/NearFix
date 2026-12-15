@@ -511,6 +511,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @reviewShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Shop'**
+  String get reviewShop;
+
+  /// No description provided for @pleaseSelectACategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a category'**
+  String get pleaseSelectACategory;
+
+  /// No description provided for @modelNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Model Name is required'**
+  String get modelNameIsRequired;
+
+  /// No description provided for @priceIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is required'**
+  String get priceIsRequired;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// No description provided for @chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chat;
+
+  /// No description provided for @shope.
+  ///
+  /// In en, this message translates to:
+  /// **'Shope'**
+  String get shope;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @toGetThere.
+  ///
+  /// In en, this message translates to:
+  /// **'To get there'**
+  String get toGetThere;
+
+  /// No description provided for @nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get nearby;
+
+  /// No description provided for @star.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get star;
 }
 
 class _AppLocalizationsDelegate
