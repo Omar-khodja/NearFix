@@ -21,8 +21,8 @@ class NavigationScreen extends StatefulWidget {
 class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
   int drawerIndex = 0;
-  late final List<String> providerTitles;
-  late final List<String> customerTitles;
+  late  List<String> providerTitles;
+  late  List<String> customerTitles;
 
   final List<Widget> providerScreens = [
     MultiBlocProvider(
