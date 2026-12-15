@@ -20,7 +20,7 @@ class ShopeCardInfo extends StatelessWidget {
     return Row(
       children: [
         CircleAvatar(
-          radius: 50,
+          radius: 40,
 
           backgroundColor: Theme.of(context).colorScheme.surface,
           backgroundImage: profileImage != null && profileImage != ""

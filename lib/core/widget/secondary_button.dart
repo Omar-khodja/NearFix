@@ -11,6 +11,7 @@ class SecondaryButton extends StatelessWidget {
     this.tailingiconColor,
     this.borderColor,
     this.textColor,
+    this.backgroundColor
   });
   final VoidCallback? onPressed;
   final String text;
@@ -20,6 +21,7 @@ class SecondaryButton extends StatelessWidget {
   final Color? tailingiconColor;
   final Color? leadingiconColor;
   final Color? borderColor;
+  final Color? backgroundColor;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -31,7 +33,7 @@ class SecondaryButton extends StatelessWidget {
             color: borderColor ?? Theme.of(context).colorScheme.onSurface,
             width: 1,
           ),
-          backgroundColor: Theme.of(context).colorScheme.surface,
+          backgroundColor:backgroundColor?? Theme.of(context).colorScheme.surface,
 
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -69,6 +71,4 @@ class SecondaryButton extends StatelessWidget {
       ),
     );
   }
-  
 }
-

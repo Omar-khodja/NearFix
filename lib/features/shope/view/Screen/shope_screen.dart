@@ -140,8 +140,9 @@ class _ShopeScreenState extends State<ShopeScreen> {
                       selectedCategory = value;
                     });
                   },
-                  validator: (value) =>
-                      value == null ? AppLocalizations.of(context)!.pleaseSelectACategory : null,
+                  validator: (value) => value == null
+                      ? AppLocalizations.of(context)!.pleaseSelectACategory
+                      : null,
                 ),
                 const SizedBox(height: 12),
                 PrimaryButton(
@@ -209,13 +210,13 @@ class _ShopeScreenState extends State<ShopeScreen> {
                         ),
                         const SizedBox(height: 8),
                         CustomListtailCard(
-                          leadingIcon: Icons.location_on,
+                          leadingIcon: Icons.location_on_outlined,
                           title: AppLocalizations.of(context)!.shopAddress,
                           subtitle: state.shop.address,
                         ),
                         const SizedBox(height: 8),
                         CustomListtailCard(
-                          leadingIcon: Icons.phone,
+                          leadingIcon: Icons.phone_outlined,
                           title: AppLocalizations.of(context)!.phoneNumber,
                           subtitle: state.shop.phoneNumber,
                         ),
@@ -230,12 +231,20 @@ class _ShopeScreenState extends State<ShopeScreen> {
                             ),
                           ),
                           child: Row(
-                            mainAxisAlignment: .spaceBetween,
                             children: [
+                              Icon(
+                                Icons.circle,
+                                color: state.shop.isOpen
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Colors.red,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 5),
                               Text(
                                 state.shop.isOpen ? "Open" : "Close",
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
+                              const Spacer(),
                               Switch(
                                 value: state.shop.isOpen,
                                 onChanged: (value) {
@@ -255,8 +264,9 @@ class _ShopeScreenState extends State<ShopeScreen> {
                               ),
                             );
                           },
-                          tailingicon: Icons.edit,
+                          tailingicon: Icons.edit_outlined,
                           text: AppLocalizations.of(context)!.editShop,
+                          borderColor: Colors.transparent,
                         ),
                       ],
                     );
@@ -300,16 +310,16 @@ class _ShopeScreenState extends State<ShopeScreen> {
             const ShopMenuWidget(),
             const SizedBox(height: 8),
             Center(
-              child: IconButton(
+              child: SecondaryButton(
                 onPressed: () {
                   showAddItemDialog(context);
                 },
-                icon: const Icon(Icons.add, size: 40),
-                constraints: const BoxConstraints(),
-                style: IconButton.styleFrom(
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  padding: const EdgeInsets.all(12),
-                ),
+                textColor: Theme.of(context).colorScheme.onSurface,
+                leadingiconColor: Theme.of(context).colorScheme.onSurface,
+                leadingicon: Icons.add,
+                text: "Add Service",
+                backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+                borderColor: Colors.transparent,
               ),
             ),
           ],

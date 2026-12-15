@@ -25,8 +25,16 @@ class CustomListtailCard extends StatelessWidget {
         leading: leadingIcon != null
             ? Icon(leadingIcon, color: Theme.of(context).colorScheme.primary)
             : null,
-        title: Text(title),
-        subtitle: subtitle != null ? Text(subtitle!) : null,
+        title: Text(
+          title,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: .8),
+          ),
+        ),
+        subtitle: subtitle != null
+            ? Text(subtitle!, style: Theme.of(context).textTheme.bodyLarge)
+            : null,
         subtitleTextStyle: subtitileColor != null
             ? TextStyle(color: subtitileColor)
             : null,
