@@ -1,5 +1,5 @@
-import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
-import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
+import 'package:fixnear/core/widget/custom_expended_tail.dart';
+import 'package:fixnear/core/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

@@ -10,7 +10,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
   void loadTheme() async {
     final theme = await localStorage.getTheme();
 
-    await localStorage.saveTheme(theme);
+    emit(theme);
   }
 
   void toggleTheme() async {

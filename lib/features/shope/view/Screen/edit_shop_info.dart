@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
+import 'package:fixnear/core/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

@@ -1,4 +1,4 @@
-import 'package:fixnear/features/profile/view/widget/custom_rating_widget.dart';
+import 'package:fixnear/core/widget/custom_rating_widget.dart';
 import 'package:flutter/material.dart';
 
 class ShopeCardInfo extends StatelessWidget {

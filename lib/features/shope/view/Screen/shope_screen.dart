@@ -2,8 +2,8 @@ import 'package:fixnear/core/widget/app_snackbar.dart';
 import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
-import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
+import 'package:fixnear/core/widget/custom_listtail_card.dart';
+import 'package:fixnear/core/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
@@ -213,12 +213,14 @@ class _ShopeScreenState extends State<ShopeScreen> {
                           leadingIcon: Icons.location_on_outlined,
                           title: AppLocalizations.of(context)!.shopAddress,
                           subtitle: state.shop.address,
+                          smalTitle: true,
                         ),
                         const SizedBox(height: 8),
                         CustomListtailCard(
                           leadingIcon: Icons.phone_outlined,
                           title: AppLocalizations.of(context)!.phoneNumber,
                           subtitle: state.shop.phoneNumber,
+                          smalTitle: true,
                         ),
                         const SizedBox(height: 8),
 

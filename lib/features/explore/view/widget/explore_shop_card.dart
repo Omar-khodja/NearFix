@@ -1,5 +1,5 @@
 import 'package:fixnear/features/explore/controler/explore_cubit.dart';
-import 'package:fixnear/features/profile/view/widget/custom_rating_widget.dart';
+import 'package:fixnear/core/widget/custom_rating_widget.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -130,87 +130,105 @@ class _ExploreScreenState extends State<ExploreScreen> {
               },
             ),
           ),
-          if (state is ExploreHaveLocationsState && state.selectedShop != null)
-            Positioned(
-              bottom: 8,
-              right: 8,
-              left: 8,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  mainAxisAlignment: .center,
-                  crossAxisAlignment: .end,
-                  children: [
-                    ExploreShopCard(
-                      name: state.selectedShop!.shop.shopName,
-                      profileImage: state.selectedShop?.shop.imageUrl,
-                      subtitle: state.selectedShop!.shop.shoptype,
-                      rating: state.selectedShop!.shop.ratingStars,
-                      verified: state.selectedShop!.shop.voteNumber,
-                      distence: state.selectedShop!.distence,
+          Positioned(
+            bottom: 8,
+            right: 8,
+            left: 8,
+            child: Column(
+              crossAxisAlignment: .end,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.my_location,
+                      size: 30,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
-
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: .spaceBetween,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    onPressed: () {
+                      context.read<ExploreCubit>().getCurrentLocation();
+                    },
+                  ),
+                ),
+                const SizedBox(height: 5),
+                if (state is ExploreHaveLocationsState &&
+                    state.selectedShop != null)
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: .center,
+                      crossAxisAlignment: .end,
                       children: [
-                        Expanded(
-                          child: SecondaryButton(
-                            onPressed: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (context) => MultiBlocProvider(
-                                    providers: [
-                                      BlocProvider(
-                                        create: (context) => sl<MenuCubit>(),
-                                      ),
-                                      BlocProvider(
-                                        create: (context) => sl<ExploreCubit>(),
-                                      ),
-                                    ],
-                                    child: ReviewShop(
-                                      shop: state.selectedShop!.shop,
-                                      distance: state.selectedShop!.distence,
-                                      duration: state.selectedShop!.duration,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                            text: AppLocalizations.of(context)!.reviewShop,
-                          ),
+                        ExploreShopCard(
+                          name: state.selectedShop!.shop.shopName,
+                          profileImage: state.selectedShop?.shop.imageUrl,
+                          subtitle: state.selectedShop!.shop.shoptype,
+                          rating: state.selectedShop!.shop.ratingStars,
+                          verified: state.selectedShop!.shop.voteNumber,
+                          distence: state.selectedShop!.distence,
                         ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: PrimaryButton(
-                            onPressed: () {
-                              context.read<ExploreCubit>().callPhone(
-                                state.selectedShop!.shop.phoneNumber,
-                              );
-                            },
-                            leadingicon: Icons.phone,
-                            text: AppLocalizations.of(context)!.callProvider,
-                          ),
+
+                        const SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: .spaceBetween,
+                          children: [
+                            Expanded(
+                              child: SecondaryButton(
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (context) => MultiBlocProvider(
+                                        providers: [
+                                          BlocProvider(
+                                            create: (context) =>
+                                                sl<MenuCubit>(),
+                                          ),
+                                          BlocProvider(
+                                            create: (context) =>
+                                                sl<ExploreCubit>(),
+                                          ),
+                                        ],
+                                        child: ReviewShop(
+                                          shop: state.selectedShop!.shop,
+                                          distance:
+                                              state.selectedShop!.distence,
+                                          duration:
+                                              state.selectedShop!.duration,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                text: AppLocalizations.of(context)!.reviewShop,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: PrimaryButton(
+                                onPressed: () {
+                                  context.read<ExploreCubit>().callPhone(
+                                    state.selectedShop!.shop.phoneNumber,
+                                  );
+                                },
+                                leadingicon: Icons.phone,
+                                text: AppLocalizations.of(context)!
+                                    .callProvider,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-            ),
-          Positioned(
-            bottom: 16,
-            right: 16,
-            child: IconButton(
-              icon: const Icon(Icons.my_location, size: 40),
-              color: Theme.of(context).colorScheme.onPrimary,
-              onPressed: () {
-                context.read<ExploreCubit>().getCurrentLocation();
-              },
+                  ),
+              ],
             ),
           ),
         ],
