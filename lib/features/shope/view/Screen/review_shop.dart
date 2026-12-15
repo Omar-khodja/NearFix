@@ -2,6 +2,7 @@ import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/widget/shope_card_info.dart';
+import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/features/profile/view/widget/custom_expended_tail.dart';
 import 'package:fixnear/features/profile/view/widget/custom_listtail_card.dart';
 import 'package:fixnear/features/profile/view/widget/section_title_widget.dart';
@@ -102,7 +103,11 @@ class _ReviewShopState extends State<ReviewShop> {
                   const SizedBox(width: 5),
                   Expanded(
                     child: PrimaryButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.read<ExploreCubit>().callPhone(
+                          shop.phoneNumber,
+                        );
+                      },
                       text: AppLocalizations.of(context)!.callProvider,
                       leadingicon: Icons.phone,
                     ),

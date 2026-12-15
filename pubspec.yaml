@@ -59,6 +59,7 @@ dependencies:
   toastification: ^3.2.2
   pie_menu: ^4.0.2
   dio: ^5.11.1
+  url_launcher: ^6.3.3
 
   
 

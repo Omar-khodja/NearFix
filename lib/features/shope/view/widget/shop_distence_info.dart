@@ -46,7 +46,7 @@ class ShopDistenceInfo extends StatelessWidget {
               icon: Icons.star,
               color: Colors.amber,
               title: fixedCount.toStringAsFixed(1),
-              subtitle: 'Fixed',
+              subtitle: 'Star',
             ),
           ),
         ],

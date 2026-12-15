@@ -163,8 +163,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             onPressed: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => BlocProvider(
-                                    create: (context) => sl<MenuCubit>(),
+                                  builder: (context) => MultiBlocProvider(
+                                    providers: [
+                                      BlocProvider(
+                                        create: (context) => sl<MenuCubit>(),
+                                      ),
+                                      BlocProvider(
+                                        create: (context) => sl<ExploreCubit>(),
+                                      ),
+                                    ],
                                     child: ReviewShop(
                                       shop: state.selectedShop!.shop,
                                       distance: state.selectedShop!.distence,
@@ -180,7 +187,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         const SizedBox(width: 5),
                         Expanded(
                           child: PrimaryButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context.read<ExploreCubit>().callPhone(
+                                state.selectedShop!.shop.phoneNumber,
+                              );
+                            },
                             leadingicon: Icons.phone,
                             text: AppLocalizations.of(context)!.callProvider,
                           ),

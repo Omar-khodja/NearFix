@@ -13,8 +13,10 @@ import 'package:toastification/toastification.dart';
 part 'shop_state.dart';
 
 class ShopCubit extends Cubit<ShopState> {
-  ShopCubit({required this.service, required this.imagePicker})
-    : super(ShopInitial());
+  ShopCubit({
+    required this.service,
+    required this.imagePicker,
+  }) : super(ShopInitial());
   final ShopeServiceDatasource service;
   final ImagePicker imagePicker;
   Future<void> featchShop() async {
@@ -83,4 +85,6 @@ class ShopCubit extends Cubit<ShopState> {
       },
     );
   }
+
+
 }

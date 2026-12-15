@@ -1,4 +1,5 @@
 import 'package:fixnear/core/models/shop_model.dart';
+import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
 import 'package:fixnear/features/explore/model/seletedshop_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
@@ -9,7 +10,10 @@ import 'package:toastification/toastification.dart';
 
 class ExploreCubit extends Cubit<ExploreCubitState> {
   final ExploreServiceDatasource exploreService;
-  ExploreCubit({required this.exploreService}) : super(const ExploreInitial());
+  final PhoneService phoneService;
+
+  ExploreCubit({required this.exploreService, required this.phoneService})
+    : super(const ExploreInitial());
   Future<void> getCurrentLocation() async {
     final result = await exploreService.getCurrentLocation();
     result.fold(
@@ -98,6 +102,10 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
         );
       },
     );
+  }
+
+  Future<void> callPhone(String number) async {
+    await phoneService.callNumber(number);
   }
 
   List<ShopModel> _filterNearbyShops(
