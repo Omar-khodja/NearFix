@@ -1,3 +1,4 @@
+import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
 import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
@@ -99,34 +100,43 @@ class _ExploreScreenState extends State<ExploreScreen> {
       builder: (context, state) => Stack(
         children: [
           Positioned.fill(
-            child: MapWidget(
-              styleUri: MapboxStyles.STANDARD,
-              viewport: CameraViewportState(
-                center: Point(coordinates: Position(3.0420, 36.752)),
-                zoom: 12.0,
-              ),
-              onMapCreated: (mapboxMap) async {
-                _mapboxMap = mapboxMap;
-                _pointManager = await mapboxMap.annotations
-                    .createPointAnnotationManager();
-                _pointManager?.tapEvents(
-                  onTap: (annotation) {
-                    final shop = annotationShops[annotation.id];
-                    if (shop != null) {
-                      final currentState = context.read<ExploreCubit>().state;
+            child: BlocBuilder<ThemeCubit, ThemeMode>(
+              builder: (context, state) {
+                return MapWidget(
+                  key: ValueKey(state),
+                  styleUri: state.isDark
+                      ? MapboxStyles.DARK
+                      : MapboxStyles.MAPBOX_STREETS,
+                  viewport: CameraViewportState(
+                    center: Point(coordinates: Position(3.0420, 36.752)),
+                    zoom: 12.0,
+                  ),
+                  onMapCreated: (mapboxMap) async {
+                    _mapboxMap = mapboxMap;
+                    _pointManager = await mapboxMap.annotations
+                        .createPointAnnotationManager();
+                    _pointManager?.tapEvents(
+                      onTap: (annotation) {
+                        final shop = annotationShops[annotation.id];
+                        if (shop != null) {
+                          final currentState = context
+                              .read<ExploreCubit>()
+                              .state;
 
-                      if (currentState is ExploreHaveLocationsState) {
-                        context.read<ExploreCubit>().selectedShop(
-                          shop,
-                          currentState.currentLocation.latitude,
-                          currentState.currentLocation.longitude,
-                        );
-                      }
-                    }
+                          if (currentState is ExploreHaveLocationsState) {
+                            context.read<ExploreCubit>().selectedShop(
+                              shop,
+                              currentState.currentLocation.latitude,
+                              currentState.currentLocation.longitude,
+                            );
+                          }
+                        }
+                      },
+                    );
+
+                    _enableLocationPuck(mapboxMap);
                   },
                 );
-
-                _enableLocationPuck(mapboxMap);
               },
             ),
           ),
