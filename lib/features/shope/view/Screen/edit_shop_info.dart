@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/core/widget/section_title_widget.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -84,192 +83,291 @@ class _EditShopInfoState extends State<EditShopInfo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.editShop)),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.editShop),
+        centerTitle: true,
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: PrimaryButton(
+            onPressed: saveChanges,
+            text: AppLocalizations.of(context)!.saveChanges,
+          ),
+        ),
+      ),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 12,
-                  horizontal: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    mainAxisAlignment: .start,
-                    crossAxisAlignment: .start,
-                    children: [
-                      Center(
-                        child: GestureDetector(
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  // HEADER
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      children: [
+                        GestureDetector(
                           onTap: pickeImage,
-                          child: CircleAvatar(
-                            backgroundColor: Theme.of(context)
-                                .colorScheme
-                                .surface,
-                            radius: 50,
-                            backgroundImage: _imageFile == null
-                                ? (widget.shop.imageUrl != null &&
-                                          widget.shop.imageUrl!
-                                              .trim()
-                                              .isNotEmpty)
-                                      ? NetworkImage(widget.shop.imageUrl!)
-                                      : null
-                                : FileImage(_imageFile!),
-                            child:
-                                (widget.shop.imageUrl == null ||
-                                    widget.shop.imageUrl!.trim().isEmpty &&
-                                        _imageFile == null)
-                                ? Center(
-                                    child: Icon(
-                                      Icons.store,
-                                      size: 40,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurface,
-                                    ),
-                                  )
-                                : null,
+                          child: Stack(
+                            alignment: Alignment.bottomRight,
+                            children: [
+                              CircleAvatar(
+                                radius: 60,
+                                backgroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .surface,
+                                backgroundImage: _imageFile == null
+                                    ? (widget.shop.imageUrl != null &&
+                                              widget.shop.imageUrl!
+                                                  .trim()
+                                                  .isNotEmpty)
+                                          ? NetworkImage(widget.shop.imageUrl!)
+                                          : null
+                                    : FileImage(_imageFile!),
+                                child:
+                                    (widget.shop.imageUrl == null ||
+                                            widget.shop.imageUrl!
+                                                .trim()
+                                                .isEmpty) &&
+                                        _imageFile == null
+                                    ? Icon(
+                                        Icons.store,
+                                        size: 48,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
+                                      )
+                                    : null,
+                              ),
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.camera_alt,
+                                  color: Colors.white,
+                                  size: 18,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      SecondaryButton(
-                        onPressed: pickeImage,
-                        text: AppLocalizations.of(context)!.changePicture,
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      TextFormField(
-                        controller: _shopNameController,
-                        decoration: InputDecoration(
-                          
-                          labelText: AppLocalizations.of(context)!.shopName,
-                          border: const OutlineInputBorder(),
+                        const SizedBox(height: 16),
+                        Text(
+                          _shopNameController.text,
+                          style: Theme.of(context).textTheme.headlineSmall,
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return AppLocalizations.of(context)!
-                                .shopNameRequired;
-                          }
-                          return null;
-                        },
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      DropdownButtonFormField<String>(
-                        initialValue: _shopType,
-                        decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context)!.shopType,
-                          border: const OutlineInputBorder(),
+                        const SizedBox(height: 4),
+                        Text(
+                          _shopType == "Shop"
+                              ? AppLocalizations.of(context)!.shope
+                              : AppLocalizations.of(context)!.mobileRepair,
+                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
-                        items: [
-                          DropdownMenuItem(
-                            value: 'Mobile',
-                            child: Text(
-                              AppLocalizations.of(context)!.mobileRepair,
-                            ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // BASIC INFO
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Basic Information",
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 20),
+
+                        TextFormField(
+                          controller: _shopNameController,
+                          decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!.shopName,
+                            prefixIcon: const Icon(Icons.storefront_outlined),
                           ),
-                          DropdownMenuItem(
-                            value: 'Shop',
-                            child: Text(
-                              AppLocalizations.of(context)!.generalShop,
-                            ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return AppLocalizations.of(context)!
+                                  .shopNameRequired;
+                            }
+                            return null;
+                          },
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        DropdownButtonFormField<String>(
+                          initialValue: _shopType,
+                          decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!.shopType,
+                            prefixIcon: const Icon(Icons.category_outlined),
                           ),
-                        ],
-                        onChanged: (value) {
-                          setState(() {
-                            _shopType = value;
-                          });
-                        },
-                        validator: (value) {
-                          if (value == null) {
-                            return AppLocalizations.of(context)!.selectShopType;
-                          }
-                          return null;
-                        },
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      TextFormField(
-                        controller: _phoneController,
-                        keyboardType: TextInputType.phone,
-                        decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context)!.phoneNumber,
-                          border: const OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return AppLocalizations.of(context)!
-                                .phoneNumberRequired;
-                          }
-                          if (value.length < 10 || value.length > 10) {
-                            return AppLocalizations.of(context)!
-                                .invalidPhoneNumber;
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                      if (_shopType == "Shop")
-                        SectionTitleWidget(
-                          title: AppLocalizations.of(context)!.shopAddress,
-                        ),
-                      if (_shopType == "Shop")
-                        Row(
-                          children: [
-                            Expanded(
+                          items: [
+                            DropdownMenuItem(
+                              value: 'Mobile',
                               child: Text(
-                                _address ?? "Unkown",
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                AppLocalizations.of(context)!.mobileRepair,
                               ),
                             ),
-                            const SizedBox(width: 12),
-                            ElevatedButton.icon(
-                              onPressed: getCurrentAdress,
-                              icon: const Icon(Icons.my_location),
-                              label: Text(
-                                AppLocalizations.of(context)!.currentLocation,
+                            DropdownMenuItem(
+                              value: 'Shop',
+                              child: Text(
+                                AppLocalizations.of(context)!.generalShop,
                               ),
                             ),
                           ],
+                          onChanged: (value) {
+                            setState(() {
+                              _shopType = value;
+                            });
+                          },
                         ),
-
-                      const SizedBox(height: 32),
-
-                      SizedBox(
-                        width: double.infinity,
-                        child: PrimaryButton(
-                          onPressed: saveChanges,
-                          text: AppLocalizations.of(context)!.saveChanges,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+
+                  const SizedBox(height: 16),
+
+                  // CONTACT CARD
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Contact",
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 20),
+
+                        TextFormField(
+                          controller: _phoneController,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!
+                                .phoneNumber,
+                            prefixIcon: const Icon(Icons.phone_outlined),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return AppLocalizations.of(context)!
+                                  .phoneNumberRequired;
+                            }
+
+                            if (value.length != 10) {
+                              return AppLocalizations.of(context)!
+                                  .invalidPhoneNumber;
+                            }
+
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  if (_shopType == "Shop") ...[
+                    const SizedBox(height: 16),
+
+                    // LOCATION CARD
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surfaceContainer,
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppLocalizations.of(context)!.shopAddress,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.location_on_outlined,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(_address ?? "Unknown location"),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          SizedBox(
+                            width: double.infinity,
+                            child: SecondaryButton(
+                              onPressed: getCurrentAdress,
+                              leadingicon: Icons.my_location_outlined,
+                              text: AppLocalizations.of(context)!
+                                  .currentLocation,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  const SizedBox(height: 100),
+                ],
               ),
             ),
           ),
+
           if (isloading)
             Positioned.fill(
               child: Container(
-                color: Colors.black.withValues(alpha: .8),
+                color: Colors.black54,
                 child: Center(
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      const CircularProgressIndicator(),
-                      Text(AppLocalizations.of(context)!.loadingMessage),
-                    ],
+                  child: Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 16),
+                        Text(AppLocalizations.of(context)!.loadingMessage),
+                      ],
+                    ),
                   ),
                 ),
               ),

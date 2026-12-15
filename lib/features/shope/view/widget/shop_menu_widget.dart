@@ -79,87 +79,146 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
   void editItem(BuildContext context, ServiceMenuModel item) {
     _modelNameController.text = item.modelName;
     _priceController.text = item.price.toString();
+
     final String category = item.category.localizedLabel(context);
-    showBottomSheet(
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
       sheetAnimationStyle: const AnimationStyle(
         duration: Duration(milliseconds: 500),
         reverseDuration: Duration(milliseconds: 300),
       ),
-      context: context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: .min,
-              children: [
-                Container(
-                  width: 150,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondary,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                ),
-                const SizedBox(height: 12),
+      builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 12,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+            ),
+            child: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Handle
+                    Container(
+                      width: 48,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.outline
+                            .withValues(alpha: .3),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
 
-                Text(
-                  AppLocalizations.of(context)!.edit,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 12),
-                CustomEditeText(
-                  conteoller: _modelNameController,
-                  text: AppLocalizations.of(context)!.modelName,
-                  icon: Icons.phone_android,
-                  validator: (value) => modelNAmeValidator(value),
-                ),
-                const SizedBox(height: 12),
-                CustomEditeText(
-                  conteoller: _priceController,
-                  text: AppLocalizations.of(context)!.modelName,
-                  icon: Icons.attach_money_outlined,
-                  validator: (value) => priceValidator(value),
-                ),
-                const SizedBox(height: 12),
+                    const SizedBox(height: 24),
 
-                TextFormField(
-                  initialValue: category,
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Theme.of(context).colorScheme.surface
-                        .withValues(alpha: 0.8),
-                    labelText: AppLocalizations.of(context)!.category,
-                    border: const OutlineInputBorder(),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return AppLocalizations.of(context)!.shopNameRequired;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                PrimaryButton(
-                  onPressed: () => _submit(item),
-                  text: AppLocalizations.of(context)!.saveChanges,
-                ),
-                const SizedBox(height: 12),
-                SecondaryButton(
-                  borderColor: Colors.transparent,
-                  onPressed: () => Navigator.of(context).pop(),
+                    // Header Icon
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.edit_outlined,
+                        size: 30,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
 
-                  text: AppLocalizations.of(context)!.cancel,
+                    const SizedBox(height: 12),
+
+                    Text(
+                      AppLocalizations.of(context)!.edit,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    Text(
+                      AppLocalizations.of(context)!
+                          .addARepairServiceorDeviceModel,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Model Name
+                    CustomEditeText(
+                      conteoller: _modelNameController,
+                      text: AppLocalizations.of(context)!.modelName,
+                      icon: Icons.phone_android,
+                      validator: (value) => modelNAmeValidator(value),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Price
+                    CustomEditeText(
+                      conteoller: _priceController,
+                      text: AppLocalizations.of(context)!.price,
+                      icon: Icons.payments_outlined,
+                      textInputType: TextInputType.number,
+                      validator: (value) => priceValidator(value),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Category
+                    TextFormField(
+                      initialValue: category,
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.category,
+                        prefixIcon: const Icon(Icons.category_outlined),
+                        filled: true,
+                        fillColor: Theme.of(context).colorScheme.surface,
+                      ),
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Save Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        onPressed: () => _submit(item),
+                        text: AppLocalizations.of(context)!.saveChanges,
+                        tailingicon: Icons.check,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // Cancel Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: SecondaryButton(
+                        borderColor: Colors.transparent,
+                        onPressed: () => Navigator.of(context).pop(),
+                        text: AppLocalizations.of(context)!.cancel,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 100),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 

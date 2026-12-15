@@ -25,7 +25,10 @@ class CustomEditeText extends StatelessWidget {
         decoration: InputDecoration(
           filled: true,
           hintText: text,
-          hintStyle: TextStyle(color: Colors.grey.shade500),
+          hintStyle: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: .8),
+          ),
           fillColor: Theme.of(context).colorScheme.surface
               .withValues(alpha: 0.8),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),

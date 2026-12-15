@@ -79,91 +79,153 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
   Future<void> showAddItemDialog(BuildContext context) async {
     await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
       sheetAnimationStyle: const AnimationStyle(
         duration: Duration(milliseconds: 500),
         reverseDuration: Duration(milliseconds: 300),
       ),
-      context: context,
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: .min,
-              children: [
-                Container(
-                  width: 150,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondary,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  AppLocalizations.of(context)!.addItemToMenu,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 12),
+      builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 12,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+            ),
+            child: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Handle
+                    Container(
+                      width: 48,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.outline
+                            .withValues(alpha: .3),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
 
-                CustomEditeText(
-                  conteoller: _modelNameController,
-                  text: AppLocalizations.of(context)!.modelName,
-                  icon: Icons.phone_android,
-                  validator: (value) => modelNAmeValidator(value),
-                ),
-                const SizedBox(height: 8),
-                CustomEditeText(
-                  conteoller: _priceController,
-                  text: AppLocalizations.of(context)!.price,
-                  icon: Icons.attach_money_outlined,
-                  validator: (value) => priceValidator(value),
-                  textInputType: .number,
-                ),
-                const SizedBox(height: 8),
+                    const SizedBox(height: 24),
 
-                DropdownButtonFormField<ServiceMenuCategory>(
-                  initialValue: selectedCategory,
-                  decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context)!.category,
-                  ),
-                  items: ServiceMenuCategory.values.map((category) {
-                    return DropdownMenuItem(
-                      value: category,
-                      child: Text(category.label),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    setState(() {
-                      selectedCategory = value;
-                    });
-                  },
-                  validator: (value) => value == null
-                      ? AppLocalizations.of(context)!.pleaseSelectACategory
-                      : null,
-                ),
-                const SizedBox(height: 12),
-                PrimaryButton(
-                  onPressed: _submit,
-                  text: AppLocalizations.of(context)!.add,
-                  tailingicon: Icons.add,
-                ),
-                const SizedBox(height: 12),
+                    // Header
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.add_business_outlined,
+                        size: 30,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
 
-                SecondaryButton(
-                  borderColor: Colors.transparent,
-                  onPressed: () => Navigator.of(context).pop(),
+                    const SizedBox(height: 12),
 
-                  text: AppLocalizations.of(context)!.cancel,
+                    Text(
+                      AppLocalizations.of(context)!.addItemToMenu,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    Text(
+                      AppLocalizations.of(context)!
+                          .addARepairServiceorDeviceModel,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Model
+                    CustomEditeText(
+                      conteoller: _modelNameController,
+                      text: AppLocalizations.of(context)!.modelName,
+                      icon: Icons.phone_android,
+                      validator: (value) => modelNAmeValidator(value),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Price
+                    CustomEditeText(
+                      conteoller: _priceController,
+                      text: AppLocalizations.of(context)!.price,
+                      icon: Icons.payments_outlined,
+                      validator: (value) => priceValidator(value),
+                      textInputType: TextInputType.number,
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Category
+                    DropdownButtonFormField<ServiceMenuCategory>(
+                      initialValue: selectedCategory,
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.category,
+                        prefixIcon: const Icon(Icons.category_outlined),
+                        filled: true,
+                      ),
+                      items: ServiceMenuCategory.values.map((category) {
+                        return DropdownMenuItem(
+                          value: category,
+                          child: Text(category.label),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedCategory = value;
+                        });
+                      },
+                      validator: (value) => value == null
+                          ? AppLocalizations.of(context)!.pleaseSelectACategory
+                          : null,
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Save
+                    SizedBox(
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        onPressed: _submit,
+                        text: AppLocalizations.of(context)!.add,
+                        tailingicon: Icons.add,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: SecondaryButton(
+                        borderColor: Colors.transparent,
+                        onPressed: () => Navigator.of(context).pop(),
+                        text: AppLocalizations.of(context)!.cancel,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 100),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 

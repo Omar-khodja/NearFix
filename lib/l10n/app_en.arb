@@ -101,7 +101,9 @@
   "profile": "Profile",
   "toGetThere":"To get there",
   "nearby":"Nearby",
-  "star":"Star"
+  "star":"Star",
+  "addARepairServiceorDeviceModel":"Add a repair service or device model"
+
 
 
 }

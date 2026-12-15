@@ -252,4 +252,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get star => 'تقييم';
+
+  @override
+  String get addARepairServiceorDeviceModel => 'أضف خدمة إصلاح أو طراز جهاز';
 }

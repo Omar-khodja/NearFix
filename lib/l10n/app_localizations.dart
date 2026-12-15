@@ -577,6 +577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star'**
   String get star;
+
+  /// No description provided for @addARepairServiceorDeviceModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a repair service or device model'**
+  String get addARepairServiceorDeviceModel;
 }
 
 class _AppLocalizationsDelegate

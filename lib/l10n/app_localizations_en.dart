@@ -252,4 +252,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get star => 'Star';
+
+  @override
+  String get addARepairServiceorDeviceModel =>
+      'Add a repair service or device model';
 }
