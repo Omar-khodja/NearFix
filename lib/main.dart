@@ -83,6 +83,7 @@ class MyApp extends StatelessWidget {
                   if (state is AuthenticatedState) {
                     return const NavigationScreen();
                   }
+              
 
                   return const LoginScreen();
                 },

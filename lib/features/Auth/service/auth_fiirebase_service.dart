@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
@@ -25,7 +27,6 @@ class AuthFirebaseService {
           uid: userId,
           fullName: userDoc['FullName'],
           phoneNumber: userDoc['PhoneNumber'],
-          email: userDoc['Email'],
           userType: userDoc["UserType"],
         ),
       );
@@ -37,13 +38,18 @@ class AuthFirebaseService {
   Future<Either<String, UserModel>> registerUser(
     String fullName,
     String phoneNumber,
-    String email,
-    String password,
     UserType usertype,
+    String otpCode,
+    String verificationId,
   ) async {
     try {
-      UserCredential userCredential = await firebaseAuthInstance
-          .createUserWithEmailAndPassword(email: email, password: password);
+      final credential = PhoneAuthProvider.credential(
+        verificationId: verificationId,
+        smsCode: otpCode,
+      );
+      final userCredential = await firebaseAuthInstance.signInWithCredential(
+        credential,
+      );
 
       await firestoreInstance
           .collection('users')
@@ -52,23 +58,16 @@ class AuthFirebaseService {
             "Id": userCredential.user!.uid,
             'FullName': fullName,
             'PhoneNumber': phoneNumber,
-            'Email': email,
             "UserType": usertype.name,
           });
       if (usertype == UserType.provider) {
-        await _createShop(
-          userCredential.user!.uid,
-          phoneNumber,
-          email,
-          fullName,
-        );
+        await _createShop(userCredential.user!.uid, phoneNumber, fullName);
       }
       return Right(
         UserModel(
           uid: userCredential.user!.uid,
           fullName: fullName,
           phoneNumber: phoneNumber,
-          email: email,
           userType: usertype.name,
         ),
       );
@@ -80,8 +79,7 @@ class AuthFirebaseService {
   Future<void> _createShop(
     String userId,
     String phoneNumber,
-    String email,
-    String name
+    String name,
   ) async {
     try {
       await firestoreInstance.collection('Shops').doc(userId).set({
@@ -118,7 +116,6 @@ class AuthFirebaseService {
           uid: userCredential.user!.uid,
           fullName: userDoc['FullName'],
           phoneNumber: userDoc['PhoneNumber'],
-          email: userDoc['Email'],
           userType: userDoc["UserType"],
         ),
       );
@@ -134,5 +131,31 @@ class AuthFirebaseService {
     } catch (e) {
       return errorHandler.handleExeptions(e);
     }
+  }
+
+  Future<Either<String, String>> sendOtp(String phoneNumber) async {
+    final completer = Completer<Either<String, String>>();
+
+    await FirebaseAuth.instance.verifyPhoneNumber(
+      phoneNumber: _formatAlgerianPhone(phoneNumber), // +213xxxxxxxxx
+      verificationCompleted: (PhoneAuthCredential credential) async {
+        await firebaseAuthInstance.signInWithCredential(credential);
+      },
+      verificationFailed: (FirebaseAuthException e) {
+        completer.complete(Left(errorHandler.handleExeptions(e)));
+      },
+      codeSent: (String verificationId, int? resendToken) {
+        completer.complete(Right(verificationId));
+      },
+      codeAutoRetrievalTimeout: (String verificationId) {},
+    );
+    return completer.future;
+  }
+
+  String _formatAlgerianPhone(String phoneNumber) {
+    if (phoneNumber.startsWith('0')) {
+      return '+213${phoneNumber.substring(1)}';
+    }
+    return '+213$phoneNumber';
   }
 }

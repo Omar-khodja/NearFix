@@ -4,6 +4,7 @@ import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/models/user_model.dart';
+import 'package:fixnear/features/Auth/view/Screen/otpbottom_sheet.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,8 +21,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+
   UserType selecteType = UserType.customer;
 
   @override
@@ -34,48 +34,18 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   void dispose() {
     fullNameController.dispose();
     phoneNumberController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
     _formKey.currentState?.dispose();
     super.dispose();
   }
 
-  void _submit() {
+  void _setOtp() async {
     if (_formKey.currentState!.validate()) {
-      context.read<AuthCubit>().createAccounte(
-        fullNameController.text,
-        phoneNumberController.text,
-        emailController.text,
-        passwordController.text,
-        selecteType,
-      );
+      await context.read<AuthCubit>().sentOtp(phoneNumberController.text);
     }
   }
 
   void _onSingInPress() {
     Navigator.of(context).pop();
-  }
-
-  String? passwordValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'password is required';
-    }
-    if (value.length < 6) {
-      return "Short password";
-    }
-    return null;
-  }
-
-  String? emailValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Email is required';
-    }
-
-    if (!value.contains('@')) {
-      return 'Enter a valid email';
-    }
-
-    return null;
   }
 
   String? phoneValidator(String? value) {
@@ -104,6 +74,18 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       listener: (context, state) {
         if (state is AuthenticatedState && Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
+        }
+        if (state is OtpCodeSent) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+              builder: (context) => OtpBottomSheet(
+                verificationId: state.verificationId,
+                fullName: fullNameController.text,
+                phoneNumber: phoneNumberController.text,
+                userType: selecteType,
+              ),
+            ),
+          );
         }
       },
       builder: (context, state) => Scaffold(
@@ -177,7 +159,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 borderColor: Theme.of(context)
                                     .colorScheme
                                     .onSurface,
-                                    
                               ),
                             ),
                             const SizedBox(width: 5),
@@ -233,35 +214,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 ),
 
                                 CustomEditeText(
+                                  maxLength: 10,
+
                                   conteoller: phoneNumberController,
                                   text: "0123 456 7890",
                                   icon: Icons.phone,
                                   validator: (value) => phoneValidator(value),
                                 ),
-                                Text(
-                                  AppLocalizations.of(context)!.email,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-                                CustomEditeText(
-                                  conteoller: emailController,
-                                  text: "techrepair@fixnear.io ",
-                                  icon: Icons.email,
-                                  validator: (value) => emailValidator(value),
-                                ),
-                                const SizedBox(height: 12),
 
-                                Text(
-                                  AppLocalizations.of(context)!.password,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-
-                                CustomEditeText(
-                                  conteoller: passwordController,
-                                  text: "********",
-                                  icon: Icons.lock,
-                                  validator: (value) =>
-                                      passwordValidator(value),
-                                ),
                                 const SizedBox(height: 12),
                                 RadioGroup<UserType>(
                                   groupValue: selecteType,
@@ -297,7 +257,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                   children: [
                                     Expanded(
                                       child: PrimaryButton(
-                                        onPressed: _submit,
+                                        onPressed: _setOtp,
                                         text: AppLocalizations.of(context)!
                                             .createAccount,
                                       ),

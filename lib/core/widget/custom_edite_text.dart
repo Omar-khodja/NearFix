@@ -8,12 +8,14 @@ class CustomEditeText extends StatelessWidget {
     required this.icon,
     required this.validator,
     this.textInputType,
+    this.maxLength
   });
   final TextEditingController conteoller;
   final String text;
   final IconData icon;
   final String? Function(String?)? validator;
   final TextInputType? textInputType;
+  final int? maxLength;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,10 @@ class CustomEditeText extends StatelessWidget {
       child: TextFormField(
         controller: conteoller,
         keyboardType: textInputType,
+        
+        maxLength: maxLength,
         decoration: InputDecoration(
+          
           filled: true,
           hintText: text,
           hintStyle: TextStyle(

@@ -15,7 +15,7 @@ void initAuthFeature(GetIt sl) async {
   );
   sl.registerFactory<AuthCubit>(
     () => AuthCubit(
-      authFiirebaseService: sl<AuthFirebaseService>(),
+      service: sl<AuthFirebaseService>(),
       firebaseAuthInstance: sl<FirebaseAuth>(),
     ),
   );

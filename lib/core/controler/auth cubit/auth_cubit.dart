@@ -1,18 +1,18 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/core/models/user_model.dart';
 import 'package:fixnear/features/Auth/service/auth_fiirebase_service.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
+import 'package:toastification/toastification.dart';
 
 class AuthCubit extends Cubit<AuthCubitState> {
-  AuthCubit({
-    required this.authFiirebaseService,
-    required this.firebaseAuthInstance,
-  }) : super(const AuthInitState()) {
+  AuthCubit({required this.service, required this.firebaseAuthInstance})
+    : super(const AuthInitState()) {
     checkAuthStatus();
   }
 
-  final AuthFirebaseService authFiirebaseService;
+  final AuthFirebaseService service;
   final FirebaseAuth firebaseAuthInstance;
 
   void checkAuthStatus() async {
@@ -20,7 +20,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
     emit(const AuthLoadingState());
 
     if (user != null) {
-      final response = await authFiirebaseService.featchUserData(user.uid);
+      final response = await service.featchUserData(user.uid);
       await response.fold(
         ifLeft: (failure) {
           emit(const UnAuthenticatedState());
@@ -37,7 +37,7 @@ class AuthCubit extends Cubit<AuthCubitState> {
   Future<void> signIn(String email, String password) async {
     emit(const AuthLoadingState());
 
-    final response = await authFiirebaseService.singIn(email, password);
+    final response = await service.singIn(email, password);
     await response.fold(
       ifLeft: (failure) {
         emit(AuthFailedState(failure));
@@ -49,29 +49,42 @@ class AuthCubit extends Cubit<AuthCubitState> {
   }
 
   Future<void> singOut() async {
-    await authFiirebaseService.singOut();
+    await service.singOut();
     emit(const UnAuthenticatedState());
+  }
+
+  Future<void> sentOtp(String phoneNumber) async {
+    emit(const AuthLoadingState());
+    final response = await service.sendOtp(phoneNumber);
+    response.fold(
+      ifLeft: (value) {
+        toastification.show(title: Text(value), type: .error);
+        emit(const AuthInitState());
+      },
+      ifRight: (value) => emit(OtpCodeSent(value)),
+    );
   }
 
   Future<void> createAccounte(
     String fullName,
     String phoneNumber,
-    String email,
-    String password,
     UserType usertype,
+    String otpCode,
+    String verificationId,
   ) async {
     emit(const AuthLoadingState());
 
-    final response = await authFiirebaseService.registerUser(
+    final response = await service.registerUser(
       fullName,
       phoneNumber,
-      email,
-      password,
       usertype,
+      otpCode,
+      verificationId,
     );
     await response.fold(
       ifLeft: (failure) {
-        emit(AuthFailedState(failure));
+        Toastification().show(title: Text(failure), type: .error);
+        emit(OtpCodefailedState(failure));
       },
       ifRight: (user) {
         emit(AuthenticatedState(user));
