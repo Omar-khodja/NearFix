@@ -17,16 +17,24 @@ final class AuthLoadingState extends AuthCubitState {
   List<Object?> get props => [];
 }
 
-final class OtpCodeSent extends AuthCubitState {
-   const new( this.verificationId);
- final  String verificationId;
-    @override
-  List<Object?> get props => [verificationId];
+final class AuthCreateAccounteState extends AuthCubitState {
+  const AuthCreateAccounteState();
+  @override
+  List<Object?> get props => [];
 }
+
+final class OtpCodeSent extends AuthCubitState {
+  const new(this.verificationId,this.user);
+  final String verificationId;
+  final UserModel user;
+  @override
+  List<Object?> get props => [verificationId,user];
+}
+
 final class OtpCodefailedState extends AuthCubitState {
-   const new( this.errorMessage);
- final  String errorMessage;
-    @override
+  const new(this.errorMessage);
+  final String errorMessage;
+  @override
   List<Object?> get props => [errorMessage];
 }
 

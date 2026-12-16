@@ -5,7 +5,9 @@ import 'package:fixnear/core/di/service_locator.dart';
 import 'package:fixnear/core/theme/app_theme.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
+import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
 import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
+import 'package:fixnear/features/Auth/view/Screen/otpbottom_sheet.dart';
 import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:fixnear/splashscreen.dart';
@@ -30,9 +32,9 @@ void main() async {
         BlocProvider(create: (context) => sl<AuthCubit>()),
         BlocProvider(create: (context) => sl<LanguageCubit>()),
         BlocProvider(create: (context) => sl<ThemeCubit>()),
-         BlocProvider(create: (context) => sl<ShopCubit>()),
+        BlocProvider(create: (context) => sl<ShopCubit>()),
       ],
-      child:const ToastificationWrapper(child:  MyApp()),
+      child: const ToastificationWrapper(child: MyApp()),
     ),
   );
 }
@@ -44,7 +46,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<LanguageCubit, Locale>(
       builder: (context, locale) {
-        return BlocBuilder<ThemeCubit,ThemeMode >(
+        return BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, state) {
             return MaterialApp(
               title: 'Flutter Demo',
@@ -59,10 +61,8 @@ class MyApp extends StatelessWidget {
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: state,
-                themeAnimationDuration: const Duration(
-                milliseconds: 400,
-              ), 
-              themeAnimationCurve: Curves.easeInOut, 
+              themeAnimationDuration: const Duration(milliseconds: 400),
+              themeAnimationCurve: Curves.easeInOut,
               home: BlocConsumer<AuthCubit, AuthCubitState>(
                 listener: (context, state) {
                   if (state is AuthFailedState) {
@@ -83,7 +83,15 @@ class MyApp extends StatelessWidget {
                   if (state is AuthenticatedState) {
                     return const NavigationScreen();
                   }
-              
+                  if (state is OtpCodeSent) {
+                    return OtpBottomSheet(
+                      user: state.user,
+                      verificationId: state.verificationId,
+                    );
+                  }
+                  if (state is AuthCreateAccounteState) {
+                    return const CreateAccountScreen();
+                  }
 
                   return const LoginScreen();
                 },

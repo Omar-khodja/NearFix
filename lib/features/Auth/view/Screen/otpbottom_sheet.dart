@@ -1,6 +1,8 @@
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/models/user_model.dart';
+import 'package:fixnear/core/widget/primary_button.dart';
+import 'package:fixnear/core/widget/secondary_button.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,15 +10,11 @@ class OtpBottomSheet extends StatefulWidget {
   const OtpBottomSheet({
     super.key,
     required this.verificationId,
-    required this.fullName,
-    required this.phoneNumber,
-    required this.userType,
+    required this.user,
   });
 
   final String verificationId;
-  final String fullName;
-  final String phoneNumber;
-  final UserType userType;
+  final UserModel user;
 
   @override
   State<OtpBottomSheet> createState() => _OtpBottomSheetState();
@@ -31,17 +29,18 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
   Future<void> verifyOtp() async {
     if (_formKey.currentState!.validate()) {
       setState(() {
-        isLoading = !isLoading;
+        isLoading = true;
       });
-      context.read<AuthCubit>().createAccounte(
-        widget.fullName,
-        widget.phoneNumber,
-        widget.userType,
+        context.read<AuthCubit>().createAccounte(
+        widget.user.fullName,
+        widget.user.phoneNumber,
+        widget.user.userType,
         _otpController.text,
         widget.verificationId,
-      );
+      ); 
+      _otpController.clear();
       setState(() {
-        isLoading = !isLoading;
+        isLoading = false;
       });
     }
   }
@@ -55,59 +54,101 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocListener<AuthCubit, AuthCubitState>(
-        listener: (context, state) {},
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: 16,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Verify Phone Number',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              Form(
-                key: _formKey,
-                child: TextFormField(
-                  controller: _otpController,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  decoration: const InputDecoration(
-                    labelText: 'OTP Code',
-                    border: OutlineInputBorder(),
+      appBar: AppBar(),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 12,
+                  right: 12,
+                  top: 12,
+                  bottom: 20,
+                ),
+                child: Container(
+                  padding: const EdgeInsets.only(
+                    left: 12,
+                    right: 12,
+                    top: 12,
+                    bottom: 20,
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'OTP is required';
-                    }
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Theme.of(context).colorScheme.surfaceContainer,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context)!.verifyPhoneNumber,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 16),
+                      Form(
+                        key: _formKey,
+                        child: TextFormField(
+                          controller: _otpController,
+                          keyboardType: TextInputType.number,
+                          maxLength: 6,
+                          decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!.oTPCode,
+                            border: const OutlineInputBorder(),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'OTP is required';
+                            }
 
-                    if (value.length != 6) {
-                      return 'OTP must be 6 digits';
-                    }
+                            if (value.length != 6) {
+                              return 'OTP must be 6 digits';
+                            }
 
-                    return null;
-                  },
+                            return null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: PrimaryButton(
+                          onPressed: isLoading ? null : verifyOtp,
+                          text: AppLocalizations.of(context)!.verify,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SecondaryButton(
+                          onPressed: isLoading
+                              ? null
+                              : context.read<AuthCubit>().createScreen,
+                          text: AppLocalizations.of(context)!.cancel,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: isLoading ? null : verifyOtp,
-                  child: isLoading
-                      ? const CircularProgressIndicator()
-                      : const Text('Verify'),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+          if (isLoading == true)
+            Positioned.fill(
+              child: Container(
+                color: Colors.black45,
+                child: const Center(
+                  child: Column(
+                    mainAxisAlignment: .center,
+                    children: [
+                      CircularProgressIndicator(),
+                      SizedBox(height: 8),
+                      Text("verifying..."),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

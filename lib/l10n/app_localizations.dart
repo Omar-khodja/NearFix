@@ -583,6 +583,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a repair service or device model'**
   String get addARepairServiceorDeviceModel;
+
+  /// No description provided for @verifyPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Phone Number'**
+  String get verifyPhoneNumber;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @oTPCode.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Code'**
+  String get oTPCode;
 }
 
 class _AppLocalizationsDelegate

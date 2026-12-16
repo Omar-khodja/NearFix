@@ -2,7 +2,6 @@ import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,10 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onCreateAccountepress() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const CreateAccountScreen()),
-    );
+    context.read<AuthCubit>().createScreen();
   }
 
   void _submit() {
@@ -106,8 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context)!.authTitle,
-                    style: Theme.of(context).textTheme.headlineLarge!
-                        .copyWith(
+                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                       color: Theme.of(context).colorScheme.onSurface
                           .withValues(alpha: .8),
                     ),
@@ -116,8 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context)!.authBio,
-                    style: Theme.of(context).textTheme.bodyLarge!
-                        .copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                       color: Theme.of(context).colorScheme.onSurface
                           .withValues(alpha: .8),
                     ),
@@ -129,7 +123,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
-                        child: PrimaryButton(onPressed: () {}, text: AppLocalizations.of(context)!.logIn,
+                        child: PrimaryButton(
+                          onPressed: () {},
+                          text: AppLocalizations.of(context)!.logIn,
                         ),
                       ),
                       const SizedBox(width: 5),
@@ -153,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: Theme.of(context).colorScheme.surfaceContainer
+                  color: Theme.of(context).colorScheme.surfaceContainer,
                 ),
                 child: Column(
                   children: [

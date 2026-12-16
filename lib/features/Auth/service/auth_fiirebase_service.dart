@@ -38,7 +38,7 @@ class AuthFirebaseService {
   Future<Either<String, UserModel>> registerUser(
     String fullName,
     String phoneNumber,
-    UserType usertype,
+    String usertype,
     String otpCode,
     String verificationId,
   ) async {
@@ -58,9 +58,9 @@ class AuthFirebaseService {
             "Id": userCredential.user!.uid,
             'FullName': fullName,
             'PhoneNumber': phoneNumber,
-            "UserType": usertype.name,
+            "UserType": usertype,
           });
-      if (usertype == UserType.provider) {
+      if (usertype == UserType.provider.name) {
         await _createShop(userCredential.user!.uid, phoneNumber, fullName);
       }
       return Right(
@@ -68,7 +68,7 @@ class AuthFirebaseService {
           uid: userCredential.user!.uid,
           fullName: fullName,
           phoneNumber: phoneNumber,
-          userType: usertype.name,
+          userType: usertype,
         ),
       );
     } catch (e) {

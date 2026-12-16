@@ -2,9 +2,7 @@ import 'package:fixnear/core/widget/custom_edite_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/models/user_model.dart';
-import 'package:fixnear/features/Auth/view/Screen/otpbottom_sheet.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,12 +38,19 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   void _setOtp() async {
     if (_formKey.currentState!.validate()) {
-      await context.read<AuthCubit>().sentOtp(phoneNumberController.text);
+      await context.read<AuthCubit>().sentOtp(
+        phoneNumberController.text,
+        UserModel(
+          fullName: fullNameController.text,
+          phoneNumber: phoneNumberController.text,
+          userType: selecteType.name,
+        ),
+      );
     }
   }
 
   void _onSingInPress() {
-    Navigator.of(context).pop();
+    context.read<AuthCubit>().logInScreen();
   }
 
   String? phoneValidator(String? value) {
@@ -70,228 +75,179 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AuthCubit, AuthCubitState>(
-      listener: (context, state) {
-        if (state is AuthenticatedState && Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-        if (state is OtpCodeSent) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (context) => OtpBottomSheet(
-                verificationId: state.verificationId,
-                fullName: fullNameController.text,
-                phoneNumber: phoneNumberController.text,
-                userType: selecteType,
-              ),
-            ),
-          );
-        }
-      },
-      builder: (context, state) => Scaffold(
-        body: SingleChildScrollView(
-          child: Stack(
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(height: 50),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 50),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Theme.of(context).colorScheme.primary,
-                                blurRadius: 120,
-                                spreadRadius: 10,
-                                offset: Offset.zero,
-                              ),
-                            ],
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(
-                              "assets/logo.png",
-                              height: height * 0.1,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          AppLocalizations.of(context)!.authTitle,
-                          style: Theme.of(context).textTheme.headlineLarge!
-                              .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface
-                                    .withValues(alpha: .8),
-                              ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          AppLocalizations.of(context)!.authBio,
-
-                          style: Theme.of(context).textTheme.bodyLarge!
-                              .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface
-                                    .withValues(alpha: .8),
-                              ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: SecondaryButton(
-                                onPressed: _onSingInPress,
-                                text: AppLocalizations.of(context)!.logIn,
-                                textColor: Theme.of(context)
-                                    .colorScheme
-                                    .onSurface,
-                                borderColor: Theme.of(context)
-                                    .colorScheme
-                                    .onSurface,
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            Expanded(
-                              child: PrimaryButton(
-                                onPressed: () {},
-                                text: AppLocalizations.of(context)!
-                                    .createAccount,
-                              ),
-                            ),
-                          ],
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Theme.of(context).colorScheme.primary,
+                          blurRadius: 120,
+                          spreadRadius: 10,
+                          offset: Offset.zero,
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surfaceContainer,
-                        borderRadius: BorderRadius.circular(12),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        "assets/logo.png",
+                        height: height * 0.1,
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    AppLocalizations.of(context)!.authTitle,
+                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: .8),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    AppLocalizations.of(context)!.authBio,
+
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: .8),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: SecondaryButton(
+                          onPressed: _onSingInPress,
+                          text: AppLocalizations.of(context)!.logIn,
+                          textColor: Theme.of(context).colorScheme.onSurface,
+                          borderColor: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: PrimaryButton(
+                          onPressed: () {},
+                          text: AppLocalizations.of(context)!.createAccount,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 48),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 24),
+
+                    Form(
+                      key: _formKey,
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 12),
 
-                          Form(
-                            key: _formKey,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                          Text(
+                            AppLocalizations.of(context)!.fullName,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+
+                          CustomEditeText(
+                            conteoller: fullNameController,
+                            text: AppLocalizations.of(context)!.fullName,
+                            icon: Icons.person,
+                            validator: (value) => fullNameeValidator(value),
+                          ),
+                          const SizedBox(height: 12),
+
+                          Text(
+                            AppLocalizations.of(context)!.phoneNumber,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+
+                          CustomEditeText(
+                            maxLength: 10,
+
+                            conteoller: phoneNumberController,
+                            text: "0123 456 7890",
+                            icon: Icons.phone,
+                            textInputType: .number,
+                            validator: (value) => phoneValidator(value),
+                          ),
+
+                          const SizedBox(height: 12),
+                          RadioGroup<UserType>(
+                            groupValue: selecteType,
+                            onChanged: (value) => setState(() {
+                              selecteType = value!;
+                            }),
+                            child: Row(
                               children: [
-                                const SizedBox(height: 12),
-
-                                Text(
-                                  AppLocalizations.of(context)!.fullName,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-
-                                CustomEditeText(
-                                  conteoller: fullNameController,
-                                  text: AppLocalizations.of(context)!.fullName,
-                                  icon: Icons.person,
-                                  validator: (value) =>
-                                      fullNameeValidator(value),
-                                ),
-                                const SizedBox(height: 12),
-
-                                Text(
-                                  "PHONE NUMBER",
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-
-                                CustomEditeText(
-                                  maxLength: 10,
-
-                                  conteoller: phoneNumberController,
-                                  text: "0123 456 7890",
-                                  icon: Icons.phone,
-                                  validator: (value) => phoneValidator(value),
-                                ),
-
-                                const SizedBox(height: 12),
-                                RadioGroup<UserType>(
-                                  groupValue: selecteType,
-                                  onChanged: (value) => setState(() {
-                                    selecteType = value!;
-                                  }),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: RadioListTile<UserType>(
-                                          value: UserType.customer,
-                                          title: Text(
-                                            AppLocalizations.of(context)!
-                                                .customer,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: RadioListTile<UserType>(
-                                          value: UserType.provider,
-                                          title: Text(
-                                            AppLocalizations.of(context)!
-                                                .provider,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                Expanded(
+                                  child: RadioListTile<UserType>(
+                                    value: UserType.customer,
+                                    title: Text(
+                                      AppLocalizations.of(context)!.customer,
+                                    ),
                                   ),
                                 ),
-
-                                const SizedBox(height: 12),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: PrimaryButton(
-                                        onPressed: _setOtp,
-                                        text: AppLocalizations.of(context)!
-                                            .createAccount,
-                                      ),
+                                Expanded(
+                                  child: RadioListTile<UserType>(
+                                    value: UserType.provider,
+                                    title: Text(
+                                      AppLocalizations.of(context)!.provider,
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ],
                             ),
                           ),
+
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: PrimaryButton(
+                                  onPressed: _setOtp,
+                                  text: AppLocalizations.of(context)!
+                                      .createAccount,
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                ],
-              ),
-              if (state is AuthLoadingState)
-                Positioned.fill(
-                  child: AbsorbPointer(
-                    child: ColoredBox(
-                      color: Colors.black54,
-                      child: Center(
-                        child: Column(
-                          children: [
-                            const CircularProgressIndicator(),
-                            const SizedBox(height: 8),
-                            Text(AppLocalizations.of(context)!.loadingMessage),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                  ],
                 ),
-            ],
-          ),
+              ),
+            ),
+          ],
         ),
       ),
     );

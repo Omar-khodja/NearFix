@@ -97,6 +97,11 @@
 "nearby": "على بُعد",
 "star": "تقييم",
 "mobileVan": "خدمة متنقلة",
-"addARepairServiceorDeviceModel": "أضف خدمة إصلاح أو طراز جهاز"
+"addARepairServiceorDeviceModel": "أضف خدمة إصلاح أو طراز جهاز",
+
+  "verifyPhoneNumber": "تأكيد رقم الهاتف",
+  "verify": "تأكيد",
+  "oTPCode": "رمز التأكيد"
+
 
 }

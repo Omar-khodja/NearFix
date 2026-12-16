@@ -53,28 +53,36 @@ class AuthCubit extends Cubit<AuthCubitState> {
     emit(const UnAuthenticatedState());
   }
 
-  Future<void> sentOtp(String phoneNumber) async {
+  Future<void> createScreen() async {
+    emit(const AuthCreateAccounteState());
+  }
+
+  Future<void> logInScreen() async {
+    emit(const AuthInitState());
+  }
+
+  Future<void> sentOtp(String phoneNumber,UserModel user) async {
     emit(const AuthLoadingState());
+    
     final response = await service.sendOtp(phoneNumber);
     response.fold(
       ifLeft: (value) {
         toastification.show(title: Text(value), type: .error);
         emit(const AuthInitState());
       },
-      ifRight: (value) => emit(OtpCodeSent(value)),
-    );
+      ifRight: (value) => emit(OtpCodeSent(value, user)),
+    ); 
   }
 
   Future<void> createAccounte(
     String fullName,
     String phoneNumber,
-    UserType usertype,
+    String usertype,
     String otpCode,
     String verificationId,
   ) async {
-    emit(const AuthLoadingState());
-
-    final response = await service.registerUser(
+    
+     final response = await service.registerUser(
       fullName,
       phoneNumber,
       usertype,
@@ -84,11 +92,10 @@ class AuthCubit extends Cubit<AuthCubitState> {
     await response.fold(
       ifLeft: (failure) {
         Toastification().show(title: Text(failure), type: .error);
-        emit(OtpCodefailedState(failure));
       },
       ifRight: (user) {
         emit(AuthenticatedState(user));
       },
-    );
+    ); 
   }
 }

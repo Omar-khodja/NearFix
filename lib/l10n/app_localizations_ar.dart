@@ -255,4 +255,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addARepairServiceorDeviceModel => 'أضف خدمة إصلاح أو طراز جهاز';
+
+  @override
+  String get verifyPhoneNumber => 'تأكيد رقم الهاتف';
+
+  @override
+  String get verify => 'تأكيد';
+
+  @override
+  String get oTPCode => 'رمز التأكيد';
 }

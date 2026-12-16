@@ -12,7 +12,7 @@ class FirebaseErrorHandler {
           error: error,
           stackTrace: error.stackTrace,
         );
-        return error.message ?? 'Firebase error occurred';
+        return handleFireBaseExeptions(error);
       case LocationServiceDisabled():
         AppLogger.e('location service is disabled', error: error);
         return "Location service is disabled. Please enable it to continue.";
@@ -28,6 +28,43 @@ class FirebaseErrorHandler {
         AppLogger.e(error.toString(), error: error);
 
         return 'An unknown error occurred';
+    }
+  }
+
+  String handleFireBaseExeptions(FirebaseException error) {
+    switch (error.code) {
+      case 'invalid-verification-code':
+        return 'The verification code is invalid';
+
+      case 'session-expired':
+        return 'The verification code has expired. Please request a new code';
+
+      case 'invalid-phone-number':
+        return 'The phone number is invalid';
+
+      case 'too-many-requests':
+        return 'Too many requests. Please try again later';
+
+      case 'quota-exceeded':
+        return 'SMS quota exceeded. Please try again later';
+
+      case 'network-request-failed':
+        return 'Please check your internet connection';
+
+      case 'credential-already-in-use':
+        return 'This phone number is already associated with another account';
+
+      case 'operation-not-allowed':
+        return 'Phone authentication is not enabled';
+
+      case 'app-not-authorized':
+        return 'This app is not authorized to use Firebase Authentication';
+
+      case 'invalid-app-credential':
+        return 'Invalid app credentials';
+
+      default:
+        return error.message ?? 'Authentication failed';
     }
   }
 }

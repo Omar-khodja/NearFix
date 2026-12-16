@@ -102,8 +102,10 @@
   "toGetThere":"To get there",
   "nearby":"Nearby",
   "star":"Star",
-  "addARepairServiceorDeviceModel":"Add a repair service or device model"
+  "addARepairServiceorDeviceModel":"Add a repair service or device model",
 
-
+  "verifyPhoneNumber":"Verify Phone Number",
+  "verify":"Verify",
+  "oTPCode":"OTP Code"
 
 }

@@ -256,4 +256,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addARepairServiceorDeviceModel =>
       'Add a repair service or device model';
+
+  @override
+  String get verifyPhoneNumber => 'Verify Phone Number';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get oTPCode => 'OTP Code';
 }
