@@ -87,6 +87,7 @@ class MyApp extends StatelessWidget {
                     return OtpBottomSheet(
                       user: state.user,
                       verificationId: state.verificationId,
+                      isSingUp: state.isSingUp,
                     );
                   }
                   if (state is AuthCreateAccounteState) {

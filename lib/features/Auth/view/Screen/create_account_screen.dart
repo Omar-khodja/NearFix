@@ -39,12 +39,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   void _setOtp() async {
     if (_formKey.currentState!.validate()) {
       await context.read<AuthCubit>().sentOtp(
-        phoneNumberController.text,
-        UserModel(
+        phoneNumber: phoneNumberController.text,
+        user: UserModel(
           fullName: fullNameController.text,
           phoneNumber: phoneNumberController.text,
           userType: selecteType.name,
         ),
+        isSingUp: false,
       );
     }
   }

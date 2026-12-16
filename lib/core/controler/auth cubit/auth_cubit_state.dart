@@ -24,11 +24,12 @@ final class AuthCreateAccounteState extends AuthCubitState {
 }
 
 final class OtpCodeSent extends AuthCubitState {
-  const new(this.verificationId,this.user);
+  const new({required this.verificationId, required this.isSingUp, this.user});
   final String verificationId;
-  final UserModel user;
+  final UserModel? user;
+  final bool isSingUp;
   @override
-  List<Object?> get props => [verificationId,user];
+  List<Object?> get props => [verificationId, user];
 }
 
 final class OtpCodefailedState extends AuthCubitState {

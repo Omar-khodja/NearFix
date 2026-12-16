@@ -16,8 +16,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   late double height;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
   @override
   didChangeDependencies() {
     super.didChangeDependencies();
@@ -26,8 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
+    phoneController.dispose();
     _formKey.currentState?.dispose();
     super.dispose();
   }
@@ -38,28 +36,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      context.read<AuthCubit>().signIn(
-        emailController.text,
-        passwordController.text,
-      );
+      context.read<AuthCubit>().sentOtp(phoneNumber:  phoneController.text,isSingUp: true );
     }
   }
 
-  String? emailValidator(String? value) {
+  String? phoneValidator(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return 'Phone Number is required';
     }
-
-    if (!value.contains('@')) {
-      return 'Enter a valid email';
-    }
-
-    return null;
-  }
-
-  String? passwordValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'password is required';
+    if (value.length < 10 || value.length > 10) {
+      return "Enter valid Phone Number";
     }
     return null;
   }
@@ -160,42 +146,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            AppLocalizations.of(context)!.email,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                          CustomEditeText(
-                            conteoller: emailController,
-                            text: "techrepair@fixnear.io ",
-                            icon: Icons.email,
-                            validator: (value) => emailValidator(value),
-                          ),
-                          const SizedBox(height: 12),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                AppLocalizations.of(context)!.password,
+                                AppLocalizations.of(context)!.phoneNumber,
                                 style: Theme.of(context).textTheme.bodyLarge,
-                              ),
-                              Text(
-                                AppLocalizations.of(context)!.forgotPassword,
-                                style: Theme.of(context).textTheme.bodyLarge!
-                                    .copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .primary,
-                                    ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 8),
 
                           CustomEditeText(
-                            conteoller: passwordController,
-                            text: "********",
-                            icon: Icons.lock,
-                            validator: (value) => passwordValidator(value),
+                            conteoller: phoneController,
+                            text: "0123 456 7890",
+                            icon: Icons.phone_outlined,
+                            textInputType: .number,
+                            maxLength: 10,
+                            validator: (value) => phoneValidator(value),
                           ),
                           const SizedBox(height: 12),
                           Row(

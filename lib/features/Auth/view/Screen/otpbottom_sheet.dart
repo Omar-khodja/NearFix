@@ -10,11 +10,13 @@ class OtpBottomSheet extends StatefulWidget {
   const OtpBottomSheet({
     super.key,
     required this.verificationId,
-    required this.user,
+    this.user,
+    required this.isSingUp,
   });
 
   final String verificationId;
-  final UserModel user;
+  final UserModel? user;
+  final bool isSingUp;
 
   @override
   State<OtpBottomSheet> createState() => _OtpBottomSheetState();
@@ -31,14 +33,23 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
       setState(() {
         isLoading = true;
       });
+      if (widget.isSingUp) {
+        context.read<AuthCubit>().signIn(
+          widget.verificationId,
+          _otpController.text,
+        );
+      } else {
         context.read<AuthCubit>().createAccounte(
-        widget.user.fullName,
-        widget.user.phoneNumber,
-        widget.user.userType,
-        _otpController.text,
-        widget.verificationId,
-      ); 
+          widget.user!.fullName,
+          widget.user!.phoneNumber,
+          widget.user!.userType,
+          _otpController.text,
+          widget.verificationId,
+        );
+      }
+
       _otpController.clear();
+
       setState(() {
         isLoading = false;
       });

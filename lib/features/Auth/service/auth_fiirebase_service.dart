@@ -101,22 +101,30 @@ class AuthFirebaseService {
   }
 
   Future<Either<String, UserModel>> singIn(
-    String email,
-    String password,
+     String verificationId,
+    String otpCode,
   ) async {
     try {
-      UserCredential userCredential = await firebaseAuthInstance
-          .signInWithEmailAndPassword(email: email, password: password);
+      final credential = PhoneAuthProvider.credential(
+        verificationId: verificationId,
+        smsCode: otpCode,
+      );
+
+      final userCredential = await firebaseAuthInstance.signInWithCredential(
+        credential,
+      );
+
       final userDoc = await firestoreInstance
           .collection('users')
           .doc(userCredential.user!.uid)
           .get();
+
       return Right(
         UserModel(
           uid: userCredential.user!.uid,
           fullName: userDoc['FullName'],
           phoneNumber: userDoc['PhoneNumber'],
-          userType: userDoc["UserType"],
+          userType: userDoc['UserType'],
         ),
       );
     } catch (e) {

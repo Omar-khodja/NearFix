@@ -34,13 +34,54 @@ class AuthCubit extends Cubit<AuthCubitState> {
     }
   }
 
-  Future<void> signIn(String email, String password) async {
-    emit(const AuthLoadingState());
-
-    final response = await service.singIn(email, password);
+  Future<void> signIn(String verificationId, String otpCode) async {
+    final response = await service.singIn(verificationId, otpCode);
     await response.fold(
       ifLeft: (failure) {
-        emit(AuthFailedState(failure));
+        Toastification().show(title: Text(failure), type: .error);
+      },
+      ifRight: (user) {
+        emit(const AuthLoadingState());
+        emit(AuthenticatedState(user));
+      },
+    );
+  }
+
+  Future<void> sentOtp({
+    required String phoneNumber,
+    UserModel? user,
+    required bool isSingUp,
+  }) async {
+    emit(const AuthLoadingState());
+
+    final response = await service.sendOtp(phoneNumber);
+    response.fold(
+      ifLeft: (value) {
+        toastification.show(title: Text(value), type: .error);
+        emit(const AuthInitState());
+      },
+      ifRight: (value) =>
+          emit(OtpCodeSent(verificationId: value, isSingUp: isSingUp)),
+    );
+  }
+
+  Future<void> createAccounte(
+    String fullName,
+    String phoneNumber,
+    String usertype,
+    String otpCode,
+    String verificationId,
+  ) async {
+    final response = await service.registerUser(
+      fullName,
+      phoneNumber,
+      usertype,
+      otpCode,
+      verificationId,
+    );
+    await response.fold(
+      ifLeft: (failure) {
+        Toastification().show(title: Text(failure), type: .error);
       },
       ifRight: (user) {
         emit(AuthenticatedState(user));
@@ -59,43 +100,5 @@ class AuthCubit extends Cubit<AuthCubitState> {
 
   Future<void> logInScreen() async {
     emit(const AuthInitState());
-  }
-
-  Future<void> sentOtp(String phoneNumber,UserModel user) async {
-    emit(const AuthLoadingState());
-    
-    final response = await service.sendOtp(phoneNumber);
-    response.fold(
-      ifLeft: (value) {
-        toastification.show(title: Text(value), type: .error);
-        emit(const AuthInitState());
-      },
-      ifRight: (value) => emit(OtpCodeSent(value, user)),
-    ); 
-  }
-
-  Future<void> createAccounte(
-    String fullName,
-    String phoneNumber,
-    String usertype,
-    String otpCode,
-    String verificationId,
-  ) async {
-    
-     final response = await service.registerUser(
-      fullName,
-      phoneNumber,
-      usertype,
-      otpCode,
-      verificationId,
-    );
-    await response.fold(
-      ifLeft: (failure) {
-        Toastification().show(title: Text(failure), type: .error);
-      },
-      ifRight: (user) {
-        emit(AuthenticatedState(user));
-      },
-    ); 
   }
 }
