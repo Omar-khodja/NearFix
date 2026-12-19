@@ -1,46 +1,55 @@
+import 'dart:async';
 
 import 'package:dart_either/dart_either.dart';
 import 'package:fixnear/core/error/exceptions.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 
 class LocationService {
   const new({required this.geocoding});
   final Geocoding geocoding;
-  Future<Either<Exception, Position>> determinePosition() async {
+  static StreamSubscription<Position>? _locationSubscription;
+  static const _interval = Duration(seconds: 5);
+
+  Future<void> _checkLocationPermission() async {
     bool serviceEnabled;
     LocationPermission permission;
 
-    // Test if location services are enabled.
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      // Location services are not enabled don't continue
-      // accessing the position and request users of the
-      // App to enable the location services.
-      return Left(LocationServiceDisabled());
+      throw LocationServiceDisabled();
     }
 
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        // Permissions are denied, next time you could try
-        // requesting permissions again (this is also where
-        // Android's shouldShowRequestPermissionRationale
-        // returned true. According to Android guidelines
-        // your App should show an explanatory UI now.
-        return Left(LocationPermissionDeniedException());
+        throw LocationPermissionDeniedException();
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      // Permissions are denied forever, handle appropriately.
-      return Left(LocationPermissionDeniedForeverException());
+      throw LocationPermissionDeniedForeverException();
     }
+  }
 
-    // When we reach here, permissions are granted and we can
-    // continue accessing the position of the device.
-    return Right(await Geolocator.getCurrentPosition());
+  Future<double> distanceBetween(
+    double aLat,
+    double alng,
+    double bLat,
+    double bLng,
+  ) async {
+    return Geolocator.distanceBetween(alng, alng, bLat, bLng);
+  }
+
+  Future<Either<Object, Position>> determinePosition() async {
+    try {
+      await _checkLocationPermission();
+      return Right(await Geolocator.getCurrentPosition());
+    } catch (e) {
+      return Left(e);
+    }
   }
 
   Future<String> getCityName(double latitude, double longitude) async {
@@ -49,6 +58,59 @@ class LocationService {
       longitude,
     );
     final place = placemarks.first;
-    return "${place.administrativeArea} ${place.street}" ;
+    return "${place.administrativeArea} ${place.street}";
+  }
+
+  Future<void> startTracking({
+    required void Function(Position position) onUpdate,
+    void Function(Object error)? onError,
+  }) async {
+    try {
+      await _checkLocationPermission();
+      await stopTracking(); // avoid two listeners at once
+
+      DateTime? last;
+
+      Geolocator.getPositionStream(locationSettings: _settings).listen((
+        position,
+      ) {
+        // iOS has no interval setting, so throttle here
+        final now = DateTime.now();
+        if (last == null ||
+            now.difference(last!) >= _interval - const Duration(seconds: 1)) {
+          last = now;
+          onUpdate(position);
+        }
+      }, onError: (Object e) => onError?.call(e));
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<void> stopTracking() async {
+    await _locationSubscription?.cancel();
+    _locationSubscription = null;
+  }
+
+  LocationSettings get _settings {
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return AndroidSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 0,
+        intervalDuration: _interval,
+        foregroundNotificationConfig: const ForegroundNotificationConfig(
+          notificationTitle: 'Tracking location',
+          notificationText: 'Your location is being tracked',
+          enableWakeLock: true,
+        ),
+      );
+    }
+    return AppleSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 0,
+      allowBackgroundLocationUpdates: true,
+      showBackgroundLocationIndicator: true,
+      pauseLocationUpdatesAutomatically: false,
+    );
   }
 }

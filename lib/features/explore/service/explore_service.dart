@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:dio/dio.dart';
@@ -20,6 +22,7 @@ class ExploreService implements ExploreServiceDatasource {
   final FirebaseFirestore firestoreInstance;
   final FirebaseErrorHandler errorHandler;
   final LocationService locations;
+
   @override
   Future<Either<String, Position>> getCurrentLocation() async {
     final positionResult = await locations.determinePosition();
@@ -67,4 +70,19 @@ class ExploreService implements ExploreServiceDatasource {
       return Left(errorHandler.handleExeptions(e));
     }
   }
+
+  @override
+  Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops) {
+    final shopsId = shops.map((e) => e.id).toList();
+      return firestoreInstance
+        .collection("Shops")
+        .where(FieldPath.documentId, whereIn: shopsId)
+        .snapshots()
+        .map((snaoShot) {
+          return snaoShot.docs
+              .map((doc) => ShopModel.fromJson(doc.data(), doc.id))
+              .toList();
+        });
+  }
+
 }

@@ -15,42 +15,44 @@ class ShopDistenceInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF101816),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _StatItem(
-              icon: Icons.near_me_outlined,
-              title: distance,
-              subtitle: AppLocalizations.of(context)!.nearby,
+    return Card(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: _StatItem(
+                icon: Icons.near_me_outlined,
+                title: distance,
+                subtitle: AppLocalizations.of(context)!.nearby,
+              ),
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            decoration: BoxDecoration(
-              color: const Color(0xFF1A2320),
-              borderRadius: BorderRadius.circular(16),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: _StatItem(
+                icon: Icons.local_taxi,
+                title: duration,
+                subtitle: AppLocalizations.of(context)!.toGetThere,
+              ),
             ),
-            child: _StatItem(
-              icon: Icons.local_taxi,
-              title: duration,
-              subtitle: AppLocalizations.of(context)!.toGetThere,
+            Expanded(
+              child: _StatItem(
+                icon: Icons.star,
+                color: Colors.amber,
+                title: fixedCount.toStringAsFixed(1),
+                subtitle: AppLocalizations.of(context)!.star,
+              ),
             ),
-          ),
-          Expanded(
-            child: _StatItem(
-              icon: Icons.star,
-              color: Colors.amber,
-              title: fixedCount.toStringAsFixed(1),
-              subtitle: AppLocalizations.of(context)!.star,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -83,7 +85,6 @@ class _StatItem extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            color: Colors.white,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),

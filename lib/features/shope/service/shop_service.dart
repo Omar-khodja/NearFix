@@ -10,6 +10,7 @@ import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/shope/model/service_menu_model.dart';
 import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
+import 'package:geolocator/geolocator.dart';
 
 class ShopeService implements ShopeServiceDatasource {
   new({
@@ -41,7 +42,9 @@ class ShopeService implements ShopeServiceDatasource {
   }
 
   @override
-  Future<Either<String, List<ServiceMenuModel>>> featchMenu({String? id}) async {
+  Future<Either<String, List<ServiceMenuModel>>> featchMenu({
+    String? id,
+  }) async {
     try {
       String? userId;
       if (id == null) {
@@ -51,7 +54,6 @@ class ShopeService implements ShopeServiceDatasource {
         AppLogger.i("owner id");
         userId = id;
       }
-
 
       final response = await firebaseFirestore
           .collection("ServiceMenu")
@@ -174,4 +176,63 @@ class ShopeService implements ShopeServiceDatasource {
       return Left(errorHandler.handleExeptions(e));
     }
   }
+
+  @override
+  Future<Either<String, void>> startLiveLocation({
+    void Function(Position position)? onUpdate,
+    void Function(String error)? onError,
+  }) async {
+    AppLogger.w("im traking");
+    try {
+      final userId = auth.currentUser!.uid;
+      final shopRef = firebaseFirestore.collection("Shops").doc(userId);
+
+      Position? lastSaved;
+      Position? lastGeocoded;
+
+      double metersFrom(Position a, Position b) => Geolocator.distanceBetween(
+        a.latitude,
+        a.longitude,
+        b.latitude,
+        b.longitude,
+      );
+
+      await location.startTracking(
+        onUpdate: (position) async {
+          onUpdate?.call(position);
+          try {
+            // don't pay for a write if the shop hasn't really moved
+            if (lastSaved != null && metersFrom(lastSaved!, position) < 20) {
+              return;
+            }
+
+            await shopRef.update({
+              "Latitude": position.latitude,
+              "Longitude": position.longitude,
+            });
+            lastSaved = position;
+
+            if (lastGeocoded == null ||
+                metersFrom(lastGeocoded!, position) >= 200) {
+              final address = await location.getCityName(
+                position.latitude,
+                position.longitude,
+              );
+              await shopRef.update({"Address": address});
+              lastGeocoded = position;
+            }
+          } catch (e) {
+            onError?.call(errorHandler.handleExeptions(e));
+          }
+        },
+        onError: (e) => onError?.call(errorHandler.handleExeptions(e)),
+      );
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
+  }
+
+  @override
+  Future<void> stopLiveLocation() => location.stopTracking();
 }

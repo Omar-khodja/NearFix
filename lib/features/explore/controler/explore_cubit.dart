@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
@@ -11,6 +13,7 @@ import 'package:toastification/toastification.dart';
 class ExploreCubit extends Cubit<ExploreCubitState> {
   final ExploreServiceDatasource exploreService;
   final PhoneService phoneService;
+  StreamSubscription<List<ShopModel>>? _subscription;
 
   ExploreCubit({required this.exploreService, required this.phoneService})
     : super(const ExploreInitial());
@@ -20,10 +23,57 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
       ifLeft: (error) =>
           Toastification().show(title: Text(error), type: .error),
       ifRight: (location) async {
-        await getNearShops(location);
-        emit(ExploreHaveLocationsState(currentLocation: location));
+        await _getNearShops(location);
       },
     );
+  }
+
+  Future<void> _getNearShops(Position userLoaction) async {
+    final result = await exploreService.getNearShops();
+    result.fold(
+      ifLeft: (error) => emit(ExploreErrorState(errorMessage: error)),
+      ifRight: (shops) {
+        final nearShops = _filterNearbyShops(
+          shops,
+          userLoaction.latitude,
+          userLoaction.longitude,
+        );
+        emit(
+          ExploreHaveLocationsState(
+            currentLocation: userLoaction,
+            shops: nearShops,
+          ),
+        );
+        _listenToNearbyMobileShops(nearShops);
+      },
+    );
+  }
+
+  void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
+    _subscription?.cancel();
+    final currentstate = (state as ExploreHaveLocationsState);
+    final fixShop = nearbyShops
+        .where((element) => element.shoptype == "Shop")
+        .toList();
+    final mobile = nearbyShops
+        .where((element) => element.shoptype == "Mobile")
+        .toList();
+    _subscription = exploreService
+        .trackShopMobileRepair(mobile)
+        .listen(
+          (mobileShops) {
+            emit(currentstate.copyWith(shops: [...mobileShops, ...fixShop]));
+          },
+          onError: (error) {
+            Toastification().show(title: Text(error), type: .error);
+          },
+        );
+  }
+
+  @override
+  Future<void> close() async {
+    await _subscription?.cancel();
+    return super.close();
   }
 
   void selectedShop(ShopModel shop, double userLat, double userLng) async {
@@ -82,26 +132,6 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
         ),
       );
     }
-  }
-
-  Future<void> getNearShops(Position userLoaction) async {
-    final result = await exploreService.getNearShops();
-    result.fold(
-      ifLeft: (error) => emit(ExploreErrorState(errorMessage: error)),
-      ifRight: (shops) {
-        final nearShops = _filterNearbyShops(
-          shops,
-          userLoaction.latitude,
-          userLoaction.longitude,
-        );
-        emit(
-          ExploreHaveLocationsState(
-            currentLocation: userLoaction,
-            shops: nearShops,
-          ),
-        );
-      },
-    );
   }
 
   Future<void> callPhone(String number) async {

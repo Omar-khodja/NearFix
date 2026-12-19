@@ -60,8 +60,9 @@ class AuthCubit extends Cubit<AuthCubitState> {
         toastification.show(title: Text(value), type: .error);
         emit(const AuthInitState());
       },
-      ifRight: (value) =>
-          emit(OtpCodeSent(verificationId: value, isSingUp: isSingUp)),
+      ifRight: (value) => emit(
+        OtpCodeSent(verificationId: value, isSingUp: isSingUp, user: user),
+      ),
     );
   }
 

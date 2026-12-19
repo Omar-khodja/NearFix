@@ -94,8 +94,6 @@ class _ReviewShopState extends State<ReviewShop> {
                     child: SecondaryButton(
                       onPressed: () {},
                       text: AppLocalizations.of(context)!.sendMessage,
-                      textColor: Colors.white,
-                      borderColor: Colors.white,
                       leadingicon: Icons.chat_bubble_outline,
                       leadingiconColor: Theme.of(context).colorScheme.primary,
                     ),

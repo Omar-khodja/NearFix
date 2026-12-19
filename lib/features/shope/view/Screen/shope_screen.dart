@@ -45,6 +45,8 @@ class _ShopeScreenState extends State<ShopeScreen> {
     context.read<ShopCubit>().featchShop();
   }
 
+
+
   String? modelNAmeValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return AppLocalizations.of(context)!.modelNameIsRequired;
@@ -106,7 +108,6 @@ class _ShopeScreenState extends State<ShopeScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Handle
                     Container(
                       width: 48,
                       height: 5,
@@ -119,7 +120,6 @@ class _ShopeScreenState extends State<ShopeScreen> {
 
                     const SizedBox(height: 24),
 
-                    // Header
                     Container(
                       width: 64,
                       height: 64,
@@ -229,6 +229,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
     return PieCanvas(
@@ -255,6 +256,7 @@ class _ShopeScreenState extends State<ShopeScreen> {
                   if (state is ShopData && state.errorMessage != null) {
                     AppSnackbar.showError(context, state.errorMessage!);
                   }
+               
                   if (state is ShopError) {
                     AppSnackbar.showError(context, state.errorMessage);
                   }

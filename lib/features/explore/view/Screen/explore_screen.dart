@@ -1,5 +1,4 @@
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
-import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
@@ -75,26 +74,29 @@ class _ExploreScreenState extends State<ExploreScreen> {
       listenWhen: (previous, current) {
         if (previous is ExploreHaveLocationsState &&
             current is ExploreHaveLocationsState) {
-          return previous.currentLocation != current.currentLocation;
+          return previous.currentLocation != current.currentLocation ||
+              previous.shops != current.shops;
         }
         return true;
       },
       listener: (context, state) async {
-        AppLogger.w(state.runtimeType.toString());
         if (state is ExploreHaveLocationsState) {
+          final currentLocation = state.currentLocation;
+
+          showShops(state.shops);
+
           await _mapboxMap?.flyTo(
             CameraOptions(
               center: Point(
                 coordinates: Position(
-                  state.currentLocation.longitude,
-                  state.currentLocation.latitude,
+                  currentLocation.longitude,
+                  currentLocation.latitude,
                 ),
               ),
               zoom: 15,
             ),
             MapAnimationOptions(duration: 1000),
           );
-          showShops(state.shops);
         }
       },
       builder: (context, state) => Stack(

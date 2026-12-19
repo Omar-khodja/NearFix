@@ -34,12 +34,12 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
         isLoading = true;
       });
       if (widget.isSingUp) {
-        context.read<AuthCubit>().signIn(
+        await context.read<AuthCubit>().signIn(
           widget.verificationId,
           _otpController.text,
         );
       } else {
-        context.read<AuthCubit>().createAccounte(
+        await context.read<AuthCubit>().createAccounte(
           widget.user!.fullName,
           widget.user!.phoneNumber,
           widget.user!.userType,

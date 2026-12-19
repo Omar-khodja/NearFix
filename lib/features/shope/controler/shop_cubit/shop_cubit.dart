@@ -13,19 +13,20 @@ import 'package:toastification/toastification.dart';
 part 'shop_state.dart';
 
 class ShopCubit extends Cubit<ShopState> {
-  ShopCubit({
-    required this.service,
-    required this.imagePicker,
-  }) : super(ShopInitial());
+  ShopCubit({required this.service, required this.imagePicker})
+    : super(ShopInitial());
+  bool _isTracking = false;
+
   final ShopeServiceDatasource service;
   final ImagePicker imagePicker;
   Future<void> featchShop() async {
     final response = await service.featchShop();
     response.fold(
       ifLeft: (value) => emit(ShopError(value)),
-      ifRight: (value) {
+      ifRight: (value) async {
         AppLogger.i(value.imageUrl ?? "Unkown");
-        return emit(ShopData(shop: value));
+        emit(ShopData(shop: value));
+        await syncTracking();
       },
     );
   }
@@ -76,15 +77,53 @@ class ShopCubit extends Cubit<ShopState> {
 
   Future<void> openOrClose(bool isOpen) async {
     final response = await service.openOrClose(isOpen);
-    response.fold(
-      ifLeft: (value) {},
-      ifRight: (value) {
-        final currentState = (state as ShopData).shop;
+    await response.fold(
+      ifLeft: (error) async {
+        final current = state;
+        if (current is ShopData) {
+          emit(ShopData(shop: current.shop, errorMessage: error));
+        }
+      },
+      ifRight: (_) async {
+        final shop = (state as ShopData).shop;
+        emit(ShopData(shop: shop.copyWith(isOpen: isOpen)));
 
-        emit(ShopData(shop: currentState.copyWith(isOpen: isOpen)));
+        await syncTracking();
       },
     );
   }
 
+  Future<void> syncTracking() async {
+    await Future.delayed(const Duration(seconds: 10));
+    final current = state;
+    if (current is! ShopData) return;
+    if (current.shop.isOpen == false) return;
 
+    final shouldTrack =
+        current.shop.shoptype == "Mobile" && current.shop.isOpen;
+    if (shouldTrack == _isTracking) return; // nothing to change
+    _isTracking = shouldTrack;
+
+    if (!shouldTrack) {
+      await service.stopLiveLocation();
+      return;
+    }
+
+    final result = await service.startLiveLocation(
+      onError: (e) => AppLogger.w(e),
+    );
+    result.fold(
+      ifLeft: (error) {
+        _isTracking = false; // allow a retry
+        emit(ShopData(shop: current.shop, errorMessage: error));
+      },
+      ifRight: (_) {},
+    );
+  }
+
+  @override
+  Future<void> close() async {
+    await service.stopLiveLocation();
+    return super.close();
+  }
 }

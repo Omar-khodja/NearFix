@@ -24,49 +24,52 @@ class SecondaryButton extends StatelessWidget {
   final Color? backgroundColor;
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          side: BorderSide(
-            color: borderColor ?? Theme.of(context).colorScheme.onSurface,
-            width: 1,
-          ),
-          backgroundColor:backgroundColor?? Theme.of(context).colorScheme.surface,
-
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-        ),
-        child: Row(
-          mainAxisAlignment: .center,
-          children: [
-            if (leadingicon != null)
-              Icon(
-                leadingicon,
-                color:
-                    leadingiconColor ?? Theme.of(context).colorScheme.primary,
-              ),
-            const SizedBox(width: 8),
-            Text(
-              text,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: textColor ?? Theme.of(context).colorScheme.onSurface,
-              ),
+    return Card(
+      child: SizedBox(
+        height: 48,
+        child: ElevatedButton(
+          onPressed: onPressed,
+          style: ElevatedButton.styleFrom(
+            side: BorderSide(
+              color: borderColor ?? Theme.of(context).colorScheme.onSurface,
+              width: 1,
             ),
-            if (tailingicon != null) const SizedBox(width: 8),
-            if (tailingicon != null)
-              Icon(
-                tailingicon,
-                color:
-                    tailingiconColor ?? Theme.of(context).colorScheme.primary,
+            backgroundColor:
+                backgroundColor ?? Theme.of(context).colorScheme.surface,
+
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+          ),
+          child: Row(
+            mainAxisAlignment: .center,
+            children: [
+              if (leadingicon != null)
+                Icon(
+                  leadingicon,
+                  color:
+                      leadingiconColor ?? Theme.of(context).colorScheme.primary,
+                ),
+              const SizedBox(width: 8),
+              Text(
+                text,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: textColor ?? Theme.of(context).colorScheme.onSurface,
+                ),
               ),
-          ],
+              if (tailingicon != null) const SizedBox(width: 8),
+              if (tailingicon != null)
+                Icon(
+                  tailingicon,
+                  color:
+                      tailingiconColor ?? Theme.of(context).colorScheme.primary,
+                ),
+            ],
+          ),
         ),
       ),
     );
