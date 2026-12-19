@@ -30,7 +30,7 @@
   "fullNameRequired": "Full name is required",
   "invalidFullName": "Enter a valid name",
 
-  "singOut": "Sing Out",
+  "signOut": "Sign Out",
 
   "chatScreen": "Chat Screen",
   
@@ -48,9 +48,9 @@
   "arabic": "Arabic",
   "english": "English",
   "support":"SUPPORT",
-  "account":"ACCOUNTE",
+  "account":"ACCOUNT",
   "preferences":"PREFERENCES",
-  "helpeCenter": "Helpe Center",
+  "helpCenter": "Help Center",
   "privacyPolicy": "Privacy Policy",
 
   "callProvider":"Call Provider",
@@ -97,7 +97,7 @@
   "priceIsRequired": "Price is required",
   "explore":"Explore",
   "chat": "Chat",
-  "shope": "Shope",
+  "shop": "Shop",
   "profile": "Profile",
   "toGetThere":"To get there",
   "nearby":"Nearby",

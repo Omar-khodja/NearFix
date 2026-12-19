@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class CustomRatingWidget extends StatelessWidget {
-  const CustomRatingWidget({super.key, required this.ratingStare,required this.verified});
+  const CustomRatingWidget({
+    super.key,
+    required this.ratingStare,
+    required this.verified,
+  });
   final int ratingStare;
   final int verified;
   @override
@@ -25,7 +29,10 @@ class CustomRatingWidget extends StatelessWidget {
           onRatingUpdate: (value) {},
         ),
         const SizedBox(width: 5),
-        Text("($verified verified)", style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          "($verified verified)",
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     );
   }

@@ -3,8 +3,8 @@ import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/error/exceptions.dart';
 
 class FirebaseErrorHandler {
-  new();
-  String handleExeptions(Object error) {
+  const FirebaseErrorHandler();
+  String handleExceptions(Object error) {
     switch (error) {
       case FirebaseException():
         AppLogger.e(
@@ -12,7 +12,7 @@ class FirebaseErrorHandler {
           error: error,
           stackTrace: error.stackTrace,
         );
-        return handleFireBaseExeptions(error);
+        return handleFirebaseExceptions(error);
       case LocationServiceDisabled():
         AppLogger.e('location service is disabled', error: error);
         return "Location service is disabled. Please enable it to continue.";
@@ -31,7 +31,7 @@ class FirebaseErrorHandler {
     }
   }
 
-  String handleFireBaseExeptions(FirebaseException error) {
+  String handleFirebaseExceptions(FirebaseException error) {
     switch (error.code) {
       case 'invalid-verification-code':
         return 'The verification code is invalid';

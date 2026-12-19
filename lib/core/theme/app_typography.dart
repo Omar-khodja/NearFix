@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class AppTypography {
   static const TextTheme textTheme = TextTheme(
     // Headlines

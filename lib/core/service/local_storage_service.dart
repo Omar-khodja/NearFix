@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalStoragePreferenceService {
   static const String languageKey = 'language';
   static const String themeKey = 'theme';
-  new({required this.prefs});
+  LocalStoragePreferenceService({required this.prefs});
   final SharedPreferencesAsync prefs;
 
   Future<void> saveLanguage(String languageCode) async {

@@ -1,8 +1,8 @@
-import 'package:fixnear/core/widget/custom_edite_text.dart';
+import 'package:fixnear/core/widget/custom_edit_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/models/user_model.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,21 +36,21 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     super.dispose();
   }
 
-  void _setOtp() async {
+  void _setOTP() async {
     if (_formKey.currentState!.validate()) {
-      await context.read<AuthCubit>().sentOtp(
+      await context.read<AuthCubit>().sendOTP(
         phoneNumber: phoneNumberController.text,
         user: UserModel(
           fullName: fullNameController.text,
           phoneNumber: phoneNumberController.text,
           userType: selecteType.name,
         ),
-        isSingUp: false,
+        isSignUp: false,
       );
     }
   }
 
-  void _onSingInPress() {
+  void _onSignInPress() {
     context.read<AuthCubit>().logInScreen();
   }
 
@@ -90,7 +90,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.black,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -104,8 +103,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
-                        "assets/logo.png",
-                        height: height * 0.1,
+                        "assets/logo/logo.png",
+                        height: height * 0.2,
                       ),
                     ),
                   ),
@@ -135,7 +134,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     children: [
                       Expanded(
                         child: SecondaryButton(
-                          onPressed: _onSingInPress,
+                          onPressed: _onSignInPress,
                           text: AppLocalizations.of(context)!.logIn,
                           textColor: Theme.of(context).colorScheme.onSurface,
                           borderColor: Theme.of(context).colorScheme.onSurface,
@@ -178,8 +177,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             style: Theme.of(context).textTheme.bodyLarge,
                           ),
 
-                          CustomEditeText(
-                            conteoller: fullNameController,
+                          CustomEditText(
+                            controller: fullNameController,
                             text: AppLocalizations.of(context)!.fullName,
                             icon: Icons.person,
                             validator: (value) => fullNameeValidator(value),
@@ -191,10 +190,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             style: Theme.of(context).textTheme.bodyLarge,
                           ),
 
-                          CustomEditeText(
+                          CustomEditText(
                             maxLength: 10,
 
-                            conteoller: phoneNumberController,
+                            controller: phoneNumberController,
                             text: "0123 456 7890",
                             icon: Icons.phone,
                             textInputType: .number,
@@ -234,7 +233,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             children: [
                               Expanded(
                                 child: PrimaryButton(
-                                  onPressed: _setOtp,
+                                  onPressed: _setOTP,
                                   text: AppLocalizations.of(context)!
                                       .createAccount,
                                 ),

@@ -7,7 +7,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
 class LocationService {
-  const new({required this.geocoding});
+  const LocationService({required this.geocoding});
   final Geocoding geocoding;
   static StreamSubscription<Position>? _locationSubscription;
   static const _interval = Duration(seconds: 5);

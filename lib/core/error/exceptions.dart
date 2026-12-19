@@ -1,8 +1,3 @@
-
-
-
-
-
 class LocationServiceDisabled implements Exception {}
 
 class LocationPermissionDeniedException implements Exception {}

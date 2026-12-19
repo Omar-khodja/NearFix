@@ -71,7 +71,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidFullName => 'أدخل اسمًا صالحًا';
 
   @override
-  String get singOut => 'تسجيل الخروج';
+  String get signOut => 'تسجيل الخروج';
 
   @override
   String get chatScreen => 'المحادثات';
@@ -124,7 +124,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preferences => 'التفضيلات';
 
   @override
-  String get helpeCenter => 'مركز المساعدة';
+  String get helpCenter => 'مركز المساعدة';
 
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
@@ -239,7 +239,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chat => 'المحادثات';
 
   @override
-  String get shope => 'متجر';
+  String get shop => 'متجر';
 
   @override
   String get profile => 'حسابي';

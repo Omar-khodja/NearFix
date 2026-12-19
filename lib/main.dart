@@ -1,16 +1,18 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
-import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
+import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
+
 import 'package:fixnear/core/di/service_locator.dart';
 import 'package:fixnear/core/theme/app_theme.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
-import 'package:fixnear/features/Auth/view/Screen/create_account_screen.dart';
-import 'package:fixnear/features/Auth/view/Screen/login_screen.dart';
-import 'package:fixnear/features/Auth/view/Screen/otpbottom_sheet.dart';
-import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dart';
+
+import 'package:fixnear/features/auth/view/screen/create_account_screen.dart';
+import 'package:fixnear/features/auth/view/screen/login_screen.dart';
+import 'package:fixnear/features/auth/view/screen/otp_bottom_sheet.dart';
+import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
-import 'package:fixnear/splashscreen.dart';
+import 'package:fixnear/splash_screen.dart';
 import 'package:fixnear/navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,20 +79,20 @@ class MyApp extends StatelessWidget {
                 },
                 builder: (context, state) {
                   if (state is AuthLoadingState) {
-                    return const Splashscreen();
+                    return const SplashScreen();
                   }
 
                   if (state is AuthenticatedState) {
                     return const NavigationScreen();
                   }
-                  if (state is OtpCodeSent) {
-                    return OtpBottomSheet(
+                  if (state is OTPCodeSent) {
+                    return OTPBottomSheet(
                       user: state.user,
                       verificationId: state.verificationId,
-                      isSingUp: state.isSingUp,
+                      isSignUp: state.isSignUp,
                     );
                   }
-                  if (state is AuthCreateAccounteState) {
+                  if (state is AuthCreateAccountState) {
                     return const CreateAccountScreen();
                   }
 

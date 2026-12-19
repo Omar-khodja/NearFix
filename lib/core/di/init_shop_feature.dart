@@ -3,16 +3,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/service/location_service.dart';
-import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
-import 'package:fixnear/features/shope/controler/shop_cubit/shop_cubit.dart';
-import 'package:fixnear/features/shope/service/shop_service.dart';
-import 'package:fixnear/features/shope/service/shop_service_datasource.dart';
+import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
+import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
+import 'package:fixnear/features/shop/service/shop_service.dart';
+import 'package:fixnear/features/shop/service/shop_service_datasource.dart';
 import 'package:get_it/get_it.dart';
 import 'package:image_picker/image_picker.dart';
 
 void initShopFeature(GetIt sl) async {
-  sl.registerLazySingleton<ShopeServiceDatasource>(
-    () => ShopeService(
+  sl.registerLazySingleton<ShopServiceDatasource>(
+    () => ShopService(
       location: sl<LocationService>(),
       errorHandler: sl<FirebaseErrorHandler>(),
       firebaseFirestore: sl<FirebaseFirestore>(),
@@ -21,11 +21,11 @@ void initShopFeature(GetIt sl) async {
     ),
   );
   sl.registerFactory<MenuCubit>(
-    () => MenuCubit(datasource: sl<ShopeServiceDatasource>()),
+    () => MenuCubit(datasource: sl<ShopServiceDatasource>()),
   );
   sl.registerFactory<ShopCubit>(
     () => ShopCubit(
-      service: sl<ShopeServiceDatasource>(),
+      service: sl<ShopServiceDatasource>(),
       imagePicker: sl<ImagePicker>(),
     ),
   );

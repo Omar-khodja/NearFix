@@ -1,5 +1,5 @@
-import 'package:fixnear/features/explore/controler/explore_cubit.dart';
 import 'package:fixnear/core/widget/custom_rating_widget.dart';
+import 'package:fixnear/features/explore/controller/explore_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,14 +12,14 @@ class ExploreShopCard extends StatelessWidget {
     required this.subtitle,
     required this.rating,
     required this.verified,
-    required this.distence,
+    required this.distance,
   });
   final String name;
   final String? profileImage;
   final String subtitle;
   final int rating;
   final int verified;
-  final String distence;
+  final String distance;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class ExploreShopCard extends StatelessWidget {
                 children: [
                   Text(
                     subtitle == "Shop"
-                        ? AppLocalizations.of(context)!.shope
+                        ? AppLocalizations.of(context)!.shop
                         : AppLocalizations.of(context)!.mobileRepair,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.primary,
@@ -72,7 +72,7 @@ class ExploreShopCard extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                   const SizedBox(width: 5),
-                  Text("$distence away"),
+                  Text("$distance away"),
                 ],
               ),
               const SizedBox(height: 5),

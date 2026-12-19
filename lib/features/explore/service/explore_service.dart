@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
-import 'package:fixnear/features/explore/model/routeInfo_model.dart';
+import 'package:fixnear/features/explore/model/route_info_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geolocator/geolocator.dart';
@@ -27,7 +27,7 @@ class ExploreService implements ExploreServiceDatasource {
   Future<Either<String, Position>> getCurrentLocation() async {
     final positionResult = await locations.determinePosition();
     return positionResult.fold(
-      ifLeft: (value) => Left(errorHandler.handleExeptions(value)),
+      ifLeft: (value) => Left(errorHandler.handleExceptions(value)),
       ifRight: (position) => Right(position),
     );
   }
@@ -44,7 +44,7 @@ class ExploreService implements ExploreServiceDatasource {
           .toList();
       return Right(shopList);
     } catch (e) {
-      return Left(errorHandler.handleExeptions(e));
+      return Left(errorHandler.handleExceptions(e));
     }
   }
 
@@ -67,14 +67,14 @@ class ExploreService implements ExploreServiceDatasource {
 
       return Right(RouteInfoModel.fromJson(route));
     } on DioException catch (e) {
-      return Left(errorHandler.handleExeptions(e));
+      return Left(errorHandler.handleExceptions(e));
     }
   }
 
   @override
   Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops) {
     final shopsId = shops.map((e) => e.id).toList();
-      return firestoreInstance
+    return firestoreInstance
         .collection("Shops")
         .where(FieldPath.documentId, whereIn: shopsId)
         .snapshots()
@@ -84,5 +84,4 @@ class ExploreService implements ExploreServiceDatasource {
               .toList();
         });
   }
-
 }

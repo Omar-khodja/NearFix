@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
-import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
+import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
 import 'package:fixnear/core/di/init_explore_feature.dart';
 import 'package:fixnear/core/di/init_shop_feature.dart';
@@ -21,7 +21,9 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
   sl.registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance);
 
-  sl.registerLazySingleton<FirebaseErrorHandler>(() => FirebaseErrorHandler());
+  sl.registerLazySingleton<FirebaseErrorHandler>(
+    () => const FirebaseErrorHandler(),
+  );
   sl.registerLazySingleton<SharedPreferencesAsync>(
     () => SharedPreferencesAsync(),
   );

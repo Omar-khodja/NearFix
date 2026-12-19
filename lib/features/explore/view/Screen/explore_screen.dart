@@ -1,12 +1,12 @@
-import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/explore/controler/explore_cubit.dart';
-import 'package:fixnear/features/explore/controler/explore_cubit_state.dart';
+import 'package:fixnear/features/explore/controller/explore_cubit.dart';
+import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
+import 'package:fixnear/features/shop/view/screen/review_shop.dart';
 import 'package:fixnear/features/explore/view/widget/explore_shop_card.dart';
-import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
-import 'package:fixnear/features/shope/view/Screen/review_shop.dart';
+import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,8 +41,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     if (_pointManager == null) return;
 
     await _pointManager!.deleteAll();
-    final ByteData bytesStorte = await rootBundle.load('assets/store.png');
-    final Uint8List imageStorte = bytesStorte.buffer.asUint8List();
+    final ByteData bytesStore = await rootBundle.load('assets/store.png');
+    final Uint8List imageStore = bytesStore.buffer.asUint8List();
     final ByteData bytesvan = await rootBundle.load('assets/van.png');
     final Uint8List imagevan = bytesvan.buffer.asUint8List();
     for (final shop in shops) {
@@ -50,7 +50,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         PointAnnotationOptions(
           geometry: Point(coordinates: Position(shop.longitude, shop.latitude)),
           iconSize: .15,
-          image: shop.shoptype == "Shop" ? imageStorte : imagevan,
+          image: shop.shopType == "Shop" ? imageStore : imagevan,
         ),
       );
       annotationShops[annotation.id] = shop;
@@ -186,10 +186,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         ExploreShopCard(
                           name: state.selectedShop!.shop.shopName,
                           profileImage: state.selectedShop?.shop.imageUrl,
-                          subtitle: state.selectedShop!.shop.shoptype,
+                          subtitle: state.selectedShop!.shop.shopType,
                           rating: state.selectedShop!.shop.ratingStars,
                           verified: state.selectedShop!.shop.voteNumber,
-                          distence: state.selectedShop!.distence,
+                          distance: state.selectedShop!.distance,
                         ),
 
                         const SizedBox(height: 12),
@@ -215,7 +215,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         child: ReviewShop(
                                           shop: state.selectedShop!.shop,
                                           distance:
-                                              state.selectedShop!.distence,
+                                              state.selectedShop!.distance,
                                           duration:
                                               state.selectedShop!.duration,
                                         ),
@@ -234,7 +234,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     state.selectedShop!.shop.phoneNumber,
                                   );
                                 },
-                                leadingicon: Icons.phone,
+                                leadingIcon: Icons.phone,
                                 text: AppLocalizations.of(context)!
                                     .callProvider,
                               ),

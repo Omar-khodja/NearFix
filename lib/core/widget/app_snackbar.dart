@@ -15,9 +15,12 @@ class AppSnackbar {
 
   static void showSuccess(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message ,
+      SnackBar(
+        content: Text(
+          message,
           style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
-         ), backgroundColor: Theme.of(context).colorScheme.tertiary,
+        ),
+        backgroundColor: Theme.of(context).colorScheme.tertiary,
       ),
     );
   }

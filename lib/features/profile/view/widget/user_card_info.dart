@@ -36,7 +36,6 @@ class UserCardInfo extends StatelessWidget {
             const SizedBox(height: 5),
           ],
         ),
-       
       ],
     );
   }

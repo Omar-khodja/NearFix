@@ -71,7 +71,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidFullName => 'Enter a valid name';
 
   @override
-  String get singOut => 'Sing Out';
+  String get signOut => 'Sign Out';
 
   @override
   String get chatScreen => 'Chat Screen';
@@ -118,13 +118,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get support => 'SUPPORT';
 
   @override
-  String get account => 'ACCOUNTE';
+  String get account => 'ACCOUNT';
 
   @override
   String get preferences => 'PREFERENCES';
 
   @override
-  String get helpeCenter => 'Helpe Center';
+  String get helpCenter => 'Help Center';
 
   @override
   String get privacyPolicy => 'Privacy Policy';
@@ -239,7 +239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat => 'Chat';
 
   @override
-  String get shope => 'Shope';
+  String get shop => 'Shop';
 
   @override
   String get profile => 'Profile';

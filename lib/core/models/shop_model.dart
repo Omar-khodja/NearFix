@@ -7,7 +7,7 @@ class ShopModel {
   final double latitude;
   final double longitude;
   final String? imageUrl;
-  final String shoptype;
+  final String shopType;
   final int voteNumber;
   final int ratingStars;
   final bool isOpen;
@@ -22,7 +22,7 @@ class ShopModel {
     required this.longitude,
     required this.imageUrl,
     required this.isOpen,
-    required this.shoptype,
+    required this.shopType,
     required this.ratingStars,
     required this.voteNumber,
   });
@@ -37,7 +37,7 @@ class ShopModel {
       latitude: (json['Latitude'] as num).toDouble(),
       longitude: (json['Longitude'] as num).toDouble(),
       imageUrl: json['ImageUrl'],
-      shoptype: json['ShopType'],
+      shopType: json['ShopType'],
       isOpen: json['IsOpen'],
       ratingStars: (json["RatingStars"] as num).toInt(),
       voteNumber: (json["VoteNumber"] as num).toInt(),
@@ -52,13 +52,14 @@ class ShopModel {
       "Latitude": latitude,
       "Longitude": longitude,
       "ImageUrl": imageUrl,
-      "ShopType": shoptype,
+      "ShopType": shopType,
       "IsOpen": isOpen,
       "RatingStars": ratingStars,
       "VoteNumber": voteNumber,
     };
   }
-   ShopModel copyWith({
+
+  ShopModel copyWith({
     String? id,
     String? ownerId,
     String? shopName,
@@ -67,7 +68,7 @@ class ShopModel {
     double? latitude,
     double? longitude,
     String? imageUrl,
-    String? shoptype,
+    String? shopType,
     int? voteNumber,
     int? ratingStars,
     bool? isOpen,
@@ -81,7 +82,7 @@ class ShopModel {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       imageUrl: imageUrl ?? this.imageUrl,
-      shoptype: shoptype ?? this.shoptype,
+      shopType: shopType ?? this.shopType,
       voteNumber: voteNumber ?? this.voteNumber,
       ratingStars: ratingStars ?? this.ratingStars,
       isOpen: isOpen ?? this.isOpen,

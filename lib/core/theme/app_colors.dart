@@ -11,16 +11,12 @@ class AppColorsDark {
 }
 
 class AppColorsLight {
-  static const Color primary = Color(
-    0xFF00C853,
-  );
-  static const Color secondary = Color(0xFF059669); 
-  static const Color tertiary = Color(0xFF0091EA); 
+  static const Color primary = Color(0xFF00C853);
+  static const Color secondary = Color(0xFF059669);
+  static const Color tertiary = Color(0xFF0091EA);
 
-  static const Color neutral = Color(0xFFF1F4F2); 
-  static const Color background = Color(
-    0xFFF8FAF9,
-  ); 
-  static const Color black = Colors.black; 
+  static const Color neutral = Color(0xFFF1F4F2);
+  static const Color background = Color(0xFFF8FAF9);
+  static const Color black = Colors.black;
   static const Color error = Color(0xFFD32F2F);
 }

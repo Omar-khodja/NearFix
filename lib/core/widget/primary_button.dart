@@ -5,13 +5,13 @@ class PrimaryButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     required this.text,
-    this.leadingicon,
-    this.tailingicon,
+    this.leadingIcon,
+    this.trailingicon,
   });
   final VoidCallback? onPressed;
   final String text;
-  final IconData? leadingicon;
-  final IconData? tailingicon;
+  final IconData? leadingIcon;
+  final IconData? trailingicon;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class PrimaryButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: .center,
             children: [
-              if (leadingicon != null) Icon(leadingicon, color: Colors.black),
+              if (leadingIcon != null) Icon(leadingIcon, color: Colors.black),
               const SizedBox(width: 8),
               Text(
                 text,
@@ -41,8 +41,8 @@ class PrimaryButton extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              if (tailingicon != null) const SizedBox(width: 8),
-              if (tailingicon != null) Icon(tailingicon, color: Colors.black),
+              if (trailingicon != null) const SizedBox(width: 8),
+              if (trailingicon != null) Icon(trailingicon, color: Colors.black),
             ],
           ),
         ),

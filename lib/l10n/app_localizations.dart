@@ -218,11 +218,11 @@ abstract class AppLocalizations {
   /// **'Enter a valid name'**
   String get invalidFullName;
 
-  /// No description provided for @singOut.
+  /// No description provided for @signOut.
   ///
   /// In en, this message translates to:
-  /// **'Sing Out'**
-  String get singOut;
+  /// **'Sign Out'**
+  String get signOut;
 
   /// No description provided for @chatScreen.
   ///
@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @account.
   ///
   /// In en, this message translates to:
-  /// **'ACCOUNTE'**
+  /// **'ACCOUNT'**
   String get account;
 
   /// No description provided for @preferences.
@@ -320,11 +320,11 @@ abstract class AppLocalizations {
   /// **'PREFERENCES'**
   String get preferences;
 
-  /// No description provided for @helpeCenter.
+  /// No description provided for @helpCenter.
   ///
   /// In en, this message translates to:
-  /// **'Helpe Center'**
-  String get helpeCenter;
+  /// **'Help Center'**
+  String get helpCenter;
 
   /// No description provided for @privacyPolicy.
   ///
@@ -548,11 +548,11 @@ abstract class AppLocalizations {
   /// **'Chat'**
   String get chat;
 
-  /// No description provided for @shope.
+  /// No description provided for @shop.
   ///
   /// In en, this message translates to:
-  /// **'Shope'**
-  String get shope;
+  /// **'Shop'**
+  String get shop;
 
   /// No description provided for @profile.
   ///

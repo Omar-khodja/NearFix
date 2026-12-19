@@ -1,10 +1,9 @@
 import 'package:dart_either/dart_either.dart';
 import 'package:fixnear/core/models/shop_model.dart';
-import 'package:fixnear/features/explore/model/routeInfo_model.dart';
+import 'package:fixnear/features/explore/model/route_info_model.dart';
 import 'package:geolocator/geolocator.dart';
 
 abstract class ExploreServiceDatasource {
-  new();
   Future<Either<String, Position>> getCurrentLocation();
   Future<Either<String, List<ShopModel>>> getNearShops();
   Future<Either<String, RouteInfoModel>> getDistance({
@@ -13,5 +12,5 @@ abstract class ExploreServiceDatasource {
     required double shopLng,
     required double shopLat,
   });
-    Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops);
+  Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops);
 }

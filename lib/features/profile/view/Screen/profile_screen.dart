@@ -1,14 +1,14 @@
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
-import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
-import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
+import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/models/user_model.dart';
-import 'package:fixnear/core/widget/custom_edite_text.dart';
+import 'package:fixnear/core/widget/custom_edit_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/core/widget/custom_expended_tail.dart';
-import 'package:fixnear/core/widget/custom_listtail_card.dart';
+import 'package:fixnear/core/widget/custom_expanded_tile.dart';
+import 'package:fixnear/core/widget/custom_list_tile_card.dart';
 import 'package:fixnear/core/widget/section_title_widget.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dart';
 import 'package:fixnear/features/profile/view/widget/user_card_info.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Navigator.of(context).pop();
   }
 
-  Future<void> showEditeProfile(BuildContext context, UserModel user) async {
+  Future<void> showEditProfile(BuildContext context, UserModel user) async {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -90,8 +90,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     const SizedBox(height: 32),
 
-                    CustomEditeText(
-                      conteoller: _nameController,
+                    CustomEditText(
+                      controller: _nameController,
                       text: user.fullName,
                       icon: Icons.person_2_outlined,
                       validator: (value) => nameValidator(value),
@@ -106,7 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: PrimaryButton(
                         onPressed: () => saveChanges(user),
                         text: AppLocalizations.of(context)!.saveChanges,
-                        tailingicon: Icons.add,
+                        trailingicon: Icons.add,
                       ),
                     ),
 
@@ -161,16 +161,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                               const SizedBox(height: 10),
 
-                              CustomListtailCard(
+                              CustomListTileCard(
                                 title: AppLocalizations.of(context)!
                                     .editProfile,
                                 leadingIcon: Icons.edit_outlined,
                                 trailingIcon: Icons.arrow_forward_ios,
                                 onTap: () =>
-                                    showEditeProfile(context, state.user),
+                                    showEditProfile(context, state.user),
                               ),
 
-                              CustomListtailCard(
+                              CustomListTileCard(
                                 title: AppLocalizations.of(context)!
                                     .phoneNumber,
                                 subtitle: state.user.phoneNumber,
@@ -203,16 +203,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Column(
                       children: [
-                        CustomExpendedTail(
+                        CustomExpandedTile(
                           title: AppLocalizations.of(context)!.settings,
                           leadingIcon: Icons.settings_outlined,
                           children: const [
-                            CustomListtailCard(
+                            CustomListTileCard(
                               title: 'Change Password',
                               leadingIcon: Icons.lock_outline,
                               trailingIcon: Icons.arrow_forward_ios,
                             ),
-                            CustomListtailCard(
+                            CustomListTileCard(
                               title: 'Notification Settings',
                               leadingIcon: Icons.notifications_outlined,
                               trailingIcon: Icons.arrow_forward_ios,
@@ -221,12 +221,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         BlocBuilder<ThemeCubit, ThemeMode>(
                           builder: (context, state) {
-                            return CustomExpendedTail(
+                            return CustomExpandedTile(
                               title: AppLocalizations.of(context)!.appearance,
                               leadingIcon: Icons.color_lens_outlined,
 
                               children: [
-                                CustomListtailCard(
+                                CustomListTileCard(
                                   onTap: () =>
                                       context.read<ThemeCubit>().toggleTheme(),
                                   title: AppLocalizations.of(context)!.darkMode,
@@ -235,7 +235,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       : null,
                                 ),
                                 const SizedBox(height: 10),
-                                CustomListtailCard(
+                                CustomListTileCard(
                                   onTap: () =>
                                       context.read<ThemeCubit>().toggleTheme(),
                                   title: AppLocalizations.of(context)!
@@ -249,11 +249,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           },
                         ),
                         BlocBuilder<LanguageCubit, Locale>(
-                          builder: (context, locale) => CustomExpendedTail(
+                          builder: (context, locale) => CustomExpandedTile(
                             title: AppLocalizations.of(context)!.language,
                             leadingIcon: Icons.translate_outlined,
                             children: [
-                              CustomListtailCard(
+                              CustomListTileCard(
                                 title: AppLocalizations.of(context)!.english,
                                 trailingIcon: locale == const Locale('en')
                                     ? Icons.check
@@ -265,7 +265,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 },
                               ),
                               const SizedBox(height: 10),
-                              CustomListtailCard(
+                              CustomListTileCard(
                                 title: AppLocalizations.of(context)!.arabic,
                                 trailingIcon: locale == const Locale('ar')
                                     ? Icons.check_outlined
@@ -293,13 +293,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Column(
                       children: [
-                        CustomListtailCard(
-                          title: AppLocalizations.of(context)!.helpeCenter,
+                        CustomListTileCard(
+                          title: AppLocalizations.of(context)!.helpCenter,
 
                           leadingIcon: Icons.question_mark_rounded,
                           trailingIcon: Icons.arrow_forward_ios_rounded,
                         ),
-                        CustomListtailCard(
+                        CustomListTileCard(
                           title: AppLocalizations.of(context)!.privacyPolicy,
                           trailingIcon: Icons.arrow_forward_ios_rounded,
 
@@ -314,11 +314,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 12),
           SecondaryButton(
-            text: AppLocalizations.of(context)!.singOut,
-            onPressed: () => context.read<AuthCubit>().singOut(),
-            tailingicon: Icons.logout,
+            text: AppLocalizations.of(context)!.signOut,
+            onPressed: () => context.read<AuthCubit>().signOut(),
+            trailingicon: Icons.logout,
             borderColor: Colors.redAccent,
-            tailingiconColor: Colors.redAccent,
+            trailingiconColor: Colors.redAccent,
             textColor: Colors.redAccent,
           ),
         ],

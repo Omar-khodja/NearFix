@@ -5,21 +5,21 @@ class SecondaryButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     required this.text,
-    this.leadingicon,
-    this.tailingicon,
-    this.leadingiconColor,
-    this.tailingiconColor,
+    this.leadingIcon,
+    this.trailingicon,
+    this.leadingIconColor,
+    this.trailingiconColor,
     this.borderColor,
     this.textColor,
-    this.backgroundColor
+    this.backgroundColor,
   });
   final VoidCallback? onPressed;
   final String text;
   final Color? textColor;
-  final IconData? leadingicon;
-  final IconData? tailingicon;
-  final Color? tailingiconColor;
-  final Color? leadingiconColor;
+  final IconData? leadingIcon;
+  final IconData? trailingicon;
+  final Color? trailingiconColor;
+  final Color? leadingIconColor;
   final Color? borderColor;
   final Color? backgroundColor;
   @override
@@ -46,11 +46,11 @@ class SecondaryButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: .center,
             children: [
-              if (leadingicon != null)
+              if (leadingIcon != null)
                 Icon(
-                  leadingicon,
+                  leadingIcon,
                   color:
-                      leadingiconColor ?? Theme.of(context).colorScheme.primary,
+                      leadingIconColor ?? Theme.of(context).colorScheme.primary,
                 ),
               const SizedBox(width: 8),
               Text(
@@ -61,12 +61,13 @@ class SecondaryButton extends StatelessWidget {
                   color: textColor ?? Theme.of(context).colorScheme.onSurface,
                 ),
               ),
-              if (tailingicon != null) const SizedBox(width: 8),
-              if (tailingicon != null)
+              if (trailingicon != null) const SizedBox(width: 8),
+              if (trailingicon != null)
                 Icon(
-                  tailingicon,
+                  trailingicon,
                   color:
-                      tailingiconColor ?? Theme.of(context).colorScheme.primary,
+                      trailingiconColor ??
+                      Theme.of(context).colorScheme.primary,
                 ),
             ],
           ),

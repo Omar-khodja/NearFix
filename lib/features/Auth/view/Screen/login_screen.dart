@@ -1,13 +1,14 @@
-import 'package:fixnear/core/widget/custom_edite_text.dart';
+import 'package:fixnear/core/widget/custom_edit_text.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
+
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatefulWidget {
-  const new({super.key});
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -30,13 +31,16 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _onCreateAccountepress() {
+  void _onCreateAccountpress() {
     context.read<AuthCubit>().createScreen();
   }
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      context.read<AuthCubit>().sentOtp(phoneNumber:  phoneController.text,isSingUp: true );
+      context.read<AuthCubit>().sendOTP(
+        phoneNumber: phoneController.text,
+        isSignUp: true,
+      );
     }
   }
 
@@ -67,7 +71,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.black,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -80,8 +83,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
-                        "assets/logo.png",
-                        height: height * 0.1,
+                        "assets/logo/logo.png",
+                        height: height * 0.2,
                       ),
                     ),
                   ),
@@ -119,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: SecondaryButton(
                           textColor: Theme.of(context).colorScheme.onSurface,
                           borderColor: Theme.of(context).colorScheme.onSurface,
-                          onPressed: _onCreateAccountepress,
+                          onPressed: _onCreateAccountpress,
                           text: AppLocalizations.of(context)!.createAccount,
                         ),
                       ),
@@ -157,8 +160,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 8),
 
-                          CustomEditeText(
-                            conteoller: phoneController,
+                          CustomEditText(
+                            controller: phoneController,
                             text: "0123 456 7890",
                             icon: Icons.phone_outlined,
                             textInputType: .number,
@@ -171,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               Expanded(
                                 child: PrimaryButton(
                                   onPressed: _submit,
-                                  tailingicon: Icons.login,
+                                  trailingicon: Icons.login,
                                   text: AppLocalizations.of(context)!.signIn,
                                 ),
                               ),

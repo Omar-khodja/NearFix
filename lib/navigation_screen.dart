@@ -1,12 +1,12 @@
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
-import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/di/service_locator.dart';
-import 'package:fixnear/features/chat/view/Screen/chat_screen.dart';
-import 'package:fixnear/features/explore/controler/explore_cubit.dart';
-import 'package:fixnear/features/explore/view/Screen/explore_screen.dart';
-import 'package:fixnear/features/profile/view/Screen/profile_screen.dart';
-import 'package:fixnear/features/shope/controler/Menu_cubit/menu_cubit.dart';
-import 'package:fixnear/features/shope/view/Screen/shope_screen.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
+import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dart';
+import 'package:fixnear/features/explore/controller/explore_cubit.dart';
+import 'package:fixnear/features/chat/view/screen/chat_screen.dart';
+import 'package:fixnear/features/explore/view/screen/explore_screen.dart';
+import 'package:fixnear/features/profile/view/screen/profile_screen.dart';
+import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
+import 'package:fixnear/features/shop/view/screen/shop_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
@@ -21,8 +21,8 @@ class NavigationScreen extends StatefulWidget {
 class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
   int drawerIndex = 0;
-  late  List<String> providerTitles;
-  late  List<String> customerTitles;
+  late List<String> providerTitles;
+  late List<String> customerTitles;
 
   final List<Widget> providerScreens = [
     MultiBlocProvider(
@@ -33,7 +33,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     const ChatScreen(),
     BlocProvider(
       create: (context) => sl<MenuCubit>(),
-      child: const ShopeScreen(),
+      child: const ShopScreen(),
     ),
     const ProfileScreen(),
   ];
@@ -46,14 +46,14 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
     const ProfileScreen(),
   ];
-@override
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
     providerTitles = [
       AppLocalizations.of(context)!.explore,
       AppLocalizations.of(context)!.chat,
-      AppLocalizations.of(context)!.shope,
+      AppLocalizations.of(context)!.shop,
       AppLocalizations.of(context)!.profile,
     ];
 
@@ -99,7 +99,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                 if (state.user.userType != "customer")
                   BottomNavigationBarItem(
                     icon: const Icon(Icons.store),
-                    label: AppLocalizations.of(context)!.shope,
+                    label: AppLocalizations.of(context)!.shop,
                   ),
 
                 BottomNavigationBarItem(
