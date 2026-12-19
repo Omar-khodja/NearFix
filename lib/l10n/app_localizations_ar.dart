@@ -264,4 +264,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oTPCode => 'رمز التأكيد';
+
+  @override
+  String get nameIsRequired => 'يرجى إدخال اسم ';
 }

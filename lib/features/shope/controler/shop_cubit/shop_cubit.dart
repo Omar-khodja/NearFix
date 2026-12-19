@@ -94,10 +94,8 @@ class ShopCubit extends Cubit<ShopState> {
   }
 
   Future<void> syncTracking() async {
-    await Future.delayed(const Duration(seconds: 10));
     final current = state;
     if (current is! ShopData) return;
-    if (current.shop.isOpen == false) return;
 
     final shouldTrack =
         current.shop.shoptype == "Mobile" && current.shop.isOpen;

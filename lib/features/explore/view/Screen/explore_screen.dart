@@ -68,6 +68,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  bool _hasMovedToUserLocation = false;
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ExploreCubit, ExploreCubitState>(
@@ -84,19 +86,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
           final currentLocation = state.currentLocation;
 
           showShops(state.shops);
-
-          await _mapboxMap?.flyTo(
-            CameraOptions(
-              center: Point(
-                coordinates: Position(
-                  currentLocation.longitude,
-                  currentLocation.latitude,
+          if (!_hasMovedToUserLocation) {
+            _hasMovedToUserLocation = true;
+            await _mapboxMap?.flyTo(
+              CameraOptions(
+                center: Point(
+                  coordinates: Position(
+                    currentLocation.longitude,
+                    currentLocation.latitude,
+                  ),
                 ),
+                zoom: 12,
               ),
-              zoom: 15,
-            ),
-            MapAnimationOptions(duration: 1000),
-          );
+              MapAnimationOptions(duration: 1000),
+            );
+          }
         }
       },
       builder: (context, state) => Stack(

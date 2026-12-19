@@ -111,7 +111,6 @@ class ShopeService implements ShopeServiceDatasource {
     try {
       final usrId = auth.currentUser?.uid;
       final shop = await firebaseFirestore.collection("Shops").doc(usrId).get();
-      AppLogger.w(shop.data().toString());
       return Right(ShopModel.fromJson(shop.data()!, shop.id));
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
@@ -182,7 +181,6 @@ class ShopeService implements ShopeServiceDatasource {
     void Function(Position position)? onUpdate,
     void Function(String error)? onError,
   }) async {
-    AppLogger.w("im traking");
     try {
       final userId = auth.currentUser!.uid;
       final shopRef = firebaseFirestore.collection("Shops").doc(userId);

@@ -101,7 +101,8 @@
 
   "verifyPhoneNumber": "تأكيد رقم الهاتف",
   "verify": "تأكيد",
-  "oTPCode": "رمز التأكيد"
+  "oTPCode": "رمز التأكيد",
+  "nameIsRequired": "يرجى إدخال اسم "
 
 
 }

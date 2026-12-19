@@ -265,4 +265,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oTPCode => 'OTP Code';
+
+  @override
+  String get nameIsRequired => 'Name is required';
 }

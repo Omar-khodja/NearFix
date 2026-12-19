@@ -106,6 +106,7 @@
 
   "verifyPhoneNumber":"Verify Phone Number",
   "verify":"Verify",
-  "oTPCode":"OTP Code"
+  "oTPCode":"OTP Code",
+  "nameIsRequired":"Name is required"
 
 }

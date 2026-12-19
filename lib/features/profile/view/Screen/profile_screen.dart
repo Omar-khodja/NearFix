@@ -2,6 +2,9 @@ import 'package:fixnear/core/controler/auth%20cubit/auth_cubit.dart';
 import 'package:fixnear/core/controler/auth%20cubit/auth_cubit_state.dart';
 import 'package:fixnear/core/controler/language%20cubit/language_cubit.dart';
 import 'package:fixnear/core/controler/theme%20cubit/theme_cubit.dart';
+import 'package:fixnear/core/models/user_model.dart';
+import 'package:fixnear/core/widget/custom_edite_text.dart';
+import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/core/widget/custom_expended_tail.dart';
 import 'package:fixnear/core/widget/custom_listtail_card.dart';
@@ -20,6 +23,113 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  final TextEditingController _nameController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  String? nameValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppLocalizations.of(context)!.nameIsRequired;
+    }
+
+    return null;
+  }
+
+  void saveChanges(UserModel user) {
+    if (_formKey.currentState!.validate()) {
+      context.read<AuthCubit>().saveChanges(
+        user.copyWith(fullName: _nameController.text),
+      );
+    }
+    Navigator.of(context).pop();
+  }
+
+  Future<void> showEditeProfile(BuildContext context, UserModel user) async {
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      sheetAnimationStyle: const AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 300),
+      ),
+      builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 12,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+            ),
+            child: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.outline
+                            .withValues(alpha: .3),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    Text(
+                      AppLocalizations.of(context)!.editProfile,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    CustomEditeText(
+                      conteoller: _nameController,
+                      text: user.fullName,
+                      icon: Icons.person_2_outlined,
+                      validator: (value) => nameValidator(value),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const SizedBox(height: 32),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        onPressed: () => saveChanges(user),
+                        text: AppLocalizations.of(context)!.saveChanges,
+                        tailingicon: Icons.add,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: SecondaryButton(
+                        borderColor: Colors.transparent,
+                        onPressed: () => Navigator.of(context).pop(),
+                        text: AppLocalizations.of(context)!.cancel,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -38,39 +148,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       borderRadius: BorderRadius.circular(12),
                       color: Theme.of(context).colorScheme.surfaceContainer,
                     ),
-                    child: Column(
-                      children: [
-                        BlocBuilder<AuthCubit, AuthCubitState>(
-                          builder: (context, state) {
-                            if (state is AuthenticatedState) {
-                              return UserCardInfo(
+                    child: BlocBuilder<AuthCubit, AuthCubitState>(
+                      builder: (context, state) {
+                        if (state is AuthenticatedState) {
+                          return Column(
+                            children: [
+                              UserCardInfo(
                                 name: state.user.fullName,
                                 profileImage: state.user.profileUrl,
                                 subtitle: state.user.userType,
-                              );
-                            }
-                            return const Skeletonizer(
-                              child: UserCardInfo(
-                                name: "fullName",
-                                profileImage: null,
-                                subtitle: "userType",
                               ),
-                            );
-                          },
-                        ),
-                        const SizedBox(height: 10),
 
-                        CustomListtailCard(
-                          title: AppLocalizations.of(context)!.editProfile,
-                          leadingIcon: Icons.edit_outlined,
-                          trailingIcon: Icons.arrow_forward_ios,
-                        ),
-                        CustomListtailCard(
-                          title: AppLocalizations.of(context)!.phoneNumber,
-                          subtitle: '+213 557982512',
-                          leadingIcon: Icons.phone_outlined,
-                        ),
-                      ],
+                              const SizedBox(height: 10),
+
+                              CustomListtailCard(
+                                title: AppLocalizations.of(context)!
+                                    .editProfile,
+                                leadingIcon: Icons.edit_outlined,
+                                trailingIcon: Icons.arrow_forward_ios,
+                                onTap: () =>
+                                    showEditeProfile(context, state.user),
+                              ),
+
+                              CustomListtailCard(
+                                title: AppLocalizations.of(context)!
+                                    .phoneNumber,
+                                subtitle: state.user.phoneNumber,
+                                leadingIcon: Icons.phone_outlined,
+                              ),
+                            ],
+                          );
+                        }
+
+                        return const Skeletonizer(
+                          child: UserCardInfo(
+                            name: "fullName",
+                            profileImage: null,
+                            subtitle: "userType",
+                          ),
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -176,7 +293,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Column(
                       children: [
-                    
                         CustomListtailCard(
                           title: AppLocalizations.of(context)!.helpeCenter,
 

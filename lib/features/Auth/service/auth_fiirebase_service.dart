@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -11,10 +12,12 @@ class AuthFirebaseService {
     required this.firebaseAuthInstance,
     required this.firestoreInstance,
     required this.errorHandler,
+    required this.storage,
   });
   final FirebaseAuth firebaseAuthInstance;
   final FirebaseFirestore firestoreInstance;
   final FirebaseErrorHandler errorHandler;
+  final FirebaseStorage storage;
 
   Future<Either<String, UserModel>> featchUserData(String userId) async {
     try {
@@ -22,14 +25,8 @@ class AuthFirebaseService {
           .collection("users")
           .doc(userId)
           .get();
-      return Right(
-        UserModel(
-          uid: userId,
-          fullName: userDoc['FullName'],
-          phoneNumber: userDoc['PhoneNumber'],
-          userType: userDoc["UserType"],
-        ),
-      );
+      final doc = userDoc.data();
+      return Right(UserModel.fromJson(doc!, userDoc.id));
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
     }
@@ -42,6 +39,12 @@ class AuthFirebaseService {
     String otpCode,
     String verificationId,
   ) async {
+    final user = UserModel(
+      fullName: fullName,
+      phoneNumber: phoneNumber,
+      userType: usertype,
+      profileUrl: "",
+    );
     try {
       final credential = PhoneAuthProvider.credential(
         verificationId: verificationId,
@@ -54,12 +57,7 @@ class AuthFirebaseService {
       await firestoreInstance
           .collection('users')
           .doc(userCredential.user!.uid)
-          .set({
-            "Id": userCredential.user!.uid,
-            'FullName': fullName,
-            'PhoneNumber': phoneNumber,
-            "UserType": usertype,
-          });
+          .set(user.toJson());
       if (usertype == UserType.provider.name) {
         await _createShop(userCredential.user!.uid, phoneNumber, fullName);
       }
@@ -101,7 +99,7 @@ class AuthFirebaseService {
   }
 
   Future<Either<String, UserModel>> singIn(
-     String verificationId,
+    String verificationId,
     String otpCode,
   ) async {
     try {
@@ -119,14 +117,7 @@ class AuthFirebaseService {
           .doc(userCredential.user!.uid)
           .get();
 
-      return Right(
-        UserModel(
-          uid: userCredential.user!.uid,
-          fullName: userDoc['FullName'],
-          phoneNumber: userDoc['PhoneNumber'],
-          userType: userDoc['UserType'],
-        ),
-      );
+      return Right(UserModel.fromJson(userDoc.data()!, userDoc.id));
     } catch (e) {
       return Left(errorHandler.handleExeptions(e));
     }
@@ -165,5 +156,18 @@ class AuthFirebaseService {
       return '+213${phoneNumber.substring(1)}';
     }
     return '+213$phoneNumber';
+  }
+
+  Future<Either<String, void>> saveChanges(UserModel user) async {
+    try {
+      final userId = firebaseAuthInstance.currentUser!.uid;
+
+      firestoreInstance.collection("users").doc(userId).update({
+        "FullName": user.fullName,
+      });
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExeptions(e));
+    }
   }
 }
