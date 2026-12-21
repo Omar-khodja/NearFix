@@ -72,16 +72,27 @@ class ExploreService implements ExploreServiceDatasource {
   }
 
   @override
-  Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops) {
+  Either<String, Stream<List<ShopModel>>> trackShopMobileRepair(
+    List<ShopModel> shops,
+  ) {
     final shopsId = shops.map((e) => e.id).toList();
-    return firestoreInstance
-        .collection("Shops")
-        .where(FieldPath.documentId, whereIn: shopsId)
-        .snapshots()
-        .map((snaoShot) {
-          return snaoShot.docs
-              .map((doc) => ShopModel.fromJson(doc.data(), doc.id))
-              .toList();
-        });
+    if (shopsId.isEmpty) {
+      return Right(Stream.value([]));
+    }
+    try {
+      return Right(
+        firestoreInstance
+            .collection("Shops")
+            .where(FieldPath.documentId, whereIn: shopsId)
+            .snapshots()
+            .map((snaoShot) {
+              return snaoShot.docs
+                  .map((doc) => ShopModel.fromJson(doc.data(), doc.id))
+                  .toList();
+            }),
+      );
+    } catch (e) {
+      return Left(errorHandler.handleExceptions(e));
+    }
   }
 }

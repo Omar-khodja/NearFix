@@ -12,5 +12,5 @@ abstract class ExploreServiceDatasource {
     required double shopLng,
     required double shopLat,
   });
-  Stream<List<ShopModel>> trackShopMobileRepair(List<ShopModel> shops);
+  Either< String,Stream<List<ShopModel>>> trackShopMobileRepair(List<ShopModel> shops);
 }

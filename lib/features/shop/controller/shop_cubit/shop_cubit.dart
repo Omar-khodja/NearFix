@@ -108,7 +108,7 @@ class ShopCubit extends Cubit<ShopState> {
     }
 
     final result = await service.startLiveLocation(
-      onError: (e) => AppLogger.w(e),
+      onError: (e) => AppLogger.e(e),
     );
     result.fold(
       ifLeft: (error) {

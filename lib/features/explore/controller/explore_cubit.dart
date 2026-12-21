@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fixnear/core/error/firebase_error_handler.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
@@ -13,10 +14,14 @@ import 'package:toastification/toastification.dart';
 class ExploreCubit extends Cubit<ExploreCubitState> {
   final ExploreServiceDatasource exploreService;
   final PhoneService phoneService;
+  final FirebaseErrorHandler errorHandler;
   StreamSubscription<List<ShopModel>>? _subscription;
 
-  ExploreCubit({required this.exploreService, required this.phoneService})
-    : super(const ExploreInitial());
+  ExploreCubit({
+    required this.exploreService,
+    required this.phoneService,
+    required this.errorHandler,
+  }) : super(const ExploreInitial());
   Future<void> getCurrentLocation() async {
     final result = await exploreService.getCurrentLocation();
     result.fold(
@@ -49,23 +54,53 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
     );
   }
 
-  void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
+void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
     _subscription?.cancel();
-    final currentstate = (state as ExploreHaveLocationsState);
-    final fixShop = nearbyShops
-        .where((element) => element.shopType == "Shop")
+    _subscription = null;
+
+    final fixedShops = nearbyShops
+        .where((shop) => shop.shopType == "Shop")
         .toList();
-    final mobile = nearbyShops
-        .where((element) => element.shopType == "Mobile")
+
+    final mobileShops = nearbyShops
+        .where((shop) => shop.shopType == "Mobile")
         .toList();
-    _subscription = exploreService
-        .trackShopMobileRepair(mobile)
-        .listen(
-          (mobileShops) {
-            emit(currentstate.copyWith(shops: [...mobileShops, ...fixShop]));
+
+    exploreService
+        .trackShopMobileRepair(mobileShops)
+        .fold(
+          ifLeft: (message) {
+            Toastification().show(
+              title: Text(message),
+              type: ToastificationType.error,
+            );
           },
-          onError: (error) {
-            Toastification().show(title: Text(error), type: .error);
+          ifRight: (stream) {
+            _subscription = stream.listen(
+              (updatedMobileShops) {
+                if (isClosed) return;
+
+                final currentState = state;
+
+                if (currentState is! ExploreHaveLocationsState) return;
+
+                emit(
+                  currentState.copyWith(
+                    shops: [...fixedShops, ...updatedMobileShops],
+                  ),
+                );
+              },
+              onError: (Object error) {
+                if (isClosed) return;
+
+                final message = errorHandler.handleExceptions(error);
+
+                Toastification().show(
+                  title: Text(message),
+                  type: ToastificationType.error,
+                );
+              },
+            );
           },
         );
   }

@@ -23,6 +23,7 @@ void initExploreFeature(GetIt sl) async {
     () => ExploreCubit(
       exploreService: sl<ExploreServiceDatasource>(),
       phoneService: sl<PhoneService>(),
+      errorHandler: sl<FirebaseErrorHandler>(),
     ),
   );
 }
