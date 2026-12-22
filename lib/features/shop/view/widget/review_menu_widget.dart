@@ -40,6 +40,7 @@ class ReviewMenuWidget extends StatelessWidget {
                   .where((item) => item.category == category)
                   .map(
                     (item) => CustomListTileCard(
+                      backgroundColor: Theme.of(context).colorScheme.surface,
                       title: item.modelName,
                       subtitle: '${item.price} DA',
                       subtitileColor: Theme.of(context).colorScheme.primary,

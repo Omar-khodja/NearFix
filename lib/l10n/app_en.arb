@@ -107,6 +107,8 @@
   "verifyPhoneNumber":"Verify Phone Number",
   "verify":"Verify",
   "oTPCode":"OTP Code",
-  "nameIsRequired":"Name is required"
-
+  "nameIsRequired":"Name is required",
+  "notification":"Notification",
+  "received":"Received", 
+  "sendRequest":"Send Request"
 }

@@ -268,4 +268,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'Name is required';
+
+  @override
+  String get notification => 'Notification';
+
+  @override
+  String get received => 'Received';
+
+  @override
+  String get sendRequest => 'Send Request';
 }

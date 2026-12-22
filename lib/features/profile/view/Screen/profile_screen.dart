@@ -162,6 +162,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SizedBox(height: 10),
 
                               CustomListTileCard(
+                             
                                 title: AppLocalizations.of(context)!
                                     .editProfile,
                                 leadingIcon: Icons.edit_outlined,
@@ -171,6 +172,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
 
                               CustomListTileCard(
+                          
                                 title: AppLocalizations.of(context)!
                                     .phoneNumber,
                                 subtitle: state.user.phoneNumber,
@@ -206,6 +208,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         CustomExpandedTile(
                           title: AppLocalizations.of(context)!.settings,
                           leadingIcon: Icons.settings_outlined,
+                          backgroundColor: Theme.of(context).colorScheme.surface,
+                  
                           children: const [
                             CustomListTileCard(
                               title: 'Change Password',
@@ -222,11 +226,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         BlocBuilder<ThemeCubit, ThemeMode>(
                           builder: (context, state) {
                             return CustomExpandedTile(
+                                                        backgroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .surface,
+
                               title: AppLocalizations.of(context)!.appearance,
                               leadingIcon: Icons.color_lens_outlined,
 
                               children: [
                                 CustomListTileCard(
+                                  
                                   onTap: () =>
                                       context.read<ThemeCubit>().toggleTheme(),
                                   title: AppLocalizations.of(context)!.darkMode,
@@ -250,6 +259,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         BlocBuilder<LanguageCubit, Locale>(
                           builder: (context, locale) => CustomExpandedTile(
+                                                      backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .surface,
+
                             title: AppLocalizations.of(context)!.language,
                             leadingIcon: Icons.translate_outlined,
                             children: [
@@ -294,12 +307,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       children: [
                         CustomListTileCard(
+               
                           title: AppLocalizations.of(context)!.helpCenter,
 
                           leadingIcon: Icons.question_mark_rounded,
                           trailingIcon: Icons.arrow_forward_ios_rounded,
                         ),
                         CustomListTileCard(
+                        
                           title: AppLocalizations.of(context)!.privacyPolicy,
                           trailingIcon: Icons.arrow_forward_ios_rounded,
 

@@ -279,6 +279,9 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                               ),
                             ],
                             child: CustomListTileCard(
+                              backgroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .surface,
                               title: item.modelName,
                               subtitle: '${item.price} DA',
                               subtitileColor: Theme.of(context)

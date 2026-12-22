@@ -243,7 +243,7 @@ class _ShopScreenState extends State<ShopScreen> {
         child: ListView(
           children: [
             Container(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
                 color: Theme.of(context).colorScheme.surfaceContainer,
@@ -275,6 +275,7 @@ class _ShopScreenState extends State<ShopScreen> {
                           title: AppLocalizations.of(context)!.shopAddress,
                           subtitle: state.shop.address,
                           smalTitle: true,
+                   
                         ),
                         const SizedBox(height: 8),
                         CustomListTileCard(
@@ -282,6 +283,7 @@ class _ShopScreenState extends State<ShopScreen> {
                           title: AppLocalizations.of(context)!.phoneNumber,
                           subtitle: state.shop.phoneNumber,
                           smalTitle: true,
+                 
                         ),
                         const SizedBox(height: 8),
 

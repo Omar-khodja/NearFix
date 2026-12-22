@@ -267,4 +267,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'يرجى إدخال اسم ';
+
+  @override
+  String get notification => 'الإشعارات';
+
+  @override
+  String get received => 'تم الاستلام';
+
+  @override
+  String get sendRequest => 'إرسال الطلب';
 }

@@ -1,18 +1,12 @@
 import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/models/shop_model.dart';
-import 'package:fixnear/core/widget/primary_button.dart';
-import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
-import 'package:fixnear/features/shop/view/screen/review_shop.dart';
-import 'package:fixnear/features/explore/view/widget/explore_shop_card.dart';
-import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
-import 'package:fixnear/l10n/app_localizations.dart';
+import 'package:fixnear/features/explore/view/widget/explore_provider_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
-import 'package:fixnear/core/di/service_locator.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -173,77 +167,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const SizedBox(height: 5),
                 if (state is ExploreHaveLocationsState &&
                     state.selectedShop != null)
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: .center,
-                      crossAxisAlignment: .end,
-                      children: [
-                        ExploreShopCard(
-                          name: state.selectedShop!.shop.shopName,
-                          profileImage: state.selectedShop?.shop.imageUrl,
-                          subtitle: state.selectedShop!.shop.shopType,
-                          rating: state.selectedShop!.shop.ratingStars,
-                          verified: state.selectedShop!.shop.voteNumber,
-                          distance: state.selectedShop!.distance,
-                        ),
-
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: .spaceBetween,
-                          children: [
-                            Expanded(
-                              child: SecondaryButton(
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (context) => MultiBlocProvider(
-                                        providers: [
-                                          BlocProvider(
-                                            create: (context) =>
-                                                sl<MenuCubit>(),
-                                          ),
-                                          BlocProvider(
-                                            create: (context) =>
-                                                sl<ExploreCubit>(),
-                                          ),
-                                        ],
-                                        child: ReviewShop(
-                                          shop: state.selectedShop!.shop,
-                                          distance:
-                                              state.selectedShop!.distance,
-                                          duration:
-                                              state.selectedShop!.duration,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                text: AppLocalizations.of(context)!.reviewShop,
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            Expanded(
-                              child: PrimaryButton(
-                                onPressed: () {
-                                  context.read<ExploreCubit>().callPhone(
-                                    state.selectedShop!.shop.phoneNumber,
-                                  );
-                                },
-                                leadingIcon: Icons.phone,
-                                text: AppLocalizations.of(context)!
-                                    .callProvider,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
+                  ExploreProviderCard(selectedShop: state.selectedShop!,currentLocation: state.currentLocation,),
               ],
             ),
           ),

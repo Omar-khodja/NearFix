@@ -4,6 +4,7 @@ import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dar
 import 'package:fixnear/features/explore/controller/explore_cubit.dart';
 import 'package:fixnear/features/chat/view/screen/chat_screen.dart';
 import 'package:fixnear/features/explore/view/screen/explore_screen.dart';
+import 'package:fixnear/features/notification/view/screen/notification_screen.dart';
 import 'package:fixnear/features/profile/view/screen/profile_screen.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shop/view/screen/shop_screen.dart';
@@ -31,6 +32,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     ),
 
     const ChatScreen(),
+    const NotificationScreen(),
     BlocProvider(
       create: (context) => sl<MenuCubit>(),
       child: const ShopScreen(),
@@ -43,7 +45,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
       child: const ExploreScreen(),
     ),
     const ChatScreen(),
-
+const NotificationScreen(),
     const ProfileScreen(),
   ];
   @override
@@ -53,6 +55,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     providerTitles = [
       AppLocalizations.of(context)!.explore,
       AppLocalizations.of(context)!.chat,
+      AppLocalizations.of(context)!.notification,
       AppLocalizations.of(context)!.shop,
       AppLocalizations.of(context)!.profile,
     ];
@@ -60,6 +63,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     customerTitles = [
       AppLocalizations.of(context)!.explore,
       AppLocalizations.of(context)!.chat,
+      AppLocalizations.of(context)!.notification,
       AppLocalizations.of(context)!.profile,
     ];
   }
@@ -96,6 +100,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
                   icon: const Icon(Icons.chat),
                   label: AppLocalizations.of(context)!.chat,
                 ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.notifications_outlined),
+                  label: AppLocalizations.of(context)!.notification,
+                ),
                 if (state.user.userType != "customer")
                   BottomNavigationBarItem(
                     icon: const Icon(Icons.store),
@@ -109,7 +117,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
               ],
               elevation: 4,
               selectedItemColor: Theme.of(context).colorScheme.primary,
-              unselectedItemColor: Theme.of(context).colorScheme.tertiary,
+              unselectedItemColor: Theme.of(context).colorScheme.outline,
             ),
           );
         }

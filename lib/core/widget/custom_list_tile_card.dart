@@ -10,6 +10,7 @@ class CustomListTileCard extends StatelessWidget {
     this.trailingIcon,
     this.subtitileColor,
     this.smalTitle = false,
+    this.backgroundColor
   });
   final String title;
   final String? subtitle;
@@ -18,10 +19,11 @@ class CustomListTileCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Color? subtitileColor;
   final bool smalTitle;
-
+  final Color? backgroundColor;
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: backgroundColor ?? Theme.of(context).colorScheme.surface,
       child: ListTile(
         onTap: onTap,
         leading: leadingIcon != null

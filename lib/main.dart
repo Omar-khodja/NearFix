@@ -3,7 +3,7 @@ import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
 import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 
 import 'package:fixnear/core/di/service_locator.dart';
-import 'package:fixnear/core/theme/app_theme.dart';
+import 'package:fixnear/core/util/app_theme.dart';
 import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
 import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dart';
 

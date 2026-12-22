@@ -6,6 +6,7 @@ import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
 import 'package:fixnear/features/explore/model/selected_shop_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
+import 'package:fixnear/features/notification/model/notification_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
@@ -54,7 +55,7 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
     );
   }
 
-void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
+  void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
     _subscription?.cancel();
     _subscription = null;
 
@@ -126,8 +127,8 @@ void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
       ifRight: (value) {
         if (state is ExploreHaveLocationsState) {
           final current = state as ExploreHaveLocationsState;
-          final distance = distanceConvertor(value.distanceMeters);
-          final duration = timeConvertor(value.durationSeconds);
+          final distance = _distanceConvertor(value.distanceMeters);
+          final duration = _timeConvertor(value.durationSeconds);
           emit(
             current.copyWith(
               selectedShop: SelectedShopModel(
@@ -142,7 +143,7 @@ void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
     );
   }
 
-  String distanceConvertor(double distance) {
+  String _distanceConvertor(double distance) {
     if (distance < 1000) return "$distance m";
 
     final km = distance / 1000;
@@ -150,7 +151,7 @@ void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
     return "${km.toStringAsFixed(1)} Km";
   }
 
-  String timeConvertor(double time) {
+  String _timeConvertor(double time) {
     final min = time / 60;
     if (min < 60) return "${min.toStringAsFixed(0)} min";
 
@@ -190,5 +191,21 @@ void _listenToNearbyMobileShops(List<ShopModel> nearbyShops) {
 
       return distanceInMeters <= 10000; // 10 km
     }).toList();
+  }
+
+  Future<void> sendRequest(String shopId, NotificationModel user) async {
+    final response = await exploreService.sendReservationResquest(shopId, user);
+    response.fold(
+      ifLeft: (value) =>
+          Toastification().show(title: Text(value), type: .warning),
+      ifRight: (value) {
+        final currentstate = (state as ExploreHaveLocationsState);
+        emit(
+          currentstate.copyWith(
+            selectedShop: currentstate.selectedShop?.copyWith(state: true),
+          ),
+        );
+      },
+    );
   }
 }

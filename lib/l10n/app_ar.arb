@@ -102,7 +102,11 @@
   "verifyPhoneNumber": "تأكيد رقم الهاتف",
   "verify": "تأكيد",
   "oTPCode": "رمز التأكيد",
-  "nameIsRequired": "يرجى إدخال اسم "
+  "nameIsRequired": "يرجى إدخال اسم ",
+  "notification": "الإشعارات",
+  "received": "تم الاستلام",
+ "sendRequest": "إرسال الطلب"
+
 
 
 }
