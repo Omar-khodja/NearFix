@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:dio/dio.dart';
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/explore/model/route_info_model.dart';
@@ -21,7 +21,7 @@ class ExploreService implements ExploreServiceDatasource {
   });
   final Dio dio;
   final FirebaseFirestore firestoreInstance;
-  final FirebaseErrorHandler errorHandler;
+  final ErrorHandlerService errorHandler;
   final LocationService locations;
 
   @override

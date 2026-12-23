@@ -2,8 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/error/exceptions.dart';
 
-class FirebaseErrorHandler {
-  const FirebaseErrorHandler();
+class ErrorHandlerService {
+  const ErrorHandlerService();
   String handleExceptions(Object error) {
     switch (error) {
       case FirebaseException():

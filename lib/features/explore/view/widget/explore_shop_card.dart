@@ -28,9 +28,21 @@ class ExploreShopCard extends StatelessWidget {
         CircleAvatar(
           radius: 30,
 
-          backgroundColor: Theme.of(context).colorScheme.surface,
+          backgroundColor: Theme.of(context).colorScheme.secondary,
           backgroundImage: profileImage != null && profileImage != ""
               ? NetworkImage(profileImage!)
+              : null,
+          child: profileImage == null || profileImage!.isEmpty
+              ? Text(
+                  name
+                      .trim()
+                      .substring(0, name.trim().length >= 2 ? 2 : 1)
+                      .toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                  ),
+                )
               : null,
         ),
         const SizedBox(width: 10),

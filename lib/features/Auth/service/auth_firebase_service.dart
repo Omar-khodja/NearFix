@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -16,7 +16,7 @@ class AuthFirebaseService {
   });
   final FirebaseAuth firebaseAuthInstance;
   final FirebaseFirestore firestoreInstance;
-  final FirebaseErrorHandler errorHandler;
+  final ErrorHandlerService errorHandler;
   final FirebaseStorage storage;
 
   Future<Either<String, UserModel>> fetchUserData(String userId) async {

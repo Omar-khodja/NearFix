@@ -6,7 +6,7 @@ import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
 import 'package:fixnear/core/di/init_explore_feature.dart';
 import 'package:fixnear/core/di/init_shop_feature.dart';
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/service/local_storage_service.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:geocoding/geocoding.dart';
@@ -21,8 +21,8 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
   sl.registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance);
 
-  sl.registerLazySingleton<FirebaseErrorHandler>(
-    () => const FirebaseErrorHandler(),
+  sl.registerLazySingleton<ErrorHandlerService>(
+    () => const ErrorHandlerService(),
   );
   sl.registerLazySingleton<SharedPreferencesAsync>(
     () => SharedPreferencesAsync(),

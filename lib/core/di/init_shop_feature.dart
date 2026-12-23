@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
@@ -14,7 +14,7 @@ void initShopFeature(GetIt sl) async {
   sl.registerLazySingleton<ShopServiceDatasource>(
     () => ShopService(
       location: sl<LocationService>(),
-      errorHandler: sl<FirebaseErrorHandler>(),
+      errorHandler: sl<ErrorHandlerService>(),
       firebaseFirestore: sl<FirebaseFirestore>(),
       auth: sl<FirebaseAuth>(),
       storage: sl<FirebaseStorage>(),

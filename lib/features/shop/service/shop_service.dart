@@ -5,7 +5,7 @@ import 'package:dart_either/dart_either.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/error/applogger.dart';
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/shop/model/service_menu_model.dart';
@@ -21,7 +21,7 @@ class ShopService implements ShopServiceDatasource {
     required this.storage,
   });
   final FirebaseFirestore firebaseFirestore;
-  final FirebaseErrorHandler errorHandler;
+  final ErrorHandlerService errorHandler;
   final FirebaseAuth auth;
   final LocationService location;
   final FirebaseStorage storage;

@@ -16,11 +16,25 @@ class UserCardInfo extends StatelessWidget {
     return Row(
       children: [
         CircleAvatar(
+          backgroundColor: Theme.of(context).colorScheme.secondary,
           radius: 50,
-
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          child: profileImage != null ? Image.network(profileImage!) : null,
+          backgroundImage: profileImage != null && profileImage!.isNotEmpty
+              ? NetworkImage(profileImage!)
+              : null,
+          child: profileImage == null || profileImage!.isEmpty
+              ? Text(
+                  name
+                      .trim()
+                      .substring(0, name.trim().length >= 2 ? 2 : 1)
+                      .toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                  ),
+                )
+              : null,
         ),
+
         const SizedBox(width: 10),
         Column(
           mainAxisAlignment: MainAxisAlignment.start,

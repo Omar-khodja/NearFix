@@ -29,6 +29,7 @@ class ExploreProviderCard extends StatelessWidget {
       context.read<ExploreCubit>().sendRequest(
         selectedShop.shop.id,
         NotificationModel(
+          phoneNumber: authState.user.phoneNumber,
           fullName: authState.user.fullName,
           userid: authState.user.uid!,
           requestDate: DateTime.now(),
@@ -103,8 +104,10 @@ class ExploreProviderCard extends StatelessWidget {
             ],
           ),
           SecondaryButton(
-            onPressed: selectedShop.state ?null :() => sendRequest(context),
-            text:selectedShop.state?AppLocalizations.of(context)!.received: AppLocalizations.of(context)!.sendRequest,
+            onPressed: selectedShop.state ? null : () => sendRequest(context),
+            text: selectedShop.state
+                ? AppLocalizations.of(context)!.received
+                : AppLocalizations.of(context)!.sendRequest,
           ),
         ],
       ),

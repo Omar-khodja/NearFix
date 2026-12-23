@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:fixnear/core/error/firebase_error_handler.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
@@ -15,7 +15,7 @@ import 'package:toastification/toastification.dart';
 class ExploreCubit extends Cubit<ExploreCubitState> {
   final ExploreServiceDatasource exploreService;
   final PhoneService phoneService;
-  final FirebaseErrorHandler errorHandler;
+  final ErrorHandlerService errorHandler;
   StreamSubscription<List<ShopModel>>? _subscription;
 
   ExploreCubit({

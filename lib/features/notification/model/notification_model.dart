@@ -2,22 +2,27 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class NotificationModel {
   new({
+    this.id,
     required this.fullName,
     required this.userid,
     required this.requestDate,
     required this.lat,
     required this.lon,
-     this.state = false,
+    required this.phoneNumber,
+    this.state = false,
     this.profileImage,
   });
-  final String fullName;
+  final String? id;
   final String userid;
+  final String fullName;
+  final String phoneNumber;
   final String? profileImage;
   final DateTime requestDate;
   final double lat;
   final double lon;
   final bool state;
   NotificationModel copyWith({
+    String? phoneNumber,
     String? fullName,
     String? profileImage,
     DateTime? requestDate,
@@ -27,6 +32,7 @@ class NotificationModel {
     String? userid,
   }) {
     return NotificationModel(
+      phoneNumber: phoneNumber ?? this.phoneNumber,
       userid: userid ?? this.userid,
       fullName: fullName ?? this.fullName,
       profileImage: profileImage ?? this.profileImage,
@@ -37,10 +43,11 @@ class NotificationModel {
     );
   }
 
-  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+  factory NotificationModel.fromJson(Map<String, dynamic> json , String id) {
     return NotificationModel(
+      id:id ,
       userid: json['UserID'] as String,
-
+      phoneNumber: json["PhoneNumber"] as String,
       fullName: json['FullName'] as String,
       profileImage: json['ProfileImage'] as String?,
       requestDate: json['RequestDate'] is Timestamp
@@ -61,6 +68,7 @@ class NotificationModel {
       'Lat': lat,
       'Lon': lon,
       'State': state,
+      "PhoneNumber": phoneNumber,
     };
   }
 }

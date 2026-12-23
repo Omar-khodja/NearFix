@@ -1,0 +1,68 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dart_either/dart_either.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fixnear/core/error/error_handler_service.dart';
+import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/service/notification_base_datasource.dart';
+
+class NotificationService implements NotificationBaseDatasource {
+  new({
+    required this.errorHandler,
+    required this.firestoreinstance,
+    required this.authInstance,
+  });
+  final ErrorHandlerService errorHandler;
+  final FirebaseAuth authInstance;
+  final FirebaseFirestore firestoreinstance;
+  @override
+  Future<Either<String, void>> acceptRequest(String notid) async {
+    try {
+      final userId = authInstance.currentUser!.uid;
+      await firestoreinstance
+          .collection("Notification")
+          .doc(userId)
+          .collection("Request")
+          .doc(notid)
+          .update({"State": true});
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExceptions(e));
+    }
+  }
+
+  @override
+  Future<Either<String, void>> cancelRequest(String notid) async {
+    try {
+      final userId = authInstance.currentUser!.uid;
+      await firestoreinstance
+          .collection("Notification")
+          .doc(userId)
+          .collection("Request")
+          .doc(notid)
+          .delete();
+      return const Right(null);
+    } catch (e) {
+      return Left(errorHandler.handleExceptions(e));
+    }
+  }
+
+  @override
+  Future<Either<String, List<NotificationModel>>>
+  featchAllNotification() async {
+    try {
+      final userId = authInstance.currentUser!.uid;
+      final response = await firestoreinstance
+          .collection("Notification")
+          .doc(userId)
+          .collection("Request")
+          .get();
+
+      final List<NotificationModel> notificationList = response.docs
+          .map((item) => NotificationModel.fromJson(item.data(), item.id))
+          .toList();
+      return Right(notificationList);
+    } catch (e) {
+      return Left(errorHandler.handleExceptions(e));
+    }
+  }
+}
