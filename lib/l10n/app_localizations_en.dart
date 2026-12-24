@@ -221,6 +221,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String get accept => 'Accept';
+
+  @override
+  String get ago => 'Ago';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get getDirections => 'Get Directions';
+
+  @override
   String get reviewShop => 'Review Shop';
 
   @override

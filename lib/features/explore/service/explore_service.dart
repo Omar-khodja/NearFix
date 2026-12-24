@@ -8,7 +8,7 @@ import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/explore/model/route_info_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:geolocator/geolocator.dart';
 
 class ExploreService implements ExploreServiceDatasource {
@@ -95,7 +95,7 @@ class ExploreService implements ExploreServiceDatasource {
   @override
   Future<Either<String, void>> sendReservationResquest(
     String shopid,
-    NotificationModel user,
+    NotificationRequestModel user,
   ) async {
     try {
       final requestsRef = firestoreInstance

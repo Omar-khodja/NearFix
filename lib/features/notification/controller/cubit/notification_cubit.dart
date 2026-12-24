@@ -3,7 +3,7 @@ import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/core/service/phone_service.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/notification/service/notification_base_datasource.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -56,12 +56,16 @@ class NotificationCubit extends Cubit<NotificationState> {
         AppLogger.e(e);
         return null;
       },
-      ifRight: (value) =>  value,
+      ifRight: (value) => value,
     );
   }
 
-  Future<void> acceptRequest(String notid) async {
-    final response = await service.acceptRequest(notid);
+  Future<void> acceptRequest(
+    String notid,
+    String clientId,
+    ShopModel shop,
+  ) async {
+    final response = await service.acceptRequest(notid, clientId, shop);
     response.fold(
       ifLeft: (error) => emit(NotificationError(error)),
       ifRight: (_) {

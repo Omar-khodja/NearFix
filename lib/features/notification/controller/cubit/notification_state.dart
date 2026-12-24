@@ -11,7 +11,7 @@ final class NotificationCubitInitial extends NotificationState {}
 
 final class NotificationData extends NotificationState {
   const new(this.notifications,this.distance);
-  final List<NotificationModel> notifications;
+  final List<NotificationRequestModel> notifications;
   final List<Map<String, String?>>? distance;
   @override
   List<Object> get props => [notifications];

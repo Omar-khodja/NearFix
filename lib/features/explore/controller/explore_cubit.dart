@@ -6,7 +6,7 @@ import 'package:fixnear/core/service/phone_service.dart';
 import 'package:fixnear/features/explore/controller/explore_cubit_state.dart';
 import 'package:fixnear/features/explore/model/selected_shop_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
@@ -176,7 +176,7 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
     }).toList();
   }
 
-  Future<void> sendRequest(String shopId, NotificationModel user) async {
+  Future<void> sendRequest(String shopId, NotificationRequestModel user) async {
     final response = await exploreService.sendReservationResquest(shopId, user);
     response.fold(
       ifLeft: (value) =>

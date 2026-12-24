@@ -154,7 +154,7 @@ class LocationService {
   }
 
   String _distanceConvertor(double distance) {
-    if (distance < 1000) return "$distance m";
+    if (distance < 1000) return "${distance.toStringAsFixed(1)} m";
 
     final km = distance / 1000;
 

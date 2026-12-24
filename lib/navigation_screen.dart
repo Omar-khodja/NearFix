@@ -12,7 +12,6 @@ import 'package:fixnear/features/shop/view/screen/shop_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
-import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 
 
 class NavigationScreen extends StatefulWidget {
@@ -41,7 +40,6 @@ class _NavigationScreenState extends State<NavigationScreen> {
     ),
     MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => sl<ShopCubit>()),
         BlocProvider(create: (context) => sl<MenuCubit>()),
       ],
       child: const ShopScreen(),

@@ -221,6 +221,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
+  String get accept => 'قبول';
+
+  @override
+  String get ago => 'منذ';
+
+  @override
+  String get call => 'اتصال';
+
+  @override
+  String get getDirections => 'الحصول على الاتجاهات';
+
+  @override
   String get reviewShop => 'زيارة المتجر';
 
   @override

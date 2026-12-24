@@ -6,7 +6,7 @@ import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dar
 import 'package:fixnear/features/explore/controller/explore_cubit.dart';
 import 'package:fixnear/features/explore/model/selected_shop_model.dart';
 import 'package:fixnear/features/explore/view/widget/explore_shop_card.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shop/view/screen/review_shop.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
@@ -28,7 +28,7 @@ class ExploreProviderCard extends StatelessWidget {
     if (authState is AuthenticatedState) {
       context.read<ExploreCubit>().sendRequest(
         selectedShop.shop.id,
-        NotificationModel(
+        NotificationRequestModel(
           phoneNumber: authState.user.phoneNumber,
           fullName: authState.user.fullName,
           userid: authState.user.uid!,

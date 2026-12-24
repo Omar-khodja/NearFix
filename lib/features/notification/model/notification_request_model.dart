@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class NotificationModel {
+class NotificationRequestModel {
   new({
     this.id,
     required this.fullName,
@@ -24,8 +24,8 @@ class NotificationModel {
 
 
 
-  factory NotificationModel.empty() {
-    return NotificationModel(
+  factory NotificationRequestModel.empty() {
+    return NotificationRequestModel(
       id: '',
       fullName: '',
       userid: '',
@@ -39,7 +39,7 @@ class NotificationModel {
   }
 
   
-  NotificationModel copyWith({
+  NotificationRequestModel copyWith({
     String? id,
     String? phoneNumber,
     String? fullName,
@@ -50,7 +50,7 @@ class NotificationModel {
     bool? state,
     String? userid,
   }) {
-    return NotificationModel(
+    return NotificationRequestModel(
       id: id ?? this.id,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       userid: userid ?? this.userid,
@@ -63,8 +63,8 @@ class NotificationModel {
     );
   }
 
-  factory NotificationModel.fromJson(Map<String, dynamic> json , String id) {
-    return NotificationModel(
+  factory NotificationRequestModel.fromJson(Map<String, dynamic> json , String id) {
+    return NotificationRequestModel(
       id:id ,
       userid: json['UserId'] as String,
       phoneNumber: json["PhoneNumber"] as String,

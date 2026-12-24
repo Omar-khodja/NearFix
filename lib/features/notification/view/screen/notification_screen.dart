@@ -1,5 +1,5 @@
 import 'package:fixnear/features/notification/controller/cubit/notification_cubit.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/notification/view/widget/request_notification_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +52,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               child: ListView.builder(
                 itemCount: 3,
                 itemBuilder: (context, index) => RequestNotificationCard(
-                  notification: NotificationModel.empty(),
+                  notification: NotificationRequestModel.empty(),
                   distance: "2.5",
                 ),
               ),

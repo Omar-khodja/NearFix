@@ -1,15 +1,19 @@
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/notification/model/notification_model.dart';
+import 'package:fixnear/features/notification/controller/cubit/notification_cubit.dart';
+import 'package:fixnear/features/notification/model/notification_request_model.dart';
+import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RequestNotificationCard extends StatelessWidget {
   const RequestNotificationCard({
     super.key,
     required this.notification,
-     this.distance,
+    this.distance,
   });
-  final NotificationModel notification;
+  final NotificationRequestModel notification;
   final String? distance;
   String timeAgo(DateTime date) {
     final Duration difference = DateTime.now().difference(date);
@@ -33,6 +37,25 @@ class RequestNotificationCard extends StatelessWidget {
     } else {
       return "${difference.inDays ~/ 365}y";
     }
+  }
+
+  void accept(BuildContext context) {
+    final shop = context.read<ShopCubit>().state;
+    if (shop is ShopData) {
+      context.read<NotificationCubit>().acceptRequest(
+        notification.id!,
+        notification.userid,
+        shop.shop,
+      );
+    }
+  }
+
+  void cansel(BuildContext context) {
+    context.read<NotificationCubit>().cancelRequest(notification.id!);
+  }
+
+  void call(BuildContext context) {
+    context.read<NotificationCubit>().callPhone(notification.phoneNumber);
   }
 
   @override
@@ -74,8 +97,9 @@ class RequestNotificationCard extends StatelessWidget {
                         )
                       : null,
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: 8),
                 Column(
+                  crossAxisAlignment: .start,
                   mainAxisAlignment: .center,
                   children: [
                     Text(
@@ -84,7 +108,7 @@ class RequestNotificationCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      "${timeAgo(notification.requestDate)} . ${distance ?? ""}",
+                      "${timeAgo(notification.requestDate)} ${AppLocalizations.of(context)!.ago} . ${distance ?? ""}",
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
@@ -92,26 +116,52 @@ class RequestNotificationCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: SecondaryButton(
-                    onPressed: () {},
-                    text: "Cansel",
-                    leadingIcon: Icons.close,
-                    leadingIconColor: Colors.red,
-                    textColor: Colors.red,
+            if (notification.state == false)
+              Row(
+                children: [
+                  Expanded(
+                    child: SecondaryButton(
+                      onPressed: () => cansel(context),
+                      text: AppLocalizations.of(context)!.cancel,
+                      leadingIcon: Icons.close,
+                      leadingIconColor: Colors.red,
+                      textColor: Colors.red,
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: PrimaryButton(
-                    onPressed: () {},
-                    text: "Accept",
-                    leadingIcon: Icons.check,
+                  Expanded(
+                    child: PrimaryButton(
+                      onPressed: () => accept(context),
+                      text: AppLocalizations.of(context)!.accept,
+                      leadingIcon: Icons.check,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
+            if (notification.state == true)
+              Row(
+                children: [
+                  Expanded(
+                    child: SecondaryButton(
+                      onPressed: () {},
+                      text: AppLocalizations.of(context)!.chat,
+                      leadingIcon: Icons.chat_outlined,
+                    ),
+                  ),
+                  Expanded(
+                    child: PrimaryButton(
+                      onPressed: () => call(context),
+                      text: AppLocalizations.of(context)!.call,
+                      leadingIcon: Icons.phone_outlined,
+                    ),
+                  ),
+                ],
+              ),
+            if (notification.state == true)
+              SecondaryButton(
+                onPressed: () {},
+                leadingIcon: Icons.public,
+                text: AppLocalizations.of(context)!.getDirections,
+              ),
           ],
         ),
       ),
