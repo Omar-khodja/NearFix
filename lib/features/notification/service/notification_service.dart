@@ -57,7 +57,7 @@ class NotificationService implements NotificationBaseDatasource {
           .doc(userId)
           .collection("Request")
           .get();
-  
+
       final List<NotificationModel> notificationList = response.docs
           .map((item) => NotificationModel.fromJson(item.data(), item.id))
           .toList();
@@ -66,11 +66,15 @@ class NotificationService implements NotificationBaseDatasource {
       return Left(errorHandler.handleExceptions(e));
     }
   }
-    @override
+
+  @override
   Future<Either<String, ShopModel>> fetchShop() async {
     try {
       final usrId = authInstance.currentUser?.uid;
       final shop = await firestoreinstance.collection("Shops").doc(usrId).get();
+      if (shop.data() == null) {
+        return Left(errorHandler.handleExceptions("you don't have a shop"));
+      }
       return Right(ShopModel.fromJson(shop.data()!, shop.id));
     } catch (e) {
       return Left(errorHandler.handleExceptions(e));

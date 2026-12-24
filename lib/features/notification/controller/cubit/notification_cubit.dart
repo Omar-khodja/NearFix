@@ -51,14 +51,13 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   Future<ShopModel?> _featchShop() async {
     final response = await service.fetchShop();
-    response.fold(
+    return response.fold(
       ifLeft: (e) {
         AppLogger.e(e);
         return null;
       },
-      ifRight: (value) => value,
+      ifRight: (value) =>  value,
     );
-    return null;
   }
 
   Future<void> acceptRequest(String notid) async {

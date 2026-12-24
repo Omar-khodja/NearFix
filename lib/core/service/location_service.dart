@@ -117,7 +117,7 @@ class LocationService {
     double bLng,
   ) async {
     try {
-      final distance = Geolocator.distanceBetween(alng, alng, bLat, bLng);
+      final distance = Geolocator.distanceBetween(aLat, alng, bLat, bLng);
 
       return _distanceConvertor(distance);
     } catch (e) {
