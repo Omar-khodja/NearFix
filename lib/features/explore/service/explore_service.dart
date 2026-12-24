@@ -9,7 +9,6 @@ import 'package:fixnear/core/service/location_service.dart';
 import 'package:fixnear/features/explore/model/route_info_model.dart';
 import 'package:fixnear/features/explore/service/explore_service_datasource.dart';
 import 'package:fixnear/features/notification/model/notification_model.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geolocator/geolocator.dart';
 
 class ExploreService implements ExploreServiceDatasource {
@@ -17,9 +16,7 @@ class ExploreService implements ExploreServiceDatasource {
     required this.firestoreInstance,
     required this.errorHandler,
     required this.locations,
-    required this.dio,
   });
-  final Dio dio;
   final FirebaseFirestore firestoreInstance;
   final ErrorHandlerService errorHandler;
   final LocationService locations;
@@ -57,16 +54,14 @@ class ExploreService implements ExploreServiceDatasource {
     required double shopLat,
   }) async {
     try {
-      final accessToken = dotenv.env['MAPBOX_ACCESS_TOKEN']!;
-      final response = await dio.get(
-        'https://api.mapbox.com/directions/v5/mapbox/driving/'
-        '$userLng,$userLat;$shopLng,$shopLat',
-        queryParameters: {'access_token': accessToken, 'overview': 'false'},
+      final route = await locations.getDistance(
+        userLng: userLng,
+        userLat: userLat,
+        shopLng: shopLng,
+        shopLat: shopLat,
       );
 
-      final route = response.data['routes'][0];
-
-      return Right(RouteInfoModel.fromJson(route));
+      return Right(route);
     } on DioException catch (e) {
       return Left(errorHandler.handleExceptions(e));
     }

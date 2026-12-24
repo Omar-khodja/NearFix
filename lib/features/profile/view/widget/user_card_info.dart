@@ -23,15 +23,17 @@ class UserCardInfo extends StatelessWidget {
               : null,
           child: profileImage == null || profileImage!.isEmpty
               ? Text(
-                  name
-                      .trim()
-                      .substring(0, name.trim().length >= 2 ? 2 : 1)
-                      .toUpperCase(),
+                  name.trim().isNotEmpty
+                      ? name
+                            .trim()
+                            .substring(0, name.trim().length >= 2 ? 2 : 1)
+                            .toUpperCase()
+                      : "?",
                   style: const TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,
                   ),
-                )
+                ) 
               : null,
         ),
 

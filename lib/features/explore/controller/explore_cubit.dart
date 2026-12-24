@@ -127,8 +127,8 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
       ifRight: (value) {
         if (state is ExploreHaveLocationsState) {
           final current = state as ExploreHaveLocationsState;
-          final distance = _distanceConvertor(value.distanceMeters);
-          final duration = _timeConvertor(value.durationSeconds);
+          final distance = value.distance;
+          final duration = value.duration;
           emit(
             current.copyWith(
               selectedShop: SelectedShopModel(
@@ -141,23 +141,6 @@ class ExploreCubit extends Cubit<ExploreCubitState> {
         }
       },
     );
-  }
-
-  String _distanceConvertor(double distance) {
-    if (distance < 1000) return "$distance m";
-
-    final km = distance / 1000;
-
-    return "${km.toStringAsFixed(1)} Km";
-  }
-
-  String _timeConvertor(double time) {
-    final min = time / 60;
-    if (min < 60) return "${min.toStringAsFixed(0)} min";
-
-    final h = min / 60;
-
-    return "${h.toStringAsFixed(2)} h";
   }
 
   void emptySelectedShop() {

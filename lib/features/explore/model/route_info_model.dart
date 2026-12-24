@@ -1,21 +1,16 @@
 class RouteInfoModel {
   const RouteInfoModel({
-    required this.distanceMeters,
-    required this.durationSeconds,
+    required this.distance,
+    required this.duration,
   });
-  final double distanceMeters;
-  final double durationSeconds;
+  final String distance;
+  final String duration;
 
-  factory RouteInfoModel.fromJson(Map<String, dynamic> json) {
+
+  RouteInfoModel copyWith({String? distance, String? duration}) {
     return RouteInfoModel(
-      distanceMeters: (json["distance"] as num).toDouble(),
-      durationSeconds: (json["duration"] as num).toDouble(),
-    );
-  }
-  RouteInfoModel copyWith({double? distanceMeters, double? durationSeconds}) {
-    return RouteInfoModel(
-      distanceMeters: distanceMeters ?? this.distanceMeters,
-      durationSeconds: durationSeconds ?? this.durationSeconds,
+      distance: distance ?? this.distance,
+      duration: duration ?? this.duration,
     );
   }
 }

@@ -253,6 +253,7 @@ class _ShopScreenState extends State<ShopScreen> {
                   if (state is ShopData && state.errorMessage != null) {
                     AppSnackbar.showError(context, state.errorMessage!);
                   }
+              
 
                   if (state is ShopError) {
                     AppSnackbar.showError(context, state.errorMessage);
@@ -275,7 +276,6 @@ class _ShopScreenState extends State<ShopScreen> {
                           title: AppLocalizations.of(context)!.shopAddress,
                           subtitle: state.shop.address,
                           smalTitle: true,
-                   
                         ),
                         const SizedBox(height: 8),
                         CustomListTileCard(
@@ -283,7 +283,6 @@ class _ShopScreenState extends State<ShopScreen> {
                           title: AppLocalizations.of(context)!.phoneNumber,
                           subtitle: state.shop.phoneNumber,
                           smalTitle: true,
-                 
                         ),
                         const SizedBox(height: 8),
 

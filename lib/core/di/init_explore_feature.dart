@@ -16,7 +16,6 @@ void initExploreFeature(GetIt sl) async {
       errorHandler: sl<ErrorHandlerService>(),
       locations: sl<LocationService>(),
       firestoreInstance: sl<FirebaseFirestore>(),
-      dio: sl<Dio>(),
     ),
   );
   sl.registerFactory<ExploreCubit>(

@@ -10,7 +10,6 @@ import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dar
 import 'package:fixnear/features/auth/view/screen/create_account_screen.dart';
 import 'package:fixnear/features/auth/view/screen/login_screen.dart';
 import 'package:fixnear/features/auth/view/screen/otp_bottom_sheet.dart';
-import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:fixnear/splash_screen.dart';
 import 'package:fixnear/navigation_screen.dart';
@@ -34,7 +33,6 @@ void main() async {
         BlocProvider(create: (context) => sl<AuthCubit>()),
         BlocProvider(create: (context) => sl<LanguageCubit>()),
         BlocProvider(create: (context) => sl<ThemeCubit>()),
-        BlocProvider(create: (context) => sl<ShopCubit>()),
       ],
       child: const ToastificationWrapper(child: MyApp()),
     ),

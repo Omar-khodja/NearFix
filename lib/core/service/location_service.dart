@@ -1,14 +1,19 @@
 import 'dart:async';
 
 import 'package:dart_either/dart_either.dart';
+import 'package:dio/dio.dart';
+import 'package:fixnear/core/error/applogger.dart';
 import 'package:fixnear/core/error/exceptions.dart';
+import 'package:fixnear/features/explore/model/route_info_model.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
 class LocationService {
-  const LocationService({required this.geocoding});
+  const LocationService({required this.geocoding, required this.dio});
   final Geocoding geocoding;
+  final Dio dio;
   static StreamSubscription<Position>? _locationSubscription;
   static const _interval = Duration(seconds: 5);
 
@@ -32,15 +37,6 @@ class LocationService {
     if (permission == LocationPermission.deniedForever) {
       throw LocationPermissionDeniedForeverException();
     }
-  }
-
-  Future<double> distanceBetween(
-    double aLat,
-    double alng,
-    double bLat,
-    double bLng,
-  ) async {
-    return Geolocator.distanceBetween(alng, alng, bLat, bLng);
   }
 
   Future<Either<Object, Position>> determinePosition() async {
@@ -112,5 +108,65 @@ class LocationService {
       showBackgroundLocationIndicator: true,
       pauseLocationUpdatesAutomatically: false,
     );
+  }
+
+  Future<String> distanceBetween(
+    double aLat,
+    double alng,
+    double bLat,
+    double bLng,
+  ) async {
+    try {
+      final distance = Geolocator.distanceBetween(alng, alng, bLat, bLng);
+
+      return _distanceConvertor(distance);
+    } catch (e) {
+      AppLogger.e(e.toString());
+      return e.toString();
+    }
+  }
+
+  Future<RouteInfoModel> getDistance({
+    required double userLng,
+    required double userLat,
+    required double shopLng,
+    required double shopLat,
+  }) async {
+    try {
+      final accessToken = dotenv.env['MAPBOX_ACCESS_TOKEN']!;
+      final response = await dio.get(
+        'https://api.mapbox.com/directions/v5/mapbox/driving/'
+        '$userLng,$userLat;$shopLng,$shopLat',
+        queryParameters: {'access_token': accessToken, 'overview': 'false'},
+      );
+      final json = response.data['routes'][0];
+      final distanceMeters = (json["distance"] as num).toDouble();
+      final durationSeconds = (json["duration"] as num).toDouble();
+      RouteInfoModel rout = RouteInfoModel(
+        distance: _distanceConvertor(distanceMeters),
+        duration: _timeConvertor(durationSeconds),
+      );
+
+      return rout;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  String _distanceConvertor(double distance) {
+    if (distance < 1000) return "$distance m";
+
+    final km = distance / 1000;
+
+    return "${km.toStringAsFixed(1)} Km";
+  }
+
+  String _timeConvertor(double time) {
+    final min = time / 60;
+    if (min < 60) return "${min.toStringAsFixed(0)} min";
+
+    final h = min / 60;
+
+    return "${h.toStringAsFixed(2)} h";
   }
 }

@@ -21,7 +21,26 @@ class NotificationModel {
   final double lat;
   final double lon;
   final bool state;
+
+
+
+  factory NotificationModel.empty() {
+    return NotificationModel(
+      id: '',
+      fullName: '',
+      userid: '',
+      phoneNumber: '',
+      profileImage: null,
+      requestDate: DateTime.now(),
+      lat: 0.0,
+      lon: 0.0,
+      state: false,
+    );
+  }
+
+  
   NotificationModel copyWith({
+    String? id,
     String? phoneNumber,
     String? fullName,
     String? profileImage,
@@ -32,6 +51,7 @@ class NotificationModel {
     String? userid,
   }) {
     return NotificationModel(
+      id: id ?? this.id,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       userid: userid ?? this.userid,
       fullName: fullName ?? this.fullName,
@@ -46,10 +66,10 @@ class NotificationModel {
   factory NotificationModel.fromJson(Map<String, dynamic> json , String id) {
     return NotificationModel(
       id:id ,
-      userid: json['UserID'] as String,
+      userid: json['UserId'] as String,
       phoneNumber: json["PhoneNumber"] as String,
       fullName: json['FullName'] as String,
-      profileImage: json['ProfileImage'] as String?,
+      profileImage: json['ProfileImage'] as String? ?? '',
       requestDate: json['RequestDate'] is Timestamp
           ? (json['RequestDate'] as Timestamp).toDate()
           : DateTime.parse(json['RequestDate'] as String),

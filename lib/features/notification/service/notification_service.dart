@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dart_either/dart_either.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fixnear/core/error/error_handler_service.dart';
+import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/features/notification/model/notification_model.dart';
 import 'package:fixnear/features/notification/service/notification_base_datasource.dart';
 
@@ -56,11 +57,21 @@ class NotificationService implements NotificationBaseDatasource {
           .doc(userId)
           .collection("Request")
           .get();
-
+  
       final List<NotificationModel> notificationList = response.docs
           .map((item) => NotificationModel.fromJson(item.data(), item.id))
           .toList();
       return Right(notificationList);
+    } catch (e) {
+      return Left(errorHandler.handleExceptions(e));
+    }
+  }
+    @override
+  Future<Either<String, ShopModel>> fetchShop() async {
+    try {
+      final usrId = authInstance.currentUser?.uid;
+      final shop = await firestoreinstance.collection("Shops").doc(usrId).get();
+      return Right(ShopModel.fromJson(shop.data()!, shop.id));
     } catch (e) {
       return Left(errorHandler.handleExceptions(e));
     }

@@ -1,10 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
 import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 import 'package:fixnear/core/di/init_auth_feature.dart';
 import 'package:fixnear/core/di/init_explore_feature.dart';
+import 'package:fixnear/core/di/init_notification_feature.dart';
 import 'package:fixnear/core/di/init_shop_feature.dart';
 import 'package:fixnear/core/error/error_handler_service.dart';
 import 'package:fixnear/core/service/local_storage_service.dart';
@@ -39,10 +41,11 @@ Future<void> setupServiceLocator() async {
   );
   sl.registerLazySingleton<Geocoding>(() => Geocoding());
   sl.registerLazySingleton<LocationService>(
-    () => LocationService(geocoding: sl<Geocoding>()),
+    () => LocationService(geocoding: sl<Geocoding>(),dio: sl<Dio>()),
   );
   sl.registerLazySingleton<ImagePicker>(() => ImagePicker());
   initAuthFeature(sl);
   initExploreFeature(sl);
   initShopFeature(sl);
+  initNotificationFeature(sl);
 }
