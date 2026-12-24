@@ -112,4 +112,14 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> callPhone(String number) async {
     await phoneservice.callNumber(number);
   }
+
+  Future<void> getDirection({
+    required double clientLat,
+    required double clientLng,
+  }) async {
+    await locationService.getDirections(
+      clientLat: clientLat,
+      clientLng: clientLng,
+    );
+  }
 }

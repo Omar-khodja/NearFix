@@ -67,6 +67,8 @@ dependencies:
   pie_menu: ^4.0.2
   dio: ^5.11.1
   url_launcher: ^6.3.3
+  firebase_messaging: ^17.2.0
+  flutter_local_notifications: ^23.2.0
 
   
 

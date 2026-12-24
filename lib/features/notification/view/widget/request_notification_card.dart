@@ -57,7 +57,12 @@ class RequestNotificationCard extends StatelessWidget {
   void call(BuildContext context) {
     context.read<NotificationCubit>().callPhone(notification.phoneNumber);
   }
-
+  void getDirection(BuildContext context) {
+    context.read<NotificationCubit>().getDirection(
+      clientLat: notification.lat,
+      clientLng: notification.lon,
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -158,7 +163,7 @@ class RequestNotificationCard extends StatelessWidget {
               ),
             if (notification.state == true)
               SecondaryButton(
-                onPressed: () {},
+                onPressed: () => getDirection(context),
                 leadingIcon: Icons.public,
                 text: AppLocalizations.of(context)!.getDirections,
               ),

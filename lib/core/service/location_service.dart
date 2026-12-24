@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LocationService {
   const LocationService({required this.geocoding, required this.dio});
@@ -94,11 +95,7 @@ class LocationService {
         accuracy: LocationAccuracy.high,
         distanceFilter: 0,
         intervalDuration: _interval,
-        foregroundNotificationConfig: const ForegroundNotificationConfig(
-          notificationTitle: 'Tracking location',
-          notificationText: 'Your location is being tracked',
-          enableWakeLock: true,
-        ),
+     
       );
     }
     return AppleSettings(
@@ -168,5 +165,22 @@ class LocationService {
     final h = min / 60;
 
     return "${h.toStringAsFixed(2)} h";
+  }
+
+
+Future<void> getDirections({
+    required double clientLat,
+    required double clientLng,
+  }) async {
+    final Uri url = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1'
+      '&destination=$clientLat,$clientLng'
+      '&travelmode=driving'
+      '&dir_action=navigate',
+    );
+
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not open Google Maps');
+    }
   }
 }

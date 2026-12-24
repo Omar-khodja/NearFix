@@ -3,6 +3,7 @@ import 'package:fixnear/core/controller/language_cubit/language_cubit.dart';
 import 'package:fixnear/core/controller/theme_cubit/theme_cubit.dart';
 
 import 'package:fixnear/core/di/service_locator.dart';
+import 'package:fixnear/core/service/firebase_notification_service.dart';
 import 'package:fixnear/core/util/app_theme.dart';
 import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit.dart';
 import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dart';
@@ -28,6 +29,7 @@ void main() async {
   MapboxOptions.setAccessToken(dotenv.env['MAPBOX_ACCESS_TOKEN']!);
 
   await setupServiceLocator();
+  await sl<FirebaseNotificationService>().initialize();
   runApp(
     MultiBlocProvider(
       providers: [
