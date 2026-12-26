@@ -4,7 +4,8 @@ import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dar
 import 'package:fixnear/features/explore/controller/explore_cubit.dart';
 import 'package:fixnear/features/chat/view/screen/chat_screen.dart';
 import 'package:fixnear/features/explore/view/screen/explore_screen.dart';
-import 'package:fixnear/features/notification/controller/cubit/notification_cubit.dart';
+import 'package:fixnear/features/notification/controller/cubit/accept_notification_cubit.dart';
+import 'package:fixnear/features/notification/controller/request_notification_cubit/request_notification_cubit.dart';
 import 'package:fixnear/features/notification/view/screen/notification_screen.dart';
 import 'package:fixnear/features/profile/view/screen/profile_screen.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
@@ -12,7 +13,6 @@ import 'package:fixnear/features/shop/view/screen/shop_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
-
 
 class NavigationScreen extends StatefulWidget {
   const NavigationScreen({super.key});
@@ -34,14 +34,15 @@ class _NavigationScreenState extends State<NavigationScreen> {
     ),
 
     const ChatScreen(),
-    BlocProvider(
-      create: (context) => sl<NotificationCubit>(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => sl<RequestNotificationCubit>()..listenRequestNotifications()),
+        BlocProvider(create: (context) => sl<AcceptNotificationCubit>()..listenAcceptNotifications()),
+      ],
       child: const NotificationScreen(),
     ),
     MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => sl<MenuCubit>()),
-      ],
+      providers: [BlocProvider(create: (context) => sl<MenuCubit>())],
       child: const ShopScreen(),
     ),
     const ProfileScreen(),
@@ -54,7 +55,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     ),
     const ChatScreen(),
     BlocProvider(
-      create: (context) => sl<NotificationCubit>(),
+      create: (context) => sl<AcceptNotificationCubit>()..listenAcceptNotifications(),
       child: const NotificationScreen(),
     ),
     const ProfileScreen(),

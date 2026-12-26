@@ -105,9 +105,9 @@ class ShopService implements ShopServiceDatasource {
   }
 
   @override
-  Future<Either<String, ShopModel>> fetchShop() async {
+  Future<Either<String, ShopModel>> fetchShop(String? shopid) async {
     try {
-      final usrId = auth.currentUser?.uid;
+      final usrId = shopid ?? auth.currentUser?.uid;
       final shop = await firebaseFirestore.collection("Shops").doc(usrId).get();
       return Right(ShopModel.fromJson(shop.data()!, shop.id));
     } catch (e) {

@@ -1,6 +1,6 @@
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
-import 'package:fixnear/features/notification/controller/cubit/notification_cubit.dart';
+import 'package:fixnear/features/notification/controller/request_notification_cubit/request_notification_cubit.dart';
 import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
@@ -42,7 +42,7 @@ class RequestNotificationCard extends StatelessWidget {
   void accept(BuildContext context) {
     final shop = context.read<ShopCubit>().state;
     if (shop is ShopData) {
-      context.read<NotificationCubit>().acceptRequest(
+      context.read<RequestNotificationCubit>().acceptRequest(
         notification.id!,
         notification.userid,
         shop.shop,
@@ -51,14 +51,16 @@ class RequestNotificationCard extends StatelessWidget {
   }
 
   void cansel(BuildContext context) {
-    context.read<NotificationCubit>().cancelRequest(notification.id!);
+    context.read<RequestNotificationCubit>().cancelRequest(notification.id!);
   }
 
   void call(BuildContext context) {
-    context.read<NotificationCubit>().callPhone(notification.phoneNumber);
+    context.read<RequestNotificationCubit>().callPhone(
+      notification.phoneNumber,
+    );
   }
   void getDirection(BuildContext context) {
-    context.read<NotificationCubit>().getDirection(
+    context.read<RequestNotificationCubit>().getDirection(
       clientLat: notification.lat,
       clientLng: notification.lon,
     );

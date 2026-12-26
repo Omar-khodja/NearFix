@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:fixnear/core/error/applogger.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 class FirebaseNotificationService {
   new({required this.messaging});
   final FirebaseMessaging messaging;
@@ -29,7 +30,7 @@ class FirebaseNotificationService {
   }
 
   Future<void> initialize() async {
-        await _setupPopup(); // added
+    await _setupPopup(); // added
 
     await messaging.requestPermission(alert: true, badge: true, sound: true);
 

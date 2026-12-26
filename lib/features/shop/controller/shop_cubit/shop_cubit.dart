@@ -20,7 +20,7 @@ class ShopCubit extends Cubit<ShopState> {
   final ShopServiceDatasource service;
   final ImagePicker imagePicker;
   Future<void> fetchShop() async {
-    final response = await service.fetchShop();
+    final response = await service.fetchShop(null);
     response.fold(
       ifLeft: (value) => emit(ShopError(value)),
       ifRight: (value) async {

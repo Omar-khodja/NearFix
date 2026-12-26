@@ -72,38 +72,37 @@ class NotificationService implements NotificationBaseDatasource {
   }
 
   @override
-  Future<Either<String, List<NotificationRequestModel>>>
-  featchAllNotification() async {
-    try {
-      final userId = authInstance.currentUser!.uid;
-      final response = await firestoreinstance
-          .collection("Notification")
-          .doc(userId)
-          .collection("Request")
-          .get();
-
-      final List<NotificationRequestModel> notificationList = response.docs
-          .map(
-            (item) => NotificationRequestModel.fromJson(item.data(), item.id),
-          )
-          .toList();
-      return Right(notificationList);
-    } catch (e) {
-      return Left(errorHandler.handleExceptions(e));
-    }
+  Stream<List<NotificationRequestModel>> featchRequestNotification() {
+    final userId = authInstance.currentUser!.uid;
+    return firestoreinstance
+        .collection("Notification")
+        .doc(userId)
+        .collection("Request")
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map(
+                (item) =>
+                    NotificationRequestModel.fromJson(item.data(), item.id),
+              )
+              .toList(),
+        );
   }
 
   @override
-  Future<Either<String, ShopModel>> fetchShop() async {
-    try {
-      final usrId = authInstance.currentUser?.uid;
-      final shop = await firestoreinstance.collection("Shops").doc(usrId).get();
-      if (shop.data() == null) {
-        return Left(errorHandler.handleExceptions("you don't have a shop"));
-      }
-      return Right(ShopModel.fromJson(shop.data()!, shop.id));
-    } catch (e) {
-      return Left(errorHandler.handleExceptions(e));
-    }
+  Stream<List<NotificationAccepttModel>> featchAccepttNotification() {
+    final userId = authInstance.currentUser!.uid;
+    return firestoreinstance
+        .collection("Notification")
+        .doc(userId)
+        .collection("AcceptedRequest")
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map((item) => NotificationAccepttModel.fromJson(item.data()))
+              .toList(),
+        );
   }
+
+
 }
