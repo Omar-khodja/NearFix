@@ -27,6 +27,7 @@ class RequestNotificationCubit extends Cubit<RequestNotificationState> {
 
   Future<void> listenRequestNotifications() async {
     emit(RequestNotificationLoading());
+    
     await _streamSubscription?.cancel();
     final shop = await _featchShop();
 

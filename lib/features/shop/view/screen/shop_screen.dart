@@ -253,7 +253,6 @@ class _ShopScreenState extends State<ShopScreen> {
                   if (state is ShopData && state.errorMessage != null) {
                     AppSnackbar.showError(context, state.errorMessage!);
                   }
-              
 
                   if (state is ShopError) {
                     AppSnackbar.showError(context, state.errorMessage);
@@ -320,11 +319,15 @@ class _ShopScreenState extends State<ShopScreen> {
                         ),
                         const SizedBox(height: 8),
                         SecondaryButton(
-                          onPressed: () {
+                           onPressed: () {
+                            final shopCubit = context.read<ShopCubit>();
+
                             Navigator.of(context).push(
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    EditShopInfo(shop: state.shop),
+                                builder: (_) => BlocProvider.value(
+                                  value: shopCubit,
+                                  child: EditShopInfo(shop: state.shop),
+                                ),
                               ),
                             );
                           },

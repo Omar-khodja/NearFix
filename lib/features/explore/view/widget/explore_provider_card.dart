@@ -8,6 +8,7 @@ import 'package:fixnear/features/explore/model/selected_shop_model.dart';
 import 'package:fixnear/features/explore/view/widget/explore_shop_card.dart';
 import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
+import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shop/view/screen/review_shop.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,9 @@ class ExploreProviderCard extends StatelessWidget {
                             BlocProvider(create: (context) => sl<MenuCubit>()),
                             BlocProvider(
                               create: (context) => sl<ExploreCubit>(),
+                            ),
+                              BlocProvider(
+                              create: (context) => sl<ShopCubit>(),
                             ),
                           ],
                           child: ReviewShop(

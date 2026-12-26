@@ -7,7 +7,6 @@ import 'package:fixnear/features/notification/controller/cubit/accept_notificati
 import 'package:fixnear/features/notification/controller/request_notification_cubit/request_notification_cubit.dart';
 import 'package:fixnear/features/notification/service/notification_base_datasource.dart';
 import 'package:fixnear/features/notification/service/notification_service.dart';
-import 'package:fixnear/features/shop/service/shop_service.dart';
 import 'package:fixnear/features/shop/service/shop_service_datasource.dart';
 import 'package:get_it/get_it.dart';
 
