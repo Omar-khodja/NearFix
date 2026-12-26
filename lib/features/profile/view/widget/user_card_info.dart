@@ -17,7 +17,7 @@ class UserCardInfo extends StatelessWidget {
       children: [
         CircleAvatar(
           backgroundColor: Theme.of(context).colorScheme.secondary,
-          radius: 50,
+          radius: 40,
           backgroundImage: profileImage != null && profileImage!.isNotEmpty
               ? NetworkImage(profileImage!)
               : null,

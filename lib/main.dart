@@ -11,6 +11,7 @@ import 'package:fixnear/features/auth/controller/auth_cubit/auth_cubit_state.dar
 import 'package:fixnear/features/auth/view/screen/create_account_screen.dart';
 import 'package:fixnear/features/auth/view/screen/login_screen.dart';
 import 'package:fixnear/features/auth/view/screen/otp_bottom_sheet.dart';
+import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:fixnear/splash_screen.dart';
 import 'package:fixnear/navigation_screen.dart';
@@ -83,7 +84,10 @@ class MyApp extends StatelessWidget {
                   }
 
                   if (state is AuthenticatedState) {
-                    return  NavigationScreen();
+                    return  MultiBlocProvider(
+                      providers: [BlocProvider(create: (_) => sl<ShopCubit>())],
+                      child: const NavigationScreen(),
+                    );
                   }
 
                   if (state is OTPCodeSent) {

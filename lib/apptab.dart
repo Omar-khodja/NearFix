@@ -29,7 +29,6 @@ List<AppTab> buildTabs(AppLocalizations l10n, {required bool isCustomer}) {
       screen: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => sl<ExploreCubit>()),
-          BlocProvider(create: (_) => sl<ShopCubit>()),
         ],
         child: const ExploreScreen(),
       ),
@@ -60,7 +59,6 @@ List<AppTab> buildTabs(AppLocalizations l10n, {required bool isCustomer}) {
         screen: MultiBlocProvider(
           providers: [
             BlocProvider(create: (_) => sl<MenuCubit>()),
-            BlocProvider(create: (_) => sl<ShopCubit>()),
           ],
           child: const ShopScreen(),
         ),

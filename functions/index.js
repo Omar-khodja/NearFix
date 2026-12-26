@@ -14,27 +14,44 @@ const { getFirestore } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 
 initializeApp();
+
+async function notifyUser(userId, title, body) {
+  const user = await getFirestore().doc(`users/${userId}`).get();
+
+  const fid = user.data()?.fid;
+  if (!fid) {
+    console.log("No fid for", userId);
+    return;
+  }
+
+  await getMessaging().send({
+    fid,
+    notification: { title, body },
+    android: {
+      priority: "high",
+      notification: { channelId: "requests" }, 
+    },
+  });
+}
+
 exports.notifyProvider = onDocumentCreated(
   "Notification/{providerId}/Request/{requestId}",
-  async (event) => {
-    const provider = await getFirestore()
-      .doc(`users/${event.params.providerId}`)
-      .get();
+  (event) =>
+    notifyUser(
+      event.params.providerId,
+      "New reservation request",
+      "You have a new request."
+    )
+);
 
-    const fid = provider.data()?.fid;
-    if (!fid) {
-      console.log("No fid for", event.params.providerId);
-      return;
-    }
-
-    await getMessaging().send({
-      fid,
-      notification: {
-        title: "New reservation request",
-        body: "You have a new request.",
-      },
-    });
-  }
+exports.notifyAccepted = onDocumentCreated(
+  "Notification/{userId}/AcceptedRequest/{requestId}",
+  (event) =>
+    notifyUser(
+      event.params.userId,
+      "Request accepted",
+      "Your reservation request was accepted."
+    )
 );
 // For cost control, you can set the maximum number of containers that can be
 // running at the same time. This helps mitigate the impact of unexpected
