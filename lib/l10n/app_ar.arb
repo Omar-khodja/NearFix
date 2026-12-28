@@ -109,8 +109,18 @@
   "nameIsRequired": "يرجى إدخال اسم ",
   "notification": "الإشعارات",
   "received": "تم الاستلام",
- "sendRequest": "إرسال الطلب"
+ "sendRequest": "إرسال الطلب",
 
+  "basicInformation": "المعلومات الأساسية",
+  "contact": "تواصل",
+  "open": "مفتوح",
+  "close": "مغلق",
+  "addService": "إضافة خدمة",
+  "da":"دج",
+  "requestAccepted": "تم قبول طلبك!",
+  "requestAcceptedMessage": "وافق  على طلب الإصلاح الخاص بك. يمكنك الآن التواصل مع مقدم الخدمة.",
 
+  "noNotifications": "لا توجد إشعارات حتى الآن",
+   "away": "على بُعد"
 
 }

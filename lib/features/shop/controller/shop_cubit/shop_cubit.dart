@@ -31,7 +31,7 @@ class ShopCubit extends Cubit<ShopState> {
     );
   }
 
-  Future<String?> getAddress() async {
+  Future<Map<String, dynamic>?> getAddress() async {
     final adress = await service.getCurrentLocation();
     return adress.fold(
       ifLeft: (value) {

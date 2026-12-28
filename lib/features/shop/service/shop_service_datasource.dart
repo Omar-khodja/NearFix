@@ -13,7 +13,7 @@ abstract class ShopServiceDatasource {
 
   Future<Either<String, List<ServiceMenuModel>>> fetchMenu({String? id});
   Future<Either<String, ShopModel>> fetchShop(String? shopid);
-  Future<Either<String, String>> getCurrentLocation();
+  Future<Either<String, Map<String, dynamic>>> getCurrentLocation();
   Future<Either<String, String>> saveChanges(ShopModel shop, File? image);
   Future<Either<String, void>> openOrClose(bool isOpen);
   Future<Either<String, void>> startLiveLocation({

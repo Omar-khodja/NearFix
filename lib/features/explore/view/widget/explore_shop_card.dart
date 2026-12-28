@@ -86,7 +86,7 @@ class ExploreShopCard extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                   const SizedBox(width: 5),
-                  Text("$distance away"),
+                  Text("$distance ${AppLocalizations.of(context)!.away}"),
                 ],
               ),
               const SizedBox(height: 5),

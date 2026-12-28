@@ -116,22 +116,21 @@ class ShopService implements ShopServiceDatasource {
   }
 
   @override
-  Future<Either<String, String>> getCurrentLocation() async {
+  Future<Either<String, Map<String, dynamic>>> getCurrentLocation() async {
     final reponse = await location.determinePosition();
     return reponse.fold(
       ifLeft: (error) => Left(errorHandler.handleExceptions(error)),
-      ifRight: (value) async {
-        final userId = auth.currentUser!.uid;
+      ifRight: (position) async {
         final address = await location.getCityName(
-          value.latitude,
-          value.longitude,
+          position.latitude,
+          position.longitude,
         );
-        await firebaseFirestore.collection("Shops").doc(userId).update({
-          "Latitude": value.latitude,
-          "Longitude": value.longitude,
-          "Address": address,
+
+        return Right({
+          "cityName": address,
+          "latitude": position.latitude,
+          "longitude": position.longitude,
         });
-        return Right(address);
       },
     );
   }

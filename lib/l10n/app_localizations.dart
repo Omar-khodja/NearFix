@@ -649,6 +649,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send Request'**
   String get sendRequest;
+
+  /// No description provided for @basicInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get basicInformation;
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @addService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Service'**
+  String get addService;
+
+  /// No description provided for @da.
+  ///
+  /// In en, this message translates to:
+  /// **'DA'**
+  String get da;
+
+  /// No description provided for @requestAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Accepted!'**
+  String get requestAccepted;
+
+  /// No description provided for @requestAcceptedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'has accepted your repair request. You can now contact the provider.'**
+  String get requestAcceptedMessage;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotifications;
+
+  /// No description provided for @away.
+  ///
+  /// In en, this message translates to:
+  /// **'Away'**
+  String get away;
 }
 
 class _AppLocalizationsDelegate

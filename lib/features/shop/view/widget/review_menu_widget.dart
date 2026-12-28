@@ -42,7 +42,7 @@ class ReviewMenuWidget extends StatelessWidget {
                     (item) => CustomListTileCard(
                       backgroundColor: Theme.of(context).colorScheme.surface,
                       title: item.modelName,
-                      subtitle: '${item.price} DA',
+                      subtitle: '${item.price} ${AppLocalizations.of(context)!.da}',
                       subtitileColor: Theme.of(context).colorScheme.primary,
                     ),
                   )

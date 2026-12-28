@@ -45,17 +45,17 @@ class _ShopScreenState extends State<ShopScreen> {
     context.read<ShopCubit>().fetchShop();
   }
 
-  String? modelNameValidator(String? value) {
+  String? modelNameValidator(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return AppLocalizations.of(context)!.modelNameIsRequired;
+      return l10n.modelNameIsRequired;
     }
 
     return null;
   }
 
-  String? priceValidator(String? value) {
+  String? priceValidator(String? value, AppLocalizations l10n) {
     if (value == null || value.trim().isEmpty) {
-      return AppLocalizations.of(context)!.priceIsRequired;
+      return l10n.priceIsRequired;
     }
 
     return null;
@@ -77,7 +77,10 @@ class _ShopScreenState extends State<ShopScreen> {
     }
   }
 
-  Future<void> showAddItemDialog(BuildContext context) async {
+  Future<void> showAddItemDialog(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -135,15 +138,14 @@ class _ShopScreenState extends State<ShopScreen> {
                     const SizedBox(height: 12),
 
                     Text(
-                      AppLocalizations.of(context)!.addItemToMenu,
+                      l10n.addItemToMenu,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
 
                     const SizedBox(height: 6),
 
                     Text(
-                      AppLocalizations.of(context)!
-                          .addARepairServiceorDeviceModel,
+                      l10n.addARepairServiceorDeviceModel,
                       style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -153,9 +155,9 @@ class _ShopScreenState extends State<ShopScreen> {
                     // Model
                     CustomEditText(
                       controller: _modelNameController,
-                      text: AppLocalizations.of(context)!.modelName,
+                      text: l10n.modelName,
                       icon: Icons.phone_android,
-                      validator: (value) => modelNameValidator(value),
+                      validator: (value) => modelNameValidator(value, l10n),
                     ),
 
                     const SizedBox(height: 16),
@@ -163,9 +165,9 @@ class _ShopScreenState extends State<ShopScreen> {
                     // Price
                     CustomEditText(
                       controller: _priceController,
-                      text: AppLocalizations.of(context)!.price,
+                      text: l10n.price,
                       icon: Icons.payments_outlined,
-                      validator: (value) => priceValidator(value),
+                      validator: (value) => priceValidator(value, l10n),
                       textInputType: TextInputType.number,
                     ),
 
@@ -175,7 +177,7 @@ class _ShopScreenState extends State<ShopScreen> {
                     DropdownButtonFormField<ServiceMenuCategory>(
                       initialValue: selectedCategory,
                       decoration: InputDecoration(
-                        labelText: AppLocalizations.of(context)!.category,
+                        labelText: l10n.category,
                         prefixIcon: const Icon(Icons.category_outlined),
                         filled: true,
                       ),
@@ -190,9 +192,8 @@ class _ShopScreenState extends State<ShopScreen> {
                           selectedCategory = value;
                         });
                       },
-                      validator: (value) => value == null
-                          ? AppLocalizations.of(context)!.pleaseSelectACategory
-                          : null,
+                      validator: (value) =>
+                          value == null ? l10n.pleaseSelectACategory : null,
                     ),
 
                     const SizedBox(height: 32),
@@ -202,7 +203,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       width: double.infinity,
                       child: PrimaryButton(
                         onPressed: _submit,
-                        text: AppLocalizations.of(context)!.add,
+                        text: l10n.add,
                         trailingicon: Icons.add,
                       ),
                     ),
@@ -214,7 +215,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       child: SecondaryButton(
                         borderColor: Colors.transparent,
                         onPressed: () => Navigator.of(context).pop(),
-                        text: AppLocalizations.of(context)!.cancel,
+                        text: l10n.cancel,
                       ),
                     ),
                   ],
@@ -229,6 +230,7 @@ class _ShopScreenState extends State<ShopScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return PieCanvas(
       theme: PieTheme(
         buttonTheme: PieButtonTheme(
@@ -272,14 +274,14 @@ class _ShopScreenState extends State<ShopScreen> {
                         const SizedBox(height: 8),
                         CustomListTileCard(
                           leadingIcon: Icons.location_on_outlined,
-                          title: AppLocalizations.of(context)!.shopAddress,
+                          title: l10n.shopAddress,
                           subtitle: state.shop.address,
                           smalTitle: true,
                         ),
                         const SizedBox(height: 8),
                         CustomListTileCard(
                           leadingIcon: Icons.phone_outlined,
-                          title: AppLocalizations.of(context)!.phoneNumber,
+                          title: l10n.phoneNumber,
                           subtitle: state.shop.phoneNumber,
                           smalTitle: true,
                         ),
@@ -304,7 +306,7 @@ class _ShopScreenState extends State<ShopScreen> {
                               ),
                               const SizedBox(width: 5),
                               Text(
-                                state.shop.isOpen ? "Open" : "Close",
+                                state.shop.isOpen ? l10n.open : l10n.close,
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                               const Spacer(),
@@ -319,7 +321,7 @@ class _ShopScreenState extends State<ShopScreen> {
                         ),
                         const SizedBox(height: 8),
                         SecondaryButton(
-                           onPressed: () {
+                          onPressed: () {
                             final shopCubit = context.read<ShopCubit>();
 
                             Navigator.of(context).push(
@@ -332,7 +334,7 @@ class _ShopScreenState extends State<ShopScreen> {
                             );
                           },
                           trailingicon: Icons.edit_outlined,
-                          text: AppLocalizations.of(context)!.editShop,
+                          text: l10n.editShop,
                           borderColor: Colors.transparent,
                         ),
                       ],
@@ -367,9 +369,7 @@ class _ShopScreenState extends State<ShopScreen> {
             Row(
               children: [
                 const Expanded(child: Divider(thickness: 0.5)),
-                SectionTitleWidget(
-                  title: AppLocalizations.of(context)!.serviceMenu,
-                ),
+                SectionTitleWidget(title: l10n.serviceMenu),
                 const Expanded(child: Divider(thickness: 0.5)),
               ],
             ),
@@ -379,12 +379,13 @@ class _ShopScreenState extends State<ShopScreen> {
             Center(
               child: SecondaryButton(
                 onPressed: () {
-                  showAddItemDialog(context);
+                  showAddItemDialog(context, l10n);
                 },
                 textColor: Theme.of(context).colorScheme.onSurface,
                 leadingIconColor: Theme.of(context).colorScheme.onSurface,
                 leadingIcon: Icons.add,
-                text: "Add Service",
+                text: l10n.addService
+            ,
                 backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
                 borderColor: Colors.transparent,
               ),

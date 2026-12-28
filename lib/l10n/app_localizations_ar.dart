@@ -288,4 +288,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sendRequest => 'إرسال الطلب';
+
+  @override
+  String get basicInformation => 'المعلومات الأساسية';
+
+  @override
+  String get contact => 'تواصل';
+
+  @override
+  String get open => 'مفتوح';
+
+  @override
+  String get close => 'مغلق';
+
+  @override
+  String get addService => 'إضافة خدمة';
+
+  @override
+  String get da => 'دج';
+
+  @override
+  String get requestAccepted => 'تم قبول طلبك!';
+
+  @override
+  String get requestAcceptedMessage =>
+      'وافق  على طلب الإصلاح الخاص بك. يمكنك الآن التواصل مع مقدم الخدمة.';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات حتى الآن';
+
+  @override
+  String get away => 'على بُعد';
 }

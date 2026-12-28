@@ -23,7 +23,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
   final _phoneController = TextEditingController();
   String? _shopType;
   File? _imageFile;
-  String? _address;
+  Map<String, dynamic>? _address;
   bool isloading = false;
 
   @override
@@ -32,7 +32,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
     _shopType = widget.shop.shopType;
     _shopNameController.text = widget.shop.shopName;
     _phoneController.text = widget.shop.phoneNumber;
-    _address = widget.shop.address;
+    _address = {"cityName": widget.shop.address};
   }
 
   @override
@@ -52,7 +52,9 @@ class _EditShopInfoState extends State<EditShopInfo> {
           shopType: _shopType,
           shopName: _shopNameController.text,
           phoneNumber: _phoneController.text,
-          address: _address,
+          address: _address?["cityName"] as String,
+          latitude: _address?["latitude"] as double,
+          longitude: _address?["longitude"] as double,
         ),
         _imageFile,
       );
@@ -82,18 +84,13 @@ class _EditShopInfoState extends State<EditShopInfo> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.editShop),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.editShop), centerTitle: true),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: PrimaryButton(
-            onPressed: saveChanges,
-            text: AppLocalizations.of(context)!.saveChanges,
-          ),
+          child: PrimaryButton(onPressed: saveChanges, text: l10n.saveChanges),
         ),
       ),
       body: Stack(
@@ -169,9 +166,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          _shopType == "Shop"
-                              ? AppLocalizations.of(context)!.shop
-                              : AppLocalizations.of(context)!.mobileRepair,
+                          _shopType == "Shop" ? l10n.shop : l10n.mobileRepair,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ],
@@ -191,7 +186,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Basic Information",
+                          l10n.basicInformation,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 20),
@@ -199,13 +194,12 @@ class _EditShopInfoState extends State<EditShopInfo> {
                         TextFormField(
                           controller: _shopNameController,
                           decoration: InputDecoration(
-                            labelText: AppLocalizations.of(context)!.shopName,
+                            labelText: l10n.shopName,
                             prefixIcon: const Icon(Icons.storefront_outlined),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return AppLocalizations.of(context)!
-                                  .shopNameRequired;
+                              return l10n.shopNameRequired;
                             }
                             return null;
                           },
@@ -216,21 +210,17 @@ class _EditShopInfoState extends State<EditShopInfo> {
                         DropdownButtonFormField<String>(
                           initialValue: _shopType,
                           decoration: InputDecoration(
-                            labelText: AppLocalizations.of(context)!.shopType,
+                            labelText: l10n.shopType,
                             prefixIcon: const Icon(Icons.category_outlined),
                           ),
                           items: [
                             DropdownMenuItem(
                               value: 'Mobile',
-                              child: Text(
-                                AppLocalizations.of(context)!.mobileRepair,
-                              ),
+                              child: Text(l10n.mobileRepair),
                             ),
                             DropdownMenuItem(
                               value: 'Shop',
-                              child: Text(
-                                AppLocalizations.of(context)!.generalShop,
-                              ),
+                              child: Text(l10n.generalShop),
                             ),
                           ],
                           onChanged: (value) {
@@ -256,7 +246,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Contact",
+                          l10n.contact,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 20),
@@ -265,19 +255,16 @@ class _EditShopInfoState extends State<EditShopInfo> {
                           controller: _phoneController,
                           keyboardType: TextInputType.phone,
                           decoration: InputDecoration(
-                            labelText: AppLocalizations.of(context)!
-                                .phoneNumber,
+                            labelText: l10n.phoneNumber,
                             prefixIcon: const Icon(Icons.phone_outlined),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return AppLocalizations.of(context)!
-                                  .phoneNumberRequired;
+                              return l10n.phoneNumberRequired;
                             }
 
                             if (value.length != 10) {
-                              return AppLocalizations.of(context)!
-                                  .invalidPhoneNumber;
+                              return l10n.invalidPhoneNumber;
                             }
 
                             return null;
@@ -301,7 +288,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            AppLocalizations.of(context)!.shopAddress,
+                            l10n.shopAddress,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
 
@@ -321,7 +308,9 @@ class _EditShopInfoState extends State<EditShopInfo> {
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
-                                  child: Text(_address ?? "Unknown location"),
+                                  child: Text(
+                                    _address?["cityName"] ?? "Unknown location",
+                                  ),
                                 ),
                               ],
                             ),
@@ -334,8 +323,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                             child: SecondaryButton(
                               onPressed: getCurrentAdress,
                               leadingIcon: Icons.my_location_outlined,
-                              text: AppLocalizations.of(context)!
-                                  .currentLocation,
+                              text: l10n.currentLocation,
                             ),
                           ),
                         ],
@@ -365,7 +353,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
                       children: [
                         const CircularProgressIndicator(),
                         const SizedBox(height: 16),
-                        Text(AppLocalizations.of(context)!.loadingMessage),
+                        Text(l10n.loadingMessage),
                       ],
                     ),
                   ),

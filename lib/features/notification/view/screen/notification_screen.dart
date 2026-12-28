@@ -4,9 +4,11 @@ import 'package:fixnear/features/notification/controller/request_notification_cu
 import 'package:fixnear/features/notification/model/notification_request_model.dart';
 import 'package:fixnear/features/notification/view/widget/accept_notification_card.dart';
 import 'package:fixnear/features/notification/view/widget/request_notification_card.dart';
+import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key, required this.isCustomer});
 
@@ -42,7 +44,7 @@ class NotificationScreen extends StatelessWidget {
     ];
 
     if (children.isEmpty) {
-      return const Center(child: Text('No notifications yet'));
+      return Center(child: Text(AppLocalizations.of(context)!.noNotifications));
     }
 
     return ListView(padding: const EdgeInsets.all(8), children: children);

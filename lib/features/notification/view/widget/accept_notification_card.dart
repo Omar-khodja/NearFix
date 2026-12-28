@@ -46,7 +46,7 @@ class AcceptNotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       color: colorScheme.surfaceContainer,
       child: Padding(
@@ -126,11 +126,11 @@ class AcceptNotificationCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text("Request Accepted!"),
+                         Text(l10n.requestAccepted),
                         const SizedBox(height: 6),
                         Text(
-                          "${notification.shopName} has accepted your repair request. "
-                          "You can now contact the provider.",
+                          "${notification.shopName} ${l10n.requestAcceptedMessage} "
+                          
                         ),
                       ],
                     ),

@@ -7,7 +7,6 @@ import 'package:fixnear/features/notification/controller/request_notification_cu
 import 'package:fixnear/features/notification/view/screen/notification_screen.dart';
 import 'package:fixnear/features/profile/view/screen/profile_screen.dart';
 import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
-import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shop/view/screen/shop_screen.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

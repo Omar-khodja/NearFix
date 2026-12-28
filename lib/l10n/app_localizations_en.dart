@@ -289,4 +289,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendRequest => 'Send Request';
+
+  @override
+  String get basicInformation => 'Basic Information';
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get addService => 'Add Service';
+
+  @override
+  String get da => 'DA';
+
+  @override
+  String get requestAccepted => 'Request Accepted!';
+
+  @override
+  String get requestAcceptedMessage =>
+      'has accepted your repair request. You can now contact the provider.';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get away => 'Away';
 }

@@ -147,13 +147,13 @@ class _OTPBottomSheetState extends State<OTPBottomSheet> {
             Positioned.fill(
               child: Container(
                 color: Colors.black45,
-                child: const Center(
+                child:  Center(
                   child: Column(
                     mainAxisAlignment: .center,
                     children: [
-                      CircularProgressIndicator(),
-                      SizedBox(height: 8),
-                      Text("verifying..."),
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 8),
+                      Text(AppLocalizations.of(context)!.verify),
                     ],
                   ),
                 ),

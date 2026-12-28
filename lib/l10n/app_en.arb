@@ -115,5 +115,17 @@
   "nameIsRequired":"Name is required",
   "notification":"Notification",
   "received":"Received", 
-  "sendRequest":"Send Request"
+  "sendRequest":"Send Request",
+  "basicInformation":"Basic Information",
+  "contact":"Contact",
+  "open":"Open",
+  "close":"Close",
+  "addService":"Add Service",
+  "da":"DA",
+    "requestAccepted": "Request Accepted!",
+  "requestAcceptedMessage": "has accepted your repair request. You can now contact the provider.",
+    "noNotifications": "No notifications yet",
+      "away": "Away"
+
+
 }

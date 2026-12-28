@@ -74,7 +74,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
     return null;
   }
 
-  void editItem(BuildContext context, ServiceMenuModel item) {
+  void editItem(BuildContext context, ServiceMenuModel item,AppLocalizations l10n) {
     _modelNameController.text = item.modelName;
     _priceController.text = item.price.toString();
 
@@ -139,15 +139,14 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                     const SizedBox(height: 12),
 
                     Text(
-                      AppLocalizations.of(context)!.edit,
+                      l10n.edit,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
 
                     const SizedBox(height: 6),
 
                     Text(
-                      AppLocalizations.of(context)!
-                          .addARepairServiceorDeviceModel,
+                      l10n.addARepairServiceorDeviceModel,
                       style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -157,7 +156,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                     // Model Name
                     CustomEditText(
                       controller: _modelNameController,
-                      text: AppLocalizations.of(context)!.modelName,
+                      text: l10n.modelName,
                       icon: Icons.phone_android,
                       validator: (value) => modelNameValidator(value),
                     ),
@@ -167,7 +166,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                     // Price
                     CustomEditText(
                       controller: _priceController,
-                      text: AppLocalizations.of(context)!.price,
+                      text: l10n.price,
                       icon: Icons.payments_outlined,
                       textInputType: TextInputType.number,
                       validator: (value) => priceValidator(value),
@@ -180,7 +179,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                       initialValue: category,
                       readOnly: true,
                       decoration: InputDecoration(
-                        labelText: AppLocalizations.of(context)!.category,
+                        labelText: l10n.category,
                         prefixIcon: const Icon(Icons.category_outlined),
                         filled: true,
                         fillColor: Theme.of(context).colorScheme.surface,
@@ -194,7 +193,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                       width: double.infinity,
                       child: PrimaryButton(
                         onPressed: () => _submit(item),
-                        text: AppLocalizations.of(context)!.saveChanges,
+                        text: l10n.saveChanges,
                         trailingicon: Icons.check,
                       ),
                     ),
@@ -207,7 +206,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                       child: SecondaryButton(
                         borderColor: Colors.transparent,
                         onPressed: () => Navigator.of(context).pop(),
-                        text: AppLocalizations.of(context)!.cancel,
+                        text: l10n.cancel,
                       ),
                     ),
                   ],
@@ -222,6 +221,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocConsumer<MenuCubit, MenuState>(
       listener: (context, state) {
         if (state is MenuError) {
@@ -235,7 +235,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
               children: List.generate(
                 3,
                 (index) => CustomExpandedTile(
-                  title: AppLocalizations.of(context)!.loadingMessage,
+                  title: l10n.loadingMessage,
                   leadingIcon: Icons.abc,
                   children: const [],
                 ),
@@ -269,7 +269,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                             actions: [
                               PieAction(
                                 tooltip: const Text("Edit"),
-                                onSelect: () => editItem(context, item),
+                                onSelect: () => editItem(context, item,l10n),
                                 child: const Icon(Icons.edit),
                               ),
                               PieAction(
@@ -283,7 +283,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
                                   .colorScheme
                                   .surface,
                               title: item.modelName,
-                              subtitle: '${item.price} DA',
+                              subtitle: '${item.price} ${l10n.da}',
                               subtitileColor: Theme.of(context)
                                   .colorScheme
                                   .primary,
@@ -295,7 +295,7 @@ class _ShopMenuWidgetState extends State<ShopMenuWidget> {
             ],
           );
         }
-        return Text(AppLocalizations.of(context)!.noShopMenu);
+        return Text(l10n.noShopMenu);
       },
     );
   }
