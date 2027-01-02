@@ -136,7 +136,7 @@ class ShopService implements ShopServiceDatasource {
   }
 
   @override
-  Future<Either<String, String>> saveChanges({
+  Future<Either<String, ShopModel>> saveChanges({
     required ShopModel shop,
     File? image,
     List<File?>? shopImages,
@@ -172,7 +172,7 @@ class ShopService implements ShopServiceDatasource {
           .collection("Shops")
           .doc(userId)
           .update(updatedShop.toJson());
-      return const Right("Shop Editd Successfully");
+      return  Right(updatedShop);
     } catch (e) {
       return Left(errorHandler.handleExceptions(e));
     }

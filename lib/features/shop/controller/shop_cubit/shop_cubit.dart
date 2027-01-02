@@ -113,7 +113,7 @@ class ShopCubit extends Cubit<ShopState> {
         toastification.show(title: Text(value), type: .error);
       },
       ifRight: (value) {
-        emit(ShopData(shop: shop));
+        emit(ShopData(shop: value));
       },
     );
   }

@@ -60,7 +60,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
           longitude: _address.value?["longitude"] as double?,
         ),
         shopImage: _imageFile.value,
-        shopImages: _multibleImageFile.value,
+        shopImages: _shopType == "Shop" ? _multibleImageFile.value : [],
       );
       setState(() {
         isloading = false;

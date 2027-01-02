@@ -287,6 +287,8 @@ class _ShopScreenState extends State<ShopScreen> {
                           smalTitle: true,
                         ),
                         const SizedBox(height: 8),
+                        if (state.shop.shopImages != null &&
+                            state.shop.shopImages!.isNotEmpty)
                         ShopPhotosWidget(images: state.shop.shopImages ?? []),
                         const SizedBox(height: 8),
 
