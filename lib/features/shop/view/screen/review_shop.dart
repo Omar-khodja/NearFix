@@ -10,6 +10,7 @@ import 'package:fixnear/features/shop/controller/menu_cubit/menu_cubit.dart';
 import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shop/view/widget/review_menu_widget.dart';
 import 'package:fixnear/features/shop/view/widget/shop_distance_info.dart';
+import 'package:fixnear/features/shop/view/widget/shop_photos_widget.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -83,6 +84,9 @@ class _ReviewShopState extends State<ReviewShop> {
                       duration: widget.duration,
                       fixedCount: shop.ratingStars.toDouble(),
                     ),
+                    if (widget.shop.shopImages != null &&
+                        widget.shop.shopImages!.isNotEmpty)
+                      ShopPhotosWidget(images: widget.shop.shopImages!),
                   ],
                 ),
               ),
