@@ -709,6 +709,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Away'**
   String get away;
+
+  /// No description provided for @addPhotoOfTheShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Photo Of The Shop'**
+  String get addPhotoOfTheShop;
 }
 
 class _AppLocalizationsDelegate

@@ -21,9 +21,10 @@ class _EditShopInfoState extends State<EditShopInfo> {
 
   final _shopNameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _imageFile = ValueNotifier<File?>(null);
+  final _multibleImageFile = ValueNotifier<List<File>>([]);
   String? _shopType;
-  File? _imageFile;
-  Map<String, dynamic>? _address;
+  final _address = ValueNotifier<Map<String, dynamic>?>(null);
   bool isloading = false;
 
   @override
@@ -32,7 +33,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
     _shopType = widget.shop.shopType;
     _shopNameController.text = widget.shop.shopName;
     _phoneController.text = widget.shop.phoneNumber;
-    _address = {"cityName": widget.shop.address};
+    _address.value = {"cityName": widget.shop.address};
   }
 
   @override
@@ -48,15 +49,16 @@ class _EditShopInfoState extends State<EditShopInfo> {
         isloading = true;
       });
       await context.read<ShopCubit>().saveChanges(
-        widget.shop.copyWith(
+        shop: widget.shop.copyWith(
           shopType: _shopType,
           shopName: _shopNameController.text,
           phoneNumber: _phoneController.text,
-          address: _address?["cityName"] as String,
-          latitude: _address?["latitude"] as double,
-          longitude: _address?["longitude"] as double,
+          address: _address.value?["cityName"] as String,
+          latitude: _address.value?["latitude"] as double?,
+          longitude: _address.value?["longitude"] as double?,
         ),
-        _imageFile,
+        shopImage: _imageFile.value,
+        shopImages: _multibleImageFile.value,
       );
       setState(() {
         isloading = false;
@@ -69,17 +71,23 @@ class _EditShopInfoState extends State<EditShopInfo> {
   void pickImage() async {
     final image = await context.read<ShopCubit>().pickeImag();
     if (image != null) {
-      setState(() {
-        _imageFile = image;
-      });
+      _imageFile.value = image;
     }
+  }
+
+  Future<void> pickMultiImage() async {
+    final picked = await context.read<ShopCubit>().pickMultiImage();
+    if (!mounted || picked == null) return;
+    _multibleImageFile.value = [
+      ...picked,
+      ..._multibleImageFile.value,
+    ].take(3).toList();
   }
 
   void getCurrentAdress() async {
     final currentaddress = await context.read<ShopCubit>().getAddress();
-    setState(() {
-      _address = currentaddress;
-    });
+
+    _address.value = currentaddress;
   }
 
   @override
@@ -104,59 +112,66 @@ class _EditShopInfoState extends State<EditShopInfo> {
                   // HEADER
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.surfaceContainer,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Column(
                       children: [
-                        GestureDetector(
-                          onTap: pickImage,
-                          child: Stack(
-                            alignment: Alignment.bottomRight,
-                            children: [
-                              CircleAvatar(
-                                radius: 60,
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .surface,
-                                backgroundImage: _imageFile == null
-                                    ? (widget.shop.imageUrl != null &&
+                        ValueListenableBuilder<File?>(
+                          valueListenable: _imageFile,
+                          builder: (context, image, _) => GestureDetector(
+                            onTap: pickImage,
+                            child: Stack(
+                              alignment: Alignment.bottomRight,
+                              children: [
+                                CircleAvatar(
+                                  radius: 60,
+                                  backgroundColor: Theme.of(context)
+                                      .colorScheme
+                                      .surface,
+                                  backgroundImage: image == null
+                                      ? (widget.shop.imageUrl != null &&
+                                                widget.shop.imageUrl!
+                                                    .trim()
+                                                    .isNotEmpty)
+                                            ? NetworkImage(
+                                                widget.shop.imageUrl!,
+                                              )
+                                            : null
+                                      : FileImage(image),
+                                  child:
+                                      (widget.shop.imageUrl == null ||
                                               widget.shop.imageUrl!
                                                   .trim()
-                                                  .isNotEmpty)
-                                          ? NetworkImage(widget.shop.imageUrl!)
-                                          : null
-                                    : FileImage(_imageFile!),
-                                child:
-                                    (widget.shop.imageUrl == null ||
-                                            widget.shop.imageUrl!
-                                                .trim()
-                                                .isEmpty) &&
-                                        _imageFile == null
-                                    ? Icon(
-                                        Icons.store,
-                                        size: 48,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSurface,
-                                      )
-                                    : null,
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.primary,
-                                  shape: BoxShape.circle,
+                                                  .isEmpty) &&
+                                          image == null
+                                      ? Icon(
+                                          Icons.store,
+                                          size: 48,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurface,
+                                        )
+                                      : null,
                                 ),
-                                child: const Icon(
-                                  Icons.camera_alt,
-                                  color: Colors.white,
-                                  size: 18,
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.camera_alt,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -169,13 +184,45 @@ class _EditShopInfoState extends State<EditShopInfo> {
                           _shopType == "Shop" ? l10n.shop : l10n.mobileRepair,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
+                        const SizedBox(height: 8),
+                        ValueListenableBuilder<List<File>>(
+                          valueListenable: _multibleImageFile,
+                          builder: (context, images, _) {
+                            if (images.isEmpty) return const SizedBox.shrink();
+
+                            return SizedBox(
+                              height: 200,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: images.length,
+                                itemBuilder: (context, index) => Card(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  clipBehavior: Clip.antiAlias,
+                                  child: Image.file(
+                                    images[index],
+                                    width: 150,
+                                    height: 200,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 8),
+                        SecondaryButton(
+                          onPressed: pickMultiImage,
+                          leadingIcon: Icons.add_a_photo_outlined,
+                          text: l10n.addPhotoOfTheShop,
+                        ),
                       ],
                     ),
                   ),
 
                   const SizedBox(height: 16),
 
-                  // BASIC INFO
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
@@ -309,7 +356,8 @@ class _EditShopInfoState extends State<EditShopInfo> {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Text(
-                                    _address?["cityName"] ?? "Unknown location",
+                                    _address.value?["cityName"] ??
+                                        "Unknown location",
                                   ),
                                 ),
                               ],

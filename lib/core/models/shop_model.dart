@@ -7,6 +7,7 @@ class ShopModel {
   final double latitude;
   final double longitude;
   final String? imageUrl;
+  final List<String>? shopImages;
   final String shopType;
   final int voteNumber;
   final int ratingStars;
@@ -25,6 +26,7 @@ class ShopModel {
     required this.shopType,
     required this.ratingStars,
     required this.voteNumber,
+    this.shopImages,
   });
 
   factory ShopModel.fromJson(Map<String, dynamic> json, String id) {
@@ -41,6 +43,7 @@ class ShopModel {
       isOpen: json['IsOpen'],
       ratingStars: (json["RatingStars"] as num).toInt(),
       voteNumber: (json["VoteNumber"] as num).toInt(),
+      shopImages: json["ShopImages"] as List<String>?,
     );
   }
   Map<String, dynamic> toJson() {
@@ -56,6 +59,7 @@ class ShopModel {
       "IsOpen": isOpen,
       "RatingStars": ratingStars,
       "VoteNumber": voteNumber,
+      "ShopImages": shopImages,
     };
   }
 
@@ -72,6 +76,7 @@ class ShopModel {
     int? voteNumber,
     int? ratingStars,
     bool? isOpen,
+    List<String>? shopImages,
   }) {
     return ShopModel(
       id: id ?? this.id,
@@ -86,6 +91,7 @@ class ShopModel {
       voteNumber: voteNumber ?? this.voteNumber,
       ratingStars: ratingStars ?? this.ratingStars,
       isOpen: isOpen ?? this.isOpen,
+      shopImages: shopImages ?? this.shopImages,
     );
   }
 }

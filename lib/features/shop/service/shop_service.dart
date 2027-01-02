@@ -136,10 +136,11 @@ class ShopService implements ShopServiceDatasource {
   }
 
   @override
-  Future<Either<String, String>> saveChanges(
-    ShopModel shop,
+  Future<Either<String, String>> saveChanges({
+    required ShopModel shop,
     File? image,
-  ) async {
+    List<File?>? shopImages,
+  }) async {
     String? imgurl;
     try {
       final userId = auth.currentUser!.uid;
@@ -148,7 +149,26 @@ class ShopService implements ShopServiceDatasource {
         await storageRef.putFile(image);
         imgurl = await storageRef.getDownloadURL();
       }
-      final updatedShop = shop.copyWith(imageUrl: imgurl);
+      List<String>? imageUrls;
+      final files = shopImages?.whereType<File>().toList() ?? [];
+      if (files.isNotEmpty) {
+        imageUrls = await Future.wait(
+          files.asMap().entries.map((entry) async {
+            final ref = storage
+                .ref()
+                .child("ShopImages")
+                .child(userId)
+                .child("${entry.key}.jpg");
+            await ref.putFile(entry.value);
+            return ref.getDownloadURL();
+          }),
+        );
+      }
+
+      final updatedShop = shop.copyWith(
+        imageUrl: imgurl,
+        shopImages: imageUrls,
+      );
       firebaseFirestore
           .collection("Shops")
           .doc(userId)

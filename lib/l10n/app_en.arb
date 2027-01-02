@@ -122,10 +122,11 @@
   "close":"Close",
   "addService":"Add Service",
   "da":"DA",
-    "requestAccepted": "Request Accepted!",
+  "requestAccepted": "Request Accepted!",
   "requestAcceptedMessage": "has accepted your repair request. You can now contact the provider.",
-    "noNotifications": "No notifications yet",
-      "away": "Away"
+  "noNotifications": "No notifications yet",
+  "away": "Away",
+  "addPhotoOfTheShop":"Add Photo Of The Shop"
 
 
 }

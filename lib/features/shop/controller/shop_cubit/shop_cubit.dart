@@ -63,8 +63,51 @@ class ShopCubit extends Cubit<ShopState> {
     return File(compressedImage.path);
   }
 
-  Future<void> saveChanges(ShopModel shop, File? shopImage) async {
-    final response = await service.saveChanges(shop, shopImage);
+  Future<List<File>?> pickMultiImage() async {
+    final List<XFile> images = await imagePicker.pickMultiImage(
+      imageQuality: 80,
+      limit: 3,
+    );
+
+    if (images.isEmpty) return null;
+    if (images.length > 3) {
+      emit(
+        ShopData(
+          shop: (state as ShopData).shop,
+          errorMessage: "You can only select up to 3 images",
+        ),
+      );
+    }
+    final compressedImages = await Future.wait(
+      images
+          .take(3)
+          .map(
+            (image) => FlutterImageCompress.compressAndGetFile(
+              image.path,
+              '${image.path}_compressed.jpg',
+              quality: 80,
+              minHeight: 500,
+              minWidth: 500,
+            ),
+          ),
+    );
+
+    return compressedImages
+        .whereType<XFile>()
+        .map((file) => File(file.path))
+        .toList();
+  }
+
+  Future<void> saveChanges({
+    required ShopModel shop,
+    File? shopImage,
+    List<File?>? shopImages,
+  }) async {
+    final response = await service.saveChanges(
+      shop: shop,
+      image: shopImage,
+      shopImages: shopImages,
+    );
     response.fold(
       ifLeft: (value) {
         toastification.show(title: Text(value), type: .error);

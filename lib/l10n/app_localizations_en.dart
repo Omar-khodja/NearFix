@@ -320,4 +320,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get away => 'Away';
+
+  @override
+  String get addPhotoOfTheShop => 'Add Photo Of The Shop';
 }
