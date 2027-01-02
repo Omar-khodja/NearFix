@@ -4,6 +4,7 @@ import 'package:fixnear/core/models/shop_model.dart';
 import 'package:fixnear/core/widget/primary_button.dart';
 import 'package:fixnear/core/widget/secondary_button.dart';
 import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
+import 'package:fixnear/features/shop/view/widget/shop_photos_widget.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,10 +31,11 @@ class _EditShopInfoState extends State<EditShopInfo> {
   @override
   void initState() {
     super.initState();
-    _shopType = widget.shop.shopType;
-    _shopNameController.text = widget.shop.shopName;
-    _phoneController.text = widget.shop.phoneNumber;
-    _address.value = {"cityName": widget.shop.address};
+    final shop = widget.shop;
+    _shopType = shop.shopType;
+    _shopNameController.text = shop.shopName;
+    _phoneController.text = shop.phoneNumber;
+    _address.value = {"cityName": shop.address};
   }
 
   @override
@@ -78,10 +80,7 @@ class _EditShopInfoState extends State<EditShopInfo> {
   Future<void> pickMultiImage() async {
     final picked = await context.read<ShopCubit>().pickMultiImage();
     if (!mounted || picked == null) return;
-    _multibleImageFile.value = [
-      ...picked,
-      ..._multibleImageFile.value,
-    ].take(3).toList();
+    _multibleImageFile.value = picked;
   }
 
   void getCurrentAdress() async {
@@ -185,38 +184,23 @@ class _EditShopInfoState extends State<EditShopInfo> {
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 8),
-                        ValueListenableBuilder<List<File>>(
-                          valueListenable: _multibleImageFile,
-                          builder: (context, images, _) {
-                            if (images.isEmpty) return const SizedBox.shrink();
-
-                            return SizedBox(
-                              height: 200,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: images.length,
-                                itemBuilder: (context, index) => Card(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: Image.file(
-                                    images[index],
-                                    width: 150,
-                                    height: 200,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+                        if (_shopType == "Shop")
+                          ValueListenableBuilder<List<File>>(
+                            valueListenable: _multibleImageFile,
+                            builder: (context, images, _) => ShopPhotosWidget(
+                              imagefile: images,
+                              images: images.isEmpty
+                                  ? widget.shop.shopImages
+                                  : null,
+                            ),
+                          ),
                         const SizedBox(height: 8),
-                        SecondaryButton(
-                          onPressed: pickMultiImage,
-                          leadingIcon: Icons.add_a_photo_outlined,
-                          text: l10n.addPhotoOfTheShop,
-                        ),
+                        if (_shopType == "Shop")
+                          SecondaryButton(
+                            onPressed: pickMultiImage,
+                            leadingIcon: Icons.add_a_photo_outlined,
+                            text: l10n.addPhotoOfTheShop,
+                          ),
                       ],
                     ),
                   ),

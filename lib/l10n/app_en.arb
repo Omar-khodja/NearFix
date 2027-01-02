@@ -126,7 +126,8 @@
   "requestAcceptedMessage": "has accepted your repair request. You can now contact the provider.",
   "noNotifications": "No notifications yet",
   "away": "Away",
-  "addPhotoOfTheShop":"Add Photo Of The Shop"
+  "addPhotoOfTheShop":"Add shop photos",
+  "shopPhotos":"Shop Photos"
 
 
 }

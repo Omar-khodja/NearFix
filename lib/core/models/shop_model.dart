@@ -43,7 +43,9 @@ class ShopModel {
       isOpen: json['IsOpen'],
       ratingStars: (json["RatingStars"] as num).toInt(),
       voteNumber: (json["VoteNumber"] as num).toInt(),
-      shopImages: json["ShopImages"] as List<String>?,
+      shopImages: (json['ShopImages'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
     );
   }
   Map<String, dynamic> toJson() {

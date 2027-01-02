@@ -9,6 +9,7 @@ import 'package:fixnear/features/shop/controller/shop_cubit/shop_cubit.dart';
 import 'package:fixnear/features/shop/model/service_menu_model.dart';
 import 'package:fixnear/features/shop/view/screen/edit_shop_info.dart';
 import 'package:fixnear/features/shop/view/widget/shop_menu_widget.dart';
+import 'package:fixnear/features/shop/view/widget/shop_photos_widget.dart';
 import 'package:fixnear/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -285,6 +286,8 @@ class _ShopScreenState extends State<ShopScreen> {
                           subtitle: state.shop.phoneNumber,
                           smalTitle: true,
                         ),
+                        const SizedBox(height: 8),
+                        ShopPhotosWidget(images: state.shop.shopImages ?? []),
                         const SizedBox(height: 8),
 
                         Container(

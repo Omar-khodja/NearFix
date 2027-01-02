@@ -149,9 +149,9 @@ class ShopService implements ShopServiceDatasource {
         await storageRef.putFile(image);
         imgurl = await storageRef.getDownloadURL();
       }
-      List<String>? imageUrls;
+      List<String>? imageUrls = [];
       final files = shopImages?.whereType<File>().toList() ?? [];
-      if (files.isNotEmpty) {
+      if (files.isNotEmpty && shop.shopType == "Shop") {
         imageUrls = await Future.wait(
           files.asMap().entries.map((entry) async {
             final ref = storage
@@ -164,7 +164,6 @@ class ShopService implements ShopServiceDatasource {
           }),
         );
       }
-
       final updatedShop = shop.copyWith(
         imageUrl: imgurl,
         shopImages: imageUrls,

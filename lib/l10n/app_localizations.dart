@@ -713,8 +713,14 @@ abstract class AppLocalizations {
   /// No description provided for @addPhotoOfTheShop.
   ///
   /// In en, this message translates to:
-  /// **'Add Photo Of The Shop'**
+  /// **'Add shop photos'**
   String get addPhotoOfTheShop;
+
+  /// No description provided for @shopPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Photos'**
+  String get shopPhotos;
 }
 
 class _AppLocalizationsDelegate

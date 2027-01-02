@@ -122,6 +122,6 @@
 
   "noNotifications": "لا توجد إشعارات حتى الآن",
    "away": "على بُعد",
-   "addPhotoOfTheShop":"أضف صورة للمتجر"
-
+"addPhotoOfTheShop": "أضف صور المتجر",
+"shopPhotos": "صور المتجر"
 }

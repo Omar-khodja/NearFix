@@ -322,5 +322,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get away => 'Away';
 
   @override
-  String get addPhotoOfTheShop => 'Add Photo Of The Shop';
+  String get addPhotoOfTheShop => 'Add shop photos';
+
+  @override
+  String get shopPhotos => 'Shop Photos';
 }

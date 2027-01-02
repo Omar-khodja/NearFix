@@ -321,5 +321,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get away => 'على بُعد';
 
   @override
-  String get addPhotoOfTheShop => 'أضف صورة للمتجر';
+  String get addPhotoOfTheShop => 'أضف صور المتجر';
+
+  @override
+  String get shopPhotos => 'صور المتجر';
 }
